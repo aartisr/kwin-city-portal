@@ -74,6 +74,39 @@ const EvidenceVault = lazy(() => import('./components/EvidenceVault').then(({ Ev
 const ContactView = lazy(() => import('./components/ContactView').then(({ ContactView }) => ({ default: ContactView })));
 const DiscourseLab = lazy(() => import('./components/DiscourseLab'));
 
+const pageMetadata: Record<PortalTab, string> = {
+  overview: 'KWIN City Research Portal',
+  spatial: 'KWIN City Spatial Masterplan Explorer',
+  valuation: 'KWIN City Land Valuation Index',
+  feasibility: 'KWIN City Land Feasibility Analysis',
+  regulatory: 'KWIN City Regulatory Clearance Navigator',
+  insights: 'KWIN City Data Insights',
+  risks: 'KWIN City Land Risk Assessment',
+  opportunities: 'KWIN City Opportunities Exchange',
+  news: 'KWIN City News and Gazette Intelligence',
+  social: 'KWIN City Social Trends',
+  satellite: 'KWIN City Satellite Monitoring',
+  evidence: 'KWIN City Evidence Vault',
+  contact: 'Contact KWIN City Research',
+  discourse: 'KWIN City Research Discourse',
+};
+
+const pageDescriptions: Record<PortalTab, string> = {
+  overview: 'Independent, evidence-first research on KWIN City in North Bengaluru with masterplan context, GIS layers, valuation models, statutory clearance tracking, and source-linked decision tools.',
+  spatial: 'Explore KWIN City masterplan context, districts, parcel structure, and spatial research layers for North Bengaluru with source-linked map interpretation and planning notes.',
+  valuation: 'Review KWIN City land valuation research, assumptions, benchmark inputs, scenario framing, and directional market modelling for adjacent growth corridors.',
+  feasibility: 'Assess KWIN City land feasibility with parcel constraints, access, planning context, and structured decision checkpoints for acquisition or development review.',
+  regulatory: 'Navigate source-linked KIADB and statutory clearance research for KWIN City, including approvals, notifications, and compliance context for due diligence.',
+  insights: 'Explore North Bengaluru aviation, groundwater, infrastructure, and economic context datasets that inform KWIN City research, validation, and scenario comparisons.',
+  risks: 'Run a preliminary KWIN City land and corridor risk check covering title, survey, regulatory, environmental, and transaction signals with source context.',
+  opportunities: 'Review KWIN City opportunity leads, structured inquiries, and participation pathways for investors, developers, institutions, and landowners.',
+  news: 'Read source-labelled KWIN City, KIADB, and North Bengaluru research updates with official gazette context, feed aggregation, and publication notes.',
+  social: 'Track KWIN City social and content signals with curated trend analysis, publishing prompts, and community-facing research amplification.',
+  satellite: 'Review satellite and earth-observation context for KWIN City research, including land-cover change, corridor growth, and geospatial verification.',
+  evidence: 'Inspect the KWIN City evidence vault, claim status, source limitations, and citation-ready artifacts used to verify research outputs.',
+  contact: 'Contact the KWIN City independent research desk for data, survey, media, or partnership inquiries with clear routing and response context.',
+  discourse: 'Join a moderated, evidence-led discussion on KWIN City research, planning, and regional development with source-first participation guidance.',
+};
 export default function App() {
   // Central Theme State from ThemeContext
   const { theme, highContrast, fontSize, readingMode } = useTheme();
@@ -217,6 +250,30 @@ Revamped Academic Enhancements:
     readingMode ? 'reading-mode' : '',
   ].filter(Boolean).join(' ');
 
+  useEffect(() => {
+    const metadata = pageMetadata[activeTab] ?? pageMetadata.overview;
+
+    document.title = `${metadata} | KWIN City Research Portal`;
+
+    const description = pageDescriptions[activeTab] ?? pageDescriptions.overview;
+    const canonicalHref = `https://kwin-city.com${window.location.pathname}`;
+
+    const setMetaContent = (selector: string, content: string) => {
+      const element = document.querySelector(selector);
+      if (element) {
+        element.setAttribute('content', content);
+      }
+    };
+
+    setMetaContent('meta[name="title"]', metadata);
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:title"]', metadata);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[name="twitter:title"]', metadata);
+    setMetaContent('meta[name="twitter:description"]', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalHref);
+  }, [activeTab]);
+
   return (
     <div className={rootClasses}>
       {/* 1. Academic Institutional Header & Governance Banner with Central Theme Engine */}
@@ -319,10 +376,10 @@ Revamped Academic Enhancements:
           />
 
           {/* Academic AI Assistant Drawer */}
-          <div className="fixed bottom-6 right-6 z-40">
+          <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40">
             <button
               onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
-              className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl hover:shadow-2xl transition-all font-bold text-xs active:scale-95"
+              className="flex items-center gap-2 px-3 sm:px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl hover:shadow-2xl transition-all font-bold text-xs active:scale-95 max-w-[calc(100vw-2rem)]"
               title="Open Academic AI Research Assistant"
             >
               <Bot className="w-4 h-4" />

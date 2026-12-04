@@ -1,0 +1,24 @@
+name: Research correction or source
+description: Suggest a stronger source, correction, or limitation.
+title: "[Research]: "
+labels: [research, needs-review]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or page to review
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+      description: Prefer an official record or stable institutional document.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: What should change and why?
+    validations:
+      required: true

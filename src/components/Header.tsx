@@ -314,7 +314,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* World-Class Structured Mega-Menu Popover */}
             {toolsDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-[720px] rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/98 dark:bg-slate-950/98 p-5 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 mt-2 w-[min(720px,calc(100vw-1.5rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/98 dark:bg-slate-950/98 p-4 sm:p-5 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
                 
                 {/* Popover Header */}
                 <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-3 mb-4">
@@ -330,7 +330,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* 3 Structured Columns */}
-                <div className="grid grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                   {toolCategories.map((category) => (
                     <div key={category.title} className="space-y-2">
                       <div>

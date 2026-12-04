@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem in the portal.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Include the page or tool, expected behaviour, and actual behaviour.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL or route
+      placeholder: https://kwin-city.com/evidence
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include browser, device, and steps when relevant.
+    validations:
+      required: true

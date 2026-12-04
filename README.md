@@ -4,6 +4,10 @@
 
 [Explore the portal](https://kwin-city.com/) · [Read the claim ledger](https://kwin-city.com/evidence) · [Browse the API](https://kwin-city.com/openapi.json) · [Read the full machine guide](https://kwin-city.com/llms-full.txt)
 
+[Search and AI discoverability guide](docs/Search-Discoverability.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+
+[Reproducibility standard](REPRODUCIBILITY.md) · [Research integrity](RESEARCH_INTEGRITY.md) · [Peer-review protocol](docs/Peer-Review.md) · [Citation metadata](CITATION.cff)
+
 ## Why this exists
 
 KWIN City is a consequential urban proposition. Consequential propositions deserve more than polished claims: they deserve sources, clear uncertainty, and tools that make it easier to ask better questions.
@@ -72,6 +76,8 @@ Validation:
 ```bash
 npm run lint
 npm run build
+npm run validate:seo
+npm run validate:research
 ```
 
 ## Notify IndexNow after publishing
@@ -105,6 +111,10 @@ If you find a stronger primary source, an outdated statement, or an ambiguity th
 4. A brief explanation of what should change and why.
 
 Do not submit personal data, land-title documents, or confidential material in public issues.
+
+## Search and AI discoverability
+
+The project publishes stable, source-linked routes plus machine-readable `llms.txt`, an extended research guide, a sitemap, Schema.org metadata, and an OpenAPI description. These surfaces help search engines, answer engines, and accessibility tools understand the project, but they do not replace source quality or editorial review. See the [discoverability guide](docs/Search-Discoverability.md) for the release checklist and publishing rules.
 
 ## Citation
 

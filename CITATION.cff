@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "KWIN City Research Portal"
+message: "If this work informs your research, please cite the repository and the specific page or dataset used."
+type: software
+authors:
+  - family-names: Ravikumar
+    given-names: "Aarti S"
+    website: "https://github.com/aartisr"
+repository-code: "https://github.com/aartisr/kwin-city-portal"
+url: "https://kwin-city.com/"
+license: MIT
+abstract: >-
+  An evidence-first open research portal for studying the proposed KWIN City
+  project and the North Bengaluru growth corridor through source-linked spatial,
+  regulatory, valuation, and due-diligence tools.
+keywords:
+  - urban research
+  - spatial analysis
+  - evidence synthesis
+  - open data
+  - North Bengaluru
+  - KWIN City
+version: 1.0.0
+date-released: 2026-12-04

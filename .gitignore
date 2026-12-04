@@ -2,6 +2,11 @@ node_modules/
 build/
 dist/
 coverage/
+dev-dist/
+test-results/
+playwright-report/
+.next/
+.next-dev/
 .DS_Store
 *.log
 .env*

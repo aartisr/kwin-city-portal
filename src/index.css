@@ -363,6 +363,34 @@ body, html {
   width: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+  min-width: 0;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+pre, code, .font-mono {
+  overflow-wrap: anywhere;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 /* Ensure tables are horizontally scrollable on mobile */
 .table-responsive {
   width: 100%;
@@ -376,5 +404,14 @@ body, html {
   a.touch-target,
   [role="button"] {
     min-height: 40px;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .overflow-x-auto {
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
 }

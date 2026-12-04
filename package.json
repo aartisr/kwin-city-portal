@@ -1,14 +1,27 @@
 {
-  "name": "react-example",
-  "private": true,
-  "version": "0.0.0",
+  "name": "kwin-city-portal",
+  "private": false,
+  "version": "1.0.0",
+  "description": "Evidence-first open research portal for KWIN City and the North Bengaluru growth corridor.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aartisr/kwin-city-portal.git"
+  },
+  "homepage": "https://kwin-city.com/",
+  "bugs": {
+    "url": "https://github.com/aartisr/kwin-city-portal/issues"
+  },
+  "keywords": ["kwin-city", "north-bengaluru", "urban-research", "spatial-analysis", "land-use", "open-data", "evidence"],
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "validate:seo": "node scripts/validate-sitemap.mjs",
+    "validate:research": "node scripts/validate-research.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -142,7 +142,7 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
   };
 
   const assistantBody = (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col h-[540px] max-h-[85vh] w-full overflow-hidden" id="ai-assistant-container">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col h-[540px] max-h-[calc(100dvh-2rem)] w-full overflow-hidden" id="ai-assistant-container">
       {/* Assistant Header */}
       <div className="bg-slate-900 px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -293,10 +293,10 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
   if (isOpen !== undefined) {
     return (
       <div 
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn"
+        className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn"
         onClick={onClose}
       >
-        <div className="w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="w-full max-w-2xl max-h-full" onClick={(e) => e.stopPropagation()}>
           {assistantBody}
         </div>
       </div>

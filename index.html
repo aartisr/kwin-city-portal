@@ -3,12 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KWIN City Website Evaluation (kwin-city.com)</title>
-    <meta name="description" content="Comprehensive 1 to 10 audit and evaluation scorecard of the kwin-city.com independent research portal and intelligence hub." />
-    <meta property="og:title" content="KWIN City Website Evaluation (kwin-city.com)" />
-    <meta property="og:description" content="Comprehensive 1 to 10 audit and evaluation scorecard of the kwin-city.com independent research portal and intelligence hub." />
+    <title>KWIN City Research Portal | North Bengaluru research</title>
+    <meta name="title" content="KWIN City Research Portal" />
+    <meta name="description" content="Independent, evidence-first research on KWIN City and the North Bengaluru growth corridor: spatial context, valuation assumptions, regulatory sources, risks, and citation-ready evidence." />
+    <meta name="author" content="Aarti S Ravikumar" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://kwin-city.com/" />
+    <meta property="og:title" content="KWIN City Research Portal" />
+    <meta property="og:description" content="Independent, evidence-first research on KWIN City and the North Bengaluru growth corridor: spatial context, valuation assumptions, regulatory sources, risks, and citation-ready evidence." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kwin-city.com/" />
+    <meta property="og:site_name" content="KWIN City Research Portal" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://kwin-city.com/og-preview.png" />
+    <meta property="og:image:alt" content="KWIN City Research Portal preview" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KWIN City Research Portal" />
+    <meta name="twitter:description" content="Evidence-first research on KWIN City and the North Bengaluru growth corridor." />
+    <meta name="twitter:image" content="https://kwin-city.com/og-preview.png" />
     <meta name="theme-color" content="#030712" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,12 +29,57 @@
     <meta name="apple-mobile-web-app-title" content="KWIN City" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="AI and machine-readable site guide" />
+    <link rel="alternate" type="application/json" href="/openapi.json" title="Public research API specification" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ResearchProject",
+            "@id": "https://kwin-city.com/#research-project",
+            "name": "KWIN City Research Portal",
+            "url": "https://kwin-city.com/",
+            "description": "Independent, evidence-first research on KWIN City and the North Bengaluru growth corridor.",
+            "founder": { "@type": "Person", "name": "Aarti S Ravikumar", "url": "https://github.com/aartisr" },
+            "sameAs": ["https://github.com/aartisr/kwin-city-portal"],
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kwin-city.com/#website",
+            "url": "https://kwin-city.com/",
+            "name": "KWIN City Research Portal",
+            "description": "Evidence-first public research, source-linked analysis, and open data tools for KWIN City and North Bengaluru.",
+            "publisher": { "@id": "https://kwin-city.com/#research-project" },
+            "inLanguage": "en-IN"
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body class="antialiased selection:bg-teal-500 selection:text-white min-h-screen">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>KWIN City Research Portal</h1>
+        <p>Independent, evidence-first research on KWIN City and the North Bengaluru growth corridor.</p>
+        <p>This portal distinguishes verified records, project proposals, and regional context. It is not an official Government of Karnataka or KIADB service, and it is not legal, financial, investment, title, survey, or engineering advice.</p>
+        <nav aria-label="Research resources">
+          <a href="/spatial">Spatial research</a> ·
+          <a href="/valuation">Valuation assumptions</a> ·
+          <a href="/regulatory">Regulatory sources</a> ·
+          <a href="/risks">Risk check</a> ·
+          <a href="/evidence">Evidence vault</a> ·
+          <a href="/llms.txt">Machine-readable guide</a> ·
+          <a href="/openapi.json">Open API</a>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
