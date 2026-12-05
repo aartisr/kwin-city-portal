@@ -23,6 +23,7 @@
     "lint": "tsc --noEmit",
     "validate:seo": "node scripts/validate-sitemap.mjs",
     "validate:publication": "node scripts/validate-publication.mjs",
+    "validate:deployment": "node scripts/validate-deployment.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "validate:research": "node scripts/validate-research.mjs",
     "validate:contrast": "node scripts/validate-contrast.mjs"

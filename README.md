@@ -10,7 +10,7 @@ Author: **Aarti S Ravikumar** · [author profile](https://github.com/aartisr) ·
 
 [Reproducibility standard](REPRODUCIBILITY.md) · [Research integrity](RESEARCH_INTEGRITY.md) · [Peer-review protocol](docs/Peer-Review.md) · [Citation metadata](CITATION.cff)
 
-[Private Vercel deployment](docs/Private-Deployment.md)
+[Public deployment](docs/Deployment.md)
 
 ## Why this exists
 
@@ -85,9 +85,9 @@ bun run validate:research
 bun run validate:contrast
 ```
 
-## Private registry deployment
+## Public deployment
 
-Vercel and CI intentionally install from the public npm registry and require no private credentials. Local developers who need the organization’s private Artifactory proxy should configure it in their user-level `~/.npmrc` or with `NPM_CONFIG_REGISTRY`; private credentials must never be committed to this repository.
+Vercel and CI install this repository entirely from the public npm registry and require no restricted repository access, authenticated package credentials, or special deployment configuration. The checked-in `.npmrc` intentionally contains only public-install-safe settings.
 
 ## Notify IndexNow after publishing
 

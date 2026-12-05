@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+
+import { readFile } from 'node:fs/promises';
+
+const files = {
+  vercel: await readFile(new URL('../vercel.json', import.meta.url), 'utf8'),
+  packageJson: await readFile(new URL('../package.json', import.meta.url), 'utf8'),
+  npmrc: await readFile(new URL('../.npmrc', import.meta.url), 'utf8'),
+  guide: await readFile(new URL('../docs/Deployment.md', import.meta.url), 'utf8'),
+};
+
+const vercel = JSON.parse(files.vercel);
+const packageJson = JSON.parse(files.packageJson);
+const restrictedDeploymentMarkers = /(?:jfrog|artifactory|_authToken)/i;
+const forbiddenFiles = Object.entries(files).filter(([, source]) => restrictedDeploymentMarkers.test(source)).map(([name]) => name);
+
+if (vercel.installCommand !== 'NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ bun install --frozen-lockfile') {
+  throw new Error('Vercel must install with the public npm registry and frozen Bun lockfile.');
+}
+if (vercel.buildCommand !== 'bun run build' || vercel.outputDirectory !== 'dist') {
+  throw new Error('Vercel build/output settings are not the expected Vite configuration.');
+}
+if (packageJson.private !== false || !packageJson.repository?.url?.includes('github.com/aartisr/kwin-city-portal')) {
+  throw new Error('Package metadata must describe the public repository.');
+}
+if (forbiddenFiles.length) {
+  throw new Error(`Restricted deployment references found in: ${forbiddenFiles.join(', ')}`);
+}
+
+console.log('Public Vercel deployment contract verified.');

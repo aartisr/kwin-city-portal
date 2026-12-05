@@ -30,6 +30,8 @@ jobs:
         run: bun run validate:seo
       - name: Validate GitHub Pages and Wiki publication quality
         run: bun run validate:publication
+      - name: Validate public Vercel deployment contract
+        run: bun run validate:deployment
       - name: Validate research governance
         run: bun run validate:research
       - name: Validate centralized contrast system
