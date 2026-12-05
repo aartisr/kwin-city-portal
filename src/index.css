@@ -106,9 +106,33 @@ html.theme-dark,
 /* Shared high-contrast header ticker. It intentionally stays dark in every
    theme so the moving content has one predictable, tested contrast surface. */
 .contrast-ticker {
-  background-color: var(--ticker-bg) !important;
+  background-color: #07111f !important;
   border-color: var(--ticker-border) !important;
   color: var(--ticker-text) !important;
+}
+
+.contrast-ticker .ticker-track {
+  width: max-content;
+  min-width: max-content;
+}
+
+.contrast-ticker .ticker-item {
+  flex-shrink: 0;
+}
+
+html.theme-academic .site-header .header-nav-item,
+html.theme-paper .site-header .header-nav-item {
+  color: #334155 !important;
+}
+
+html.theme-academic .site-header .header-nav-item:hover,
+html.theme-paper .site-header .header-nav-item:hover {
+  color: #0f172a !important;
+}
+
+html.theme-academic .site-header .header-nav-item:not([class*="bg-slate-900"]):not([class*="bg-indigo-50"]) svg,
+html.theme-paper .site-header .header-nav-item:not([class*="bg-slate-900"]):not([class*="bg-indigo-50"]) svg {
+  color: #64748b !important;
 }
 
 .contrast-ticker .ticker-live,
@@ -146,6 +170,7 @@ html.theme-dark,
 }
 
 html.high-contrast .contrast-ticker {
+  background-color: #000000 !important;
   --ticker-bg: #000000;
   --ticker-border: #ffffff;
   --ticker-text: #ffffff;

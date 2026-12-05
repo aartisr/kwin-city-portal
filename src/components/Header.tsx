@@ -226,7 +226,7 @@ export const Header: React.FC<HeaderProps> = ({
   const userInitial = user?.name ? user.name[0].toUpperCase() : 'U';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl transition-colors shadow-2xs">
+    <header className="site-header sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl transition-colors shadow-2xs">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
         
         {/* ============================================================ */}
@@ -273,7 +273,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setActiveTab(item.id);
                   setToolsDropdownOpen(false);
                 }}
-                className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`header-nav-item relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-900'
@@ -298,7 +298,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setAccountDropdownOpen(false);
               }}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              className={`header-nav-item flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 isSecondaryActive
                   ? 'border border-indigo-500/50 bg-indigo-50 text-indigo-950 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-900'

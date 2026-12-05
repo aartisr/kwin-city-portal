@@ -40,7 +40,7 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
 
           {/* Center Ticker Marquee */}
           <div className="flex-1 overflow-hidden relative">
-            <div className="animate-marquee ticker-track whitespace-nowrap flex items-center gap-8 text-[11px] font-mono">
+            <div className="animate-marquee ticker-track whitespace-nowrap flex w-max min-w-max items-center gap-8 text-[11px] font-mono">
               {[...ticks, ...ticks].map((tick, idx) => (
                 <span key={idx} className={`ticker-item inline-flex items-center gap-2 ${tick.color}`}>
                   <span>{tick.text}</span>
