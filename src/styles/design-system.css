@@ -333,6 +333,68 @@ html.theme-dark .site-header .brand-name-primary {
   color: var(--color-text-muted) !important;
 }
 
+/* Mega-menu is a light surface in the academic and paper themes. Keep its
+   hierarchy explicit so dark-theme utility classes cannot create pale text on
+   the light popover background. */
+html.theme-academic .site-tools-menu,
+html.theme-paper .site-tools-menu,
+.theme-academic .site-tools-menu,
+.theme-paper .site-tools-menu {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-academic .site-tools-menu .text-slate-900,
+html.theme-paper .site-tools-menu .text-slate-900,
+.theme-academic .site-tools-menu .text-slate-900,
+.theme-paper .site-tools-menu .text-slate-900,
+html.theme-academic .site-tools-menu .text-white,
+html.theme-paper .site-tools-menu .text-white,
+.theme-academic .site-tools-menu .text-white,
+.theme-paper .site-tools-menu .text-white {
+  color: #0f172a !important;
+}
+
+html.theme-academic .site-tools-menu .text-slate-700,
+html.theme-paper .site-tools-menu .text-slate-700,
+.theme-academic .site-tools-menu .text-slate-700,
+.theme-paper .site-tools-menu .text-slate-700,
+html.theme-academic .site-tools-menu .text-slate-500,
+html.theme-paper .site-tools-menu .text-slate-500,
+.theme-academic .site-tools-menu .text-slate-500,
+.theme-paper .site-tools-menu .text-slate-500,
+html.theme-academic .site-tools-menu .text-slate-400,
+html.theme-paper .site-tools-menu .text-slate-400,
+.theme-academic .site-tools-menu .text-slate-400,
+.theme-paper .site-tools-menu .text-slate-400 {
+  color: #334155 !important;
+}
+
+html.theme-academic .site-tools-menu button:not(.bg-emerald-600),
+html.theme-paper .site-tools-menu button:not(.bg-emerald-600) {
+  color: #334155 !important;
+}
+
+html.theme-academic .site-tools-menu button:not(.bg-emerald-600):hover,
+html.theme-paper .site-tools-menu button:not(.bg-emerald-600):hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.theme-academic .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-500,
+html.theme-paper .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-500,
+html.theme-academic .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-400,
+html.theme-paper .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-400 {
+  color: #334155 !important;
+}
+
+html.theme-dark .site-tools-menu {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-ping,

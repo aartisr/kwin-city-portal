@@ -311,7 +311,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* World-Class Structured Mega-Menu Popover */}
             {toolsDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-[min(720px,calc(100vw-1.5rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/98 dark:bg-slate-950/98 p-4 sm:p-5 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="site-tools-menu absolute right-0 mt-2 w-[min(720px,calc(100vw-1.5rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/98 dark:bg-slate-950/98 p-4 sm:p-5 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150" aria-label="Specialized research tools">
                 
                 {/* Popover Header */}
                 <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-3 mb-4">

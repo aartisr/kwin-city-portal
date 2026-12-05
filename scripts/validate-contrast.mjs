@@ -16,6 +16,7 @@ const missingTokens = requiredTokens.filter((token) => !designSystem.includes(to
 const missingThemes = requiredThemes.filter((theme) => !designSystem.includes(theme));
 const requiredPatterns = [
   'contrast-band',
+  'site-tools-menu',
   'hover:bg-slate-900',
   'text-teal-200',
   'bg-slate-950',
