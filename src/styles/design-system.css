@@ -123,14 +123,14 @@ html.high-contrast {
 /* Normalize legacy utility classes used by tool pages when a light theme is
    active. This prevents dark-on-dark and pale-on-pale combinations without
    requiring every screen to maintain its own contrast patch. */
-html.theme-academic :is(
+html.theme-academic :not(button):not(a):not([data-force-dark]):is(
   [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
   [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-950/20"],
   [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
   [class~="bg-slate-900/30"], [class~="bg-slate-900/20"], [class~="bg-slate-800/60"],
   [class~="bg-slate-800/50"], [class~="bg-slate-800/40"], [class~="bg-slate-800/30"]
 ),
-html.theme-paper :is(
+html.theme-paper :not(button):not(a):not([data-force-dark]):is(
   [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
   [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-950/20"],
   [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
@@ -142,28 +142,50 @@ html.theme-paper :is(
   border-color: var(--color-border) !important;
 }
 
-html.theme-academic :is(
+html.theme-academic :not(button):not(a):not([data-force-dark]):is(
   [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
   [class~="text-slate-400"]
 ),
-html.theme-paper :is(
+html.theme-paper :not(button):not(a):not([data-force-dark]):is(
   [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
   [class~="text-slate-400"]
 ) {
   color: var(--color-text) !important;
 }
 
-html.theme-academic :is(
+html.theme-academic :not(button):not(a):not([data-force-dark]):is(
   [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
   [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
   [class~="text-indigo-200"], [class~="text-indigo-300"]
 ),
-html.theme-paper :is(
+html.theme-paper :not(button):not(a):not([data-force-dark]):is(
   [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
   [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
   [class~="text-indigo-200"], [class~="text-indigo-300"]
 ) {
   color: var(--color-accent-strong) !important;
+}
+
+/* Dark mode uses brighter muted text than the default Tailwind slate-500 so
+   small labels remain readable on slate surfaces. */
+html.theme-dark :not(button):not(a):not([data-force-dark]):is(
+  [class~="text-slate-500"], [class~="text-slate-400"]
+) {
+  color: #cbd5e1 !important;
+}
+
+html.theme-dark :not(button):not(a):not([data-force-dark]):is(
+  [class~="border-slate-800"], [class~="border-slate-700"]
+) {
+  border-color: #475569 !important;
+}
+
+/* High-contrast mode is a final safety net for every semantic text class. */
+html.high-contrast :not(button):not(a):not([data-force-dark]):is(
+  [class~="text-slate-300"], [class~="text-slate-400"], [class~="text-slate-500"]
+) {
+  color: var(--color-text-muted) !important;
+  font-weight: 600;
 }
 
 /* Generic inverse band: feeds, alerts, tickers, and status rails can share it. */
