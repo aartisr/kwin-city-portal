@@ -5,17 +5,17 @@ This repository is configured for a public Vercel deployment. Vercel does not ne
 ## Vercel contract
 
 - Framework: Vite
-- Install command: `NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm ci`
+- Install command: `NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --no-audit --no-fund`
 - Build command: `npm run build`
 - Output directory: `dist`
 - Runtime configuration: only the environment variables required by an enabled integration
 
-Vercel uses the committed `package-lock.json` through `npm ci`. Bun remains available for local development and CI, but Vercel does not depend on a Bun lockfile version. Do not add authenticated package URLs, tokens, or local filesystem paths to `vercel.json`, `.npmrc`, source code, or GitHub Actions.
+Vercel uses the public npm registry and reconciles the committed `package-lock.json` with the current `package.json` during installation. Bun remains available for local development and CI, but Vercel does not depend on a Bun lockfile version. Do not add authenticated package URLs, tokens, or local filesystem paths to `vercel.json`, `.npmrc`, source code, or GitHub Actions.
 
 ## Local verification
 
 ```bash
-NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm ci
+NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --no-audit --no-fund
 bun run lint
 bun run validate:seo
 bun run validate:publication
