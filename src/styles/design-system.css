@@ -142,6 +142,35 @@ html.theme-paper :not(button):not(a):not([data-force-dark]):is(
   border-color: var(--color-border) !important;
 }
 
+/* ThemeContext also applies the compatibility theme class to the app shell.
+   Keep the same rules active during first paint and in embedded renders where
+   the <html> attribute may not yet have been synchronized. */
+.theme-academic,
+.theme-paper {
+  :not(button):not(a):not([data-force-dark]):is(
+    [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
+    [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-900/60"],
+    [class~="bg-slate-900/50"], [class~="bg-slate-900/40"], [class~="bg-slate-900/30"]
+  ) {
+    background-color: var(--color-surface-muted) !important;
+    color: var(--color-text) !important;
+    border-color: var(--color-border) !important;
+  }
+
+  :not(button):not(a):not([data-force-dark]):is(
+    [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
+    [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
+    [class~="text-indigo-200"], [class~="text-indigo-300"]
+  ) {
+    color: var(--color-accent-strong) !important;
+  }
+
+  button[class~="text-teal-200"], button[class~="text-teal-300"],
+  button[class~="text-cyan-200"], button[class~="text-cyan-300"] {
+    color: var(--color-accent-strong) !important;
+  }
+}
+
 html.theme-academic :not(button):not(a):not([data-force-dark]):is(
   [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
   [class~="text-slate-400"]
