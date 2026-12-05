@@ -33,6 +33,10 @@ const invalidDescriptions = routes
 const staticTitle = html.match(/<title>([^<]+)<\/title>/)?.[1];
 const staticHeadingCount = (html.match(/<h1\b/g) ?? []).length;
 const componentHeadingCount = routeComponentSources.reduce((count, source) => count + (source.match(/<h1\b/g) ?? []).length, 0);
+const requiredDiscoveryResources = ['/llms.txt', '/llms-full.txt', '/openapi.json'];
+const missingDiscoveryResources = requiredDiscoveryResources.filter((path) => !sitemapUrls.has(`${origin}${path}`));
+const requiredHtmlSignals = ['application/ld+json', 'FAQPage', 'og:image:width', 'rel="author"', 'rel="alternate" type="text/plain"'];
+const missingHtmlSignals = requiredHtmlSignals.filter((signal) => !html.includes(signal));
 
 if (missing.length) {
   throw new Error(`Indexable route(s) missing from public/sitemap.xml: ${missing.join(', ')}`);
@@ -42,6 +46,9 @@ if (invalidTitles.length || invalidDescriptions.length || !staticTitle || static
 }
 if (staticHeadingCount !== 1 || componentHeadingCount < 1) {
   throw new Error(`Heading coverage error: static fallback has ${staticHeadingCount} H1(s); route components have ${componentHeadingCount}.`);
+}
+if (missingDiscoveryResources.length || missingHtmlSignals.length) {
+  throw new Error(`Discovery coverage error: sitemap ${missingDiscoveryResources.join(', ') || 'complete'}; HTML ${missingHtmlSignals.join(', ') || 'complete'}.`);
 }
 
 console.log(`Sitemap, title, and H1 coverage verified for ${routes.length} portal routes.`);

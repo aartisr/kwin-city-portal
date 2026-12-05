@@ -56,6 +56,8 @@ import { DueDiligencePDFModal } from './components/DueDiligencePDFModal';
 import { WatchlistModal } from './components/WatchlistModal';
 import { PricingAndCheckoutModal } from './components/PricingAndCheckoutModal';
 import { UserProfileModal } from './components/UserProfileModal';
+import { DiscoverabilityContent } from './components/DiscoverabilityContent';
+import { SEARCH_FAQS } from './data/search-content';
 import type { WatchlistParcel } from './context/UserContext';
 
 // Lazy-loaded Portal Sub-modules
@@ -257,6 +259,7 @@ Revamped Academic Enhancements:
 
     const description = pageDescriptions[activeTab] ?? pageDescriptions.overview;
     const canonicalHref = `https://kwin-city.com${window.location.pathname}`;
+    const breadcrumbName = activeTab === 'overview' ? 'Research Portal' : metadata.replace(/^KWIN City\s*/, '');
 
     const setMetaContent = (selector: string, content: string) => {
       const element = document.querySelector(selector);
@@ -269,9 +272,54 @@ Revamped Academic Enhancements:
     setMetaContent('meta[name="description"]', description);
     setMetaContent('meta[property="og:title"]', metadata);
     setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[property="og:url"]', canonicalHref);
     setMetaContent('meta[name="twitter:title"]', metadata);
     setMetaContent('meta[name="twitter:description"]', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalHref);
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${canonicalHref}#webpage`,
+          url: canonicalHref,
+          name: metadata,
+          description,
+          isPartOf: { '@id': 'https://kwin-city.com/#website' },
+          about: { '@id': 'https://kwin-city.com/#research-project' },
+          inLanguage: 'en-IN',
+          isAccessibleForFree: true,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalHref}#breadcrumbs`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'KWIN City Research Portal', item: 'https://kwin-city.com/' },
+            ...(activeTab === 'overview' ? [] : [{ '@type': 'ListItem', position: 2, name: breadcrumbName, item: canonicalHref }]),
+          ],
+        },
+        ...(activeTab === 'overview'
+          ? [{
+              '@type': 'FAQPage',
+              '@id': `${canonicalHref}#faq`,
+              mainEntity: SEARCH_FAQS.map(({ question, answer }) => ({
+                '@type': 'Question',
+                name: question,
+                acceptedAnswer: { '@type': 'Answer', text: answer },
+              })),
+            }]
+          : []),
+      ],
+    };
+    let routeSchema = document.querySelector<HTMLScriptElement>('#route-schema');
+    if (!routeSchema) {
+      routeSchema = document.createElement('script');
+      routeSchema.id = 'route-schema';
+      routeSchema.type = 'application/ld+json';
+      document.head.appendChild(routeSchema);
+    }
+    routeSchema.textContent = JSON.stringify(schema);
   }, [activeTab]);
 
   return (
@@ -364,6 +412,9 @@ Revamped Academic Enhancements:
 
           {/* Global Footer */}
           <Footer onNavigateToTool={setActiveTab} />
+
+          {/* Visible answer content also powers the route's FAQ schema. */}
+          <DiscoverabilityContent />
 
           {/* PowerPalette (Cmd+K Command Palette) */}
           <PowerPalette

@@ -18,10 +18,15 @@
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://kwin-city.com/og-preview.png" />
     <meta property="og:image:alt" content="KWIN City Research Portal preview" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:updated_time" content="2026-12-04" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="KWIN City Research Portal" />
     <meta name="twitter:description" content="Evidence-first research on KWIN City and the North Bengaluru growth corridor." />
     <meta name="twitter:image" content="https://kwin-city.com/og-preview.png" />
+    <meta name="twitter:image:alt" content="KWIN City Research Portal preview" />
     <meta name="theme-color" content="#030712" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -30,7 +35,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="AI and machine-readable site guide" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Extended AI and machine-readable research guide" />
     <link rel="alternate" type="application/json" href="/openapi.json" title="Public research API specification" />
+    <link rel="author" href="https://github.com/aartisr" />
+    <link rel="me" href="https://github.com/aartisr/kwin-city-portal" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,6 +62,27 @@
             "description": "Evidence-first public research, source-linked analysis, and open data tools for KWIN City and North Bengaluru.",
             "publisher": { "@id": "https://kwin-city.com/#research-project" },
             "inLanguage": "en-IN"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kwin-city.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is KWIN City?",
+                "acceptedAnswer": { "@type": "Answer", "text": "KWIN City is a proposed Knowledge, Wellbeing, and Innovation City discussed in the North Bengaluru growth corridor. This portal provides independent research context; it is not an official Government of Karnataka or KIADB website." }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is KWIN City located?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The portal studies the Doddaballapur–Dabaspet corridor in Bengaluru Rural, Karnataka, India, including its relationship to the STRR and Kempegowda International Airport. Location and project claims should be checked against current primary records." }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the KWIN City valuation figures official?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. Valuation figures on this portal are indicative model inputs and scenarios. They are not appraisals, market guarantees, compensation orders, or investment advice." }
+              }
+            ]
           }
         ]
       }
@@ -78,6 +107,15 @@
           <a href="/llms.txt">Machine-readable guide</a> ·
           <a href="/openapi.json">Open API</a>
         </nav>
+        <section aria-labelledby="noscript-questions">
+          <h2 id="noscript-questions">Common KWIN City research questions</h2>
+          <h3>What is KWIN City?</h3>
+          <p>KWIN City is a proposed Knowledge, Wellbeing, and Innovation City discussed in the North Bengaluru growth corridor. This portal provides independent research context and is not an official government service.</p>
+          <h3>Where is KWIN City located?</h3>
+          <p>The portal studies the Doddaballapur–Dabaspet corridor in Bengaluru Rural, Karnataka, including its relationship to the STRR and Kempegowda International Airport.</p>
+          <h3>Are valuation figures official?</h3>
+          <p>No. Portal valuations are indicative model inputs and scenarios, not appraisals, market guarantees, compensation orders, or investment advice.</p>
+        </section>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

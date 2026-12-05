@@ -123,6 +123,8 @@ Do not submit personal data, land-title documents, or confidential material in p
 
 The project publishes stable, source-linked routes plus machine-readable `llms.txt`, an extended research guide, a sitemap, Schema.org metadata, and an OpenAPI description. These surfaces help search engines, answer engines, and accessibility tools understand the project, but they do not replace source quality or editorial review. See the [discoverability guide](docs/Search-Discoverability.md) for the release checklist and publishing rules.
 
+The homepage also publishes concise, visible answers to common questions about KWIN City, location context, verification, valuation assumptions, and authorship. Route pages expose canonical URLs, breadcrumbs, page-specific descriptions, and machine-readable WebPage metadata so search engines can index a topic rather than only the application shell.
+
 ## Citation
 
 > KWIN City Research Portal. Independent evidence-first research on KWIN City and North Bengaluru. https://kwin-city.com/

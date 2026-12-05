@@ -9,6 +9,8 @@ This project treats discoverability as a publishing and trust problem, not a key
 - `public/robots.txt` identifies the sitemap and permits public research resources.
 - `public/llms.txt` and `public/llms-full.txt` provide concise and extended machine-readable context.
 - `public/openapi.json` describes the read-only research API.
+- The application publishes route-level `WebPage` and `BreadcrumbList` JSON-LD, while the homepage publishes a visible FAQ section and matching `FAQPage` schema.
+- The no-JavaScript fallback in `index.html` repeats the core research orientation and common answers for basic crawlers and link previews.
 - The repository README, Wiki, issues, and contribution files provide citation and provenance context for developers and answer engines.
 
 ## Editorial rules for AEO, GEO, AXO, and AIO
@@ -25,5 +27,6 @@ This project treats discoverability as a publishing and trust problem, not a key
 - Update the relevant route description and sitemap entry.
 - Check canonical, title, description, Open Graph, and JSON-LD output.
 - Update `llms.txt` when facts, sources, authorship, or routes change.
+- Keep visible FAQ answers and their JSON-LD synchronized; never add a question to schema that is not represented in the user-facing page.
 - Run `npm run lint`, `npm run validate:seo`, and `npm run build`.
 - Submit changed URLs to Search Console and IndexNow after deployment, where ownership is configured.
