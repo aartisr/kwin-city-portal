@@ -120,6 +120,52 @@ html.high-contrast {
   outline-offset: 2px;
 }
 
+/* Normalize legacy utility classes used by tool pages when a light theme is
+   active. This prevents dark-on-dark and pale-on-pale combinations without
+   requiring every screen to maintain its own contrast patch. */
+html.theme-academic :is(
+  [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
+  [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-950/20"],
+  [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
+  [class~="bg-slate-900/30"], [class~="bg-slate-900/20"], [class~="bg-slate-800/60"],
+  [class~="bg-slate-800/50"], [class~="bg-slate-800/40"], [class~="bg-slate-800/30"]
+),
+html.theme-paper :is(
+  [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
+  [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-950/20"],
+  [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
+  [class~="bg-slate-900/30"], [class~="bg-slate-900/20"], [class~="bg-slate-800/60"],
+  [class~="bg-slate-800/50"], [class~="bg-slate-800/40"], [class~="bg-slate-800/30"]
+) {
+  background-color: var(--color-surface-muted) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.theme-academic :is(
+  [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
+  [class~="text-slate-400"]
+),
+html.theme-paper :is(
+  [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
+  [class~="text-slate-400"]
+) {
+  color: var(--color-text) !important;
+}
+
+html.theme-academic :is(
+  [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
+  [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
+  [class~="text-indigo-200"], [class~="text-indigo-300"]
+),
+html.theme-paper :is(
+  [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
+  [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
+  [class~="text-indigo-200"], [class~="text-indigo-300"]
+) {
+  color: var(--color-accent-strong) !important;
+}
+
 /* Generic inverse band: feeds, alerts, tickers, and status rails can share it. */
 .contrast-band {
   background-color: var(--color-inverse-surface) !important;
