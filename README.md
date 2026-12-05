@@ -84,7 +84,7 @@ bun run validate:research
 
 ## Private registry deployment
 
-Dependencies are resolved through the organization’s private Artifactory npm proxy. Set `NPM_TOKEN` in the Vercel project for Production and Preview environments before deploying. The token is consumed by `.npmrc` at install time and must never be committed to the repository.
+Vercel and CI intentionally install from the public npm registry and require no private credentials. Local developers who need the organization’s private Artifactory proxy should configure it in their user-level `~/.npmrc` or with `NPM_CONFIG_REGISTRY`; private credentials must never be committed to this repository.
 
 ## Notify IndexNow after publishing
 

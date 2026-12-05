@@ -1,26 +1,27 @@
 # Private Vercel deployment
 
-This repository intentionally does not use the public npm registry. Vercel installs dependencies with Bun from the committed `bun.lock` file and authenticates to the private Artifactory npm proxy using `NPM_TOKEN`.
+Vercel and CI use the public npm registry. Private Artifactory access is a local-development option only and is not required or expected in the Vercel build environment.
 
-## Vercel project setup
+## Local-only private registry setup
 
-Add this environment variable in the Vercel project for both **Preview** and **Production**:
+Configure the private registry in your user-level npm configuration or shell:
 
 ```text
-NPM_TOKEN=<private Artifactory access token>
+registry=https://centraluhg.jfrog.io/artifactory/api/npm/tenant-compass-npm-vir/
+always-auth=true
+//centraluhg.jfrog.io/artifactory/api/npm/tenant-compass-npm-vir/:_authToken=<private Artifactory access token>
 ```
 
-Use a read-only token scoped to package download access. Do not put the token in `vercel.json`, `.npmrc`, source code, or GitHub Actions logs.
+Use a read-only token scoped to package download access. Do not put the token in this repository, `vercel.json`, source code, or GitHub Actions logs.
 
 ## Verify before deployment
 
 ```bash
-export NPM_TOKEN='…'
-bun install --frozen-lockfile
+NPM_CONFIG_REGISTRY=https://centraluhg.jfrog.io/artifactory/api/npm/tenant-compass-npm-vir/ bun install --frozen-lockfile
 bun run lint
 bun run validate:seo
 bun run validate:research
 bun run build
 ```
 
-The Vercel configuration uses the same commands and private registry path. If installation returns `401`, the token is missing, expired, or lacks read access to the Artifactory virtual repository; code changes cannot fix that server-side permission.
+Vercel uses the same Bun lockfile and install command, but resolves packages from public npm without private credentials. If local installation returns `401`, the private token is missing, expired, or lacks read access to the Artifactory virtual repository.

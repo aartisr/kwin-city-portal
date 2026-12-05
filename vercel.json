@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "installCommand": "bun install --frozen-lockfile",
+  "installCommand": "NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ bun install --frozen-lockfile",
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
   "crons": [
