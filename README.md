@@ -95,7 +95,8 @@ IndexNow can notify participating search engines when a public URL changes. It v
 
 ```bash
 cp .env.indexnow.example .env.indexnow
-# Set two unique keys in .env.indexnow, then load them into your shell.
+# Set two unique keys in .env.indexnow, then load them into your shell. The
+# matching key files must be deployed and publicly reachable first.
 set -a && source .env.indexnow && set +a
 
 # Create the public verification files, commit them, and deploy first.
@@ -107,6 +108,8 @@ npm run indexnow
 # Submit only after each key file is publicly reachable.
 npm run indexnow -- --submit
 ```
+
+The current repository does not contain live IndexNow credentials. Do not submit until `npm run indexnow` prints a dry-run payload for both hosts and `curl -sSI` confirms both key URLs return `200` after deployment.
 
 The script deliberately skips GitHub Wiki URLs: their host is `github.com`, where a repository cannot host the required IndexNow ownership key. Internal links and ordinary crawling remain the appropriate discovery path for the Wiki.
 
