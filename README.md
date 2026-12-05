@@ -8,6 +8,8 @@
 
 [Reproducibility standard](REPRODUCIBILITY.md) · [Research integrity](RESEARCH_INTEGRITY.md) · [Peer-review protocol](docs/Peer-Review.md) · [Citation metadata](CITATION.cff)
 
+[Private Vercel deployment](docs/Private-Deployment.md)
+
 ## Why this exists
 
 KWIN City is a consequential urban proposition. Consequential propositions deserve more than polished claims: they deserve sources, clear uncertainty, and tools that make it easier to ask better questions.
@@ -67,18 +69,22 @@ We prioritize, in order:
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Validation:
 
 ```bash
-npm run lint
-npm run build
-npm run validate:seo
-npm run validate:research
+bun run lint
+bun run build
+bun run validate:seo
+bun run validate:research
 ```
+
+## Private registry deployment
+
+Dependencies are resolved through the organization’s private Artifactory npm proxy. Set `NPM_TOKEN` in the Vercel project for Production and Preview environments before deploying. The token is consumed by `.npmrc` at install time and must never be committed to the repository.
 
 ## Notify IndexNow after publishing
 

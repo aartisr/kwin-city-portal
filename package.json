@@ -9,6 +9,7 @@
     "url": "https://github.com/aartisr/kwin-city-portal.git"
   },
   "homepage": "https://kwin-city.com/",
+  "packageManager": "bun@1.4.2",
   "bugs": {
     "url": "https://github.com/aartisr/kwin-city-portal/issues"
   },
