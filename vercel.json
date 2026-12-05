@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "installCommand": "NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --no-audit --no-fund",
+  "installCommand": "NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --include=dev --no-audit --no-fund",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "crons": [

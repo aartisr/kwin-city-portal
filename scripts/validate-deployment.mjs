@@ -14,7 +14,7 @@ const packageJson = JSON.parse(files.packageJson);
 const restrictedDeploymentMarkers = /(?:jfrog|artifactory|_authToken)/i;
 const forbiddenFiles = Object.entries(files).filter(([, source]) => restrictedDeploymentMarkers.test(source)).map(([name]) => name);
 
-if (vercel.installCommand !== 'NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --no-audit --no-fund') {
+if (vercel.installCommand !== 'NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --include=dev --no-audit --no-fund') {
   throw new Error('Vercel must install with the public npm registry and reconcile the npm lockfile.');
 }
 if (vercel.buildCommand !== 'npm run build' || vercel.outputDirectory !== 'dist') {

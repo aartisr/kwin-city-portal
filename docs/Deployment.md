@@ -5,7 +5,7 @@ This repository is configured for a public Vercel deployment. Vercel does not ne
 ## Vercel contract
 
 - Framework: Vite
-- Install command: `NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --no-audit --no-fund`
+- Install command: `NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --include=dev --no-audit --no-fund`
 - Build command: `npm run build`
 - Output directory: `dist`
 - Runtime configuration: only the environment variables required by an enabled integration
@@ -15,7 +15,7 @@ Vercel uses the public npm registry and reconciles the committed `package-lock.j
 ## Local verification
 
 ```bash
-NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --no-audit --no-fund
+NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --include=dev --no-audit --no-fund
 bun run lint
 bun run validate:seo
 bun run validate:publication
