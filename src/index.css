@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/design-system.css";
 
 @keyframes marquee {
   0% { transform: translateX(0%); }
@@ -33,32 +34,20 @@
    ======================================================== */
 
 :root {
-  --font-serif: 'Newsreader', Georgia, Cambria, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --transition-theme: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
-  --ticker-bg: #07111f;
-  --ticker-border: #176b62;
-  --ticker-text: #e6f4f1;
-  --ticker-muted: #b6c8d1;
-  --ticker-accent: #99f6e4;
-  --ticker-icon: #fcd34d;
-  --ticker-action-bg: #12443d;
-  --ticker-action-border: #34d399;
 }
 
 /* 1. ACADEMIC ARCHIVAL THEME (Default: Scholarly Warm Parchment) */
 html.theme-academic,
 .theme-academic {
-  --bg-canvas: #faf9f5;
-  --bg-card: #ffffff;
-  --bg-card-subtle: #f4f3ed;
-  --bg-card-hover: #fcfbf8;
-  --border-card: #e2dfd4;
-  --border-strong: #cbd5e1;
-  --ink-heading: #0f172a;
-  --ink-body: #1e293b;
-  --ink-muted: #475569;
+  --bg-canvas: var(--color-canvas);
+  --bg-card: var(--color-surface);
+  --bg-card-subtle: var(--color-surface-muted);
+  --bg-card-hover: var(--color-surface-hover);
+  --border-card: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --ink-heading: var(--color-heading);
+  --ink-body: var(--color-text);
+  --ink-muted: var(--color-text-muted);
   background-color: #faf9f5 !important;
   color: #1e293b !important;
 }
@@ -66,15 +55,15 @@ html.theme-academic,
 /* 2. CRISP PAPER LIGHT THEME (Pure Editorial White) */
 html.theme-paper,
 .theme-paper {
-  --bg-canvas: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-subtle: #f8fafc;
-  --bg-card-hover: #f1f5f9;
-  --border-card: #e2e8f0;
-  --border-strong: #94a3b8;
-  --ink-heading: #020617;
-  --ink-body: #0f172a;
-  --ink-muted: #334155;
+  --bg-canvas: var(--color-canvas);
+  --bg-card: var(--color-surface);
+  --bg-card-subtle: var(--color-surface-muted);
+  --bg-card-hover: var(--color-surface-hover);
+  --border-card: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --ink-heading: var(--color-heading);
+  --ink-body: var(--color-text);
+  --ink-muted: var(--color-text-muted);
   background-color: #ffffff !important;
   color: #0f172a !important;
 }
@@ -82,111 +71,17 @@ html.theme-paper,
 /* 3. OBSIDIAN DARK THEME (Classic Dark Terminal) */
 html.theme-dark,
 .theme-dark {
-  --bg-canvas: #090d16;
-  --bg-card: #0f172a;
-  --bg-card-subtle: #1e293b;
-  --bg-card-hover: #1e293b;
-  --border-card: #1e293b;
-  --border-strong: #334155;
-  --ink-heading: #f8fafc;
-  --ink-body: #e2e8f0;
-  --ink-muted: #94a3b8;
-  --ticker-bg: #050b14;
-  --ticker-border: #176b62;
-  --ticker-text: #f1f5f9;
-  --ticker-muted: #cbd5e1;
-  --ticker-accent: #a7f3d0;
-  --ticker-icon: #fde68a;
-  --ticker-action-bg: #123d38;
-  --ticker-action-border: #34d399;
+  --bg-canvas: var(--color-canvas);
+  --bg-card: var(--color-surface);
+  --bg-card-subtle: var(--color-surface-muted);
+  --bg-card-hover: var(--color-surface-hover);
+  --border-card: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --ink-heading: var(--color-heading);
+  --ink-body: var(--color-text);
+  --ink-muted: var(--color-text-muted);
   background-color: #090d16 !important;
   color: #e2e8f0 !important;
-}
-
-/* Shared high-contrast header ticker. It intentionally stays dark in every
-   theme so the moving content has one predictable, tested contrast surface. */
-.contrast-ticker {
-  background-color: #07111f !important;
-  border-color: var(--ticker-border) !important;
-  color: var(--ticker-text) !important;
-}
-
-.contrast-ticker .ticker-track {
-  width: max-content;
-  min-width: max-content;
-}
-
-.contrast-ticker .ticker-item {
-  flex-shrink: 0;
-}
-
-html.theme-academic .site-header .header-nav-item,
-html.theme-paper .site-header .header-nav-item {
-  color: #334155 !important;
-}
-
-html.theme-academic .site-header .header-nav-item:hover,
-html.theme-paper .site-header .header-nav-item:hover {
-  color: #0f172a !important;
-}
-
-html.theme-academic .site-header .header-nav-item:not([class*="bg-slate-900"]):not([class*="bg-indigo-50"]) svg,
-html.theme-paper .site-header .header-nav-item:not([class*="bg-slate-900"]):not([class*="bg-indigo-50"]) svg {
-  color: #64748b !important;
-}
-
-.contrast-ticker .ticker-live,
-.contrast-ticker .ticker-item {
-  color: var(--ticker-accent) !important;
-}
-
-.contrast-ticker .ticker-live {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
-}
-
-.contrast-ticker .ticker-icon,
-.contrast-ticker .ticker-action-icon {
-  color: var(--ticker-icon) !important;
-}
-
-.contrast-ticker .ticker-divider {
-  color: var(--ticker-muted) !important;
-}
-
-.contrast-ticker .ticker-action {
-  background-color: var(--ticker-action-bg) !important;
-  border-color: var(--ticker-action-border) !important;
-  color: var(--ticker-text) !important;
-}
-
-.contrast-ticker .ticker-action:focus-visible {
-  outline: 3px solid var(--ticker-text) !important;
-  outline-offset: 2px;
-}
-
-.contrast-ticker:focus-within .animate-marquee,
-.contrast-ticker:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-html.high-contrast .contrast-ticker {
-  background-color: #000000 !important;
-  --ticker-bg: #000000;
-  --ticker-border: #ffffff;
-  --ticker-text: #ffffff;
-  --ticker-muted: #ffffff;
-  --ticker-accent: #b7ffdf;
-  --ticker-icon: #fff59d;
-  --ticker-action-bg: #0b5d4f;
-  --ticker-action-border: #ffffff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-ping,
-  .animate-bounce {
-    animation: none !important;
-  }
 }
 
 /* ========================================================

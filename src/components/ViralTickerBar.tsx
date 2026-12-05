@@ -22,7 +22,7 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
 
   return (
     <>
-      <div className="contrast-ticker relative z-30 overflow-hidden border-b text-xs py-2 backdrop-blur-md shadow-md" data-force-dark>
+      <div className="contrast-band relative z-30 overflow-hidden border-b text-xs py-2 backdrop-blur-md shadow-md" data-force-dark>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
           {/* Left Live Badge */}
@@ -31,8 +31,8 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span className="ticker-live inline-flex items-center gap-1 font-mono font-bold text-[11px] uppercase tracking-wider">
-              <Flame className="ticker-icon h-3.5 w-3.5 animate-bounce" />
+            <span className="band-live inline-flex items-center gap-1 font-mono font-bold text-[11px] uppercase tracking-wider">
+              <Flame className="band-icon h-3.5 w-3.5 animate-bounce" />
               <span className="hidden sm:inline">KWIN City Live Intelligence Pulse</span>
               <span className="sm:hidden">KWIN Live</span>
             </span>
@@ -40,11 +40,11 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
 
           {/* Center Ticker Marquee */}
           <div className="flex-1 overflow-hidden relative">
-            <div className="animate-marquee ticker-track whitespace-nowrap flex w-max min-w-max items-center gap-8 text-[11px] font-mono">
+            <div className="animate-marquee band-track whitespace-nowrap flex w-max min-w-max items-center gap-8 text-[11px] font-mono">
               {[...ticks, ...ticks].map((tick, idx) => (
-                <span key={idx} className={`ticker-item inline-flex items-center gap-2 ${tick.color}`}>
+                <span key={idx} className={`band-item inline-flex items-center gap-2 ${tick.color}`}>
                   <span>{tick.text}</span>
-                  <span className="ticker-divider" aria-hidden="true">|</span>
+                  <span className="band-divider" aria-hidden="true">|</span>
                 </span>
               ))}
             </div>
@@ -54,9 +54,9 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
           <div className="shrink-0 flex items-center gap-2">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="ticker-action inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold hover:brightness-110 transition-all shadow-sm hover:scale-105"
+              className="band-action inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold hover:brightness-110 transition-all shadow-sm hover:scale-105"
             >
-              <Sparkles className="ticker-action-icon h-3 w-3" />
+              <Sparkles className="band-action-icon h-3 w-3" />
               <span className="hidden sm:inline">Share Viral Infra Card</span>
               <span className="sm:hidden">Share Card</span>
             </button>

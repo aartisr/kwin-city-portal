@@ -1,0 +1,181 @@
+/*
+ * KWIN City design system
+ * -----------------------
+ * Components should consume semantic tokens/classes from this file instead
+ * of inventing per-component contrast rules. ThemeContext keeps data-theme,
+ * data-contrast, and compatibility classes in sync on <html>.
+ */
+
+:root {
+  --font-serif: 'Newsreader', Georgia, Cambria, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition-theme: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+
+  --color-canvas: #faf9f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f3ed;
+  --color-surface-hover: #fcfbf8;
+  --color-border: #e2dfd4;
+  --color-border-strong: #cbd5e1;
+  --color-heading: #0f172a;
+  --color-text: #1e293b;
+  --color-text-muted: #475569;
+  --color-accent: #047857;
+  --color-accent-strong: #065f46;
+  --color-on-accent: #ffffff;
+  --color-focus: #0f766e;
+
+  /* Deliberately stable dark surface for alerts, feeds, and moving bands. */
+  --color-inverse-surface: #07111f;
+  --color-inverse-border: #176b62;
+  --color-inverse-heading: #f8fafc;
+  --color-inverse-text: #e6f4f1;
+  --color-inverse-muted: #b6c8d1;
+  --color-inverse-accent: #99f6e4;
+  --color-inverse-icon: #fcd34d;
+  --color-inverse-action: #12443d;
+  --color-inverse-action-border: #34d399;
+}
+
+html[data-theme='paper'],
+html.theme-paper {
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #94a3b8;
+  --color-heading: #020617;
+  --color-text: #0f172a;
+  --color-text-muted: #334155;
+  --color-accent: #047857;
+  --color-accent-strong: #065f46;
+  --color-focus: #0f766e;
+}
+
+html[data-theme='dark'],
+html.theme-dark {
+  --color-canvas: #090d16;
+  --color-surface: #0f172a;
+  --color-surface-muted: #1e293b;
+  --color-surface-hover: #1e293b;
+  --color-border: #1e293b;
+  --color-border-strong: #334155;
+  --color-heading: #f8fafc;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-accent: #34d399;
+  --color-accent-strong: #6ee7b7;
+  --color-on-accent: #052e2b;
+  --color-focus: #5eead4;
+  --color-inverse-surface: #050b14;
+  --color-inverse-text: #f1f5f9;
+  --color-inverse-muted: #cbd5e1;
+  --color-inverse-accent: #a7f3d0;
+  --color-inverse-icon: #fde68a;
+  --color-inverse-action: #123d38;
+}
+
+html[data-contrast='high'],
+html.high-contrast {
+  --color-border: #334155;
+  --color-border-strong: #0f172a;
+  --color-heading: #000000;
+  --color-text: #000000;
+  --color-text-muted: #1e293b;
+  --color-focus: #000000;
+  --color-inverse-surface: #000000;
+  --color-inverse-border: #ffffff;
+  --color-inverse-heading: #ffffff;
+  --color-inverse-text: #ffffff;
+  --color-inverse-muted: #ffffff;
+  --color-inverse-accent: #b7ffdf;
+  --color-inverse-icon: #fff59d;
+  --color-inverse-action: #0b5d4f;
+  --color-inverse-action-border: #ffffff;
+}
+
+/* Semantic surfaces and typography. */
+.theme-surface {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.theme-surface-muted {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.theme-heading { color: var(--color-heading); }
+.theme-text { color: var(--color-text); }
+.theme-text-muted { color: var(--color-text-muted); }
+.theme-border { border-color: var(--color-border); }
+.theme-border-strong { border-color: var(--color-border-strong); }
+
+.theme-focusable:focus-visible {
+  outline: 3px solid var(--color-focus) !important;
+  outline-offset: 2px;
+}
+
+/* Generic inverse band: feeds, alerts, tickers, and status rails can share it. */
+.contrast-band {
+  background-color: var(--color-inverse-surface) !important;
+  border-color: var(--color-inverse-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+
+.contrast-band .band-track {
+  width: max-content;
+  min-width: max-content;
+}
+
+.contrast-band .band-item { flex-shrink: 0; }
+
+.contrast-band .band-live,
+.contrast-band .band-item {
+  color: var(--color-inverse-accent) !important;
+}
+
+.contrast-band .band-icon,
+.contrast-band .band-action-icon {
+  color: var(--color-inverse-icon) !important;
+}
+
+.contrast-band .band-divider { color: var(--color-inverse-muted) !important; }
+
+.contrast-band .band-action {
+  background-color: var(--color-inverse-action) !important;
+  border-color: var(--color-inverse-action-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+
+.contrast-band .band-action:focus-visible {
+  outline: 3px solid var(--color-inverse-text) !important;
+  outline-offset: 2px;
+}
+
+html.theme-academic .site-header .header-nav-item,
+html.theme-paper .site-header .header-nav-item {
+  color: #334155 !important;
+}
+
+html.theme-academic .site-header .header-nav-item:hover,
+html.theme-paper .site-header .header-nav-item:hover {
+  color: #0f172a !important;
+}
+
+html.theme-academic .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-indigo-50']) svg,
+html.theme-paper .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-indigo-50']) svg {
+  color: #64748b !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
