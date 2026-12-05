@@ -11,3 +11,7 @@ playwright-report/
 *.log
 .env*
 !.env.example
+
+# The GitHub Wiki is maintained as its own public repository and must not be
+# cloned as a deployment submodule into the Vercel application.
+/kwin-city-portal.wiki/

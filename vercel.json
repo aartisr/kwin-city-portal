@@ -1,7 +1,7 @@
 {
   "framework": "vite",
-  "installCommand": "NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ bun install --frozen-lockfile",
-  "buildCommand": "bun run build",
+  "installCommand": "NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm ci",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "crons": [
     {
