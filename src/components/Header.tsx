@@ -108,14 +108,14 @@ export const Header: React.FC<HeaderProps> = ({
     { 
       id: 'spatial', 
       label: 'Masterplan GIS', 
-      shortLabel: 'GIS Map',
+      shortLabel: 'Map',
       icon: MapPin, 
       desc: '5,800-acre cadastral explorer' 
     },
     { 
       id: 'feasibility', 
       label: 'Survey Audit', 
-      shortLabel: 'Survey Audit',
+      shortLabel: 'Survey',
       icon: Compass, 
       desc: 'Section 28 & compensation payout',
       badge: 'Statutory'
@@ -227,7 +227,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="site-header sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl transition-colors shadow-2xs">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-3 px-3 sm:px-6 lg:px-8">
         
         {/* ============================================================ */}
         {/* ZONE 1: BRAND & CREDIBILITY LOCKUP                           */}
@@ -237,7 +237,8 @@ export const Header: React.FC<HeaderProps> = ({
             setActiveTab('overview');
             setMobileMenuOpen(false);
           }}
-          className="flex cursor-pointer items-center gap-2 sm:gap-2.5 transition-opacity hover:opacity-90 shrink-0"
+          className="site-brand flex w-[145px] shrink-0 cursor-pointer items-center gap-2 sm:w-[190px] sm:gap-2.5 transition-opacity hover:opacity-90"
+          aria-label="KWIN City Research Portal home"
         >
           {/* Geometric Tech Emblem */}
           <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-500 p-0.5 shadow-sm shadow-emerald-600/20 shrink-0">
@@ -246,14 +247,15 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          <div className="shrink-0">
+          <div className="min-w-0">
             <div className="flex items-center whitespace-nowrap">
-              <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white leading-none select-none">
-                KWIN<span className="text-emerald-600 dark:text-emerald-400 font-black">·CITY</span>
+              <span className="brand-name text-base sm:text-lg font-black tracking-tight leading-none select-none">
+                <span className="brand-name-primary">KWIN</span>{' '}
+                <span className="brand-name-accent">City</span>
               </span>
             </div>
-            <p className="text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 hidden xl:block leading-none mt-1">
-              5,800-Acre Land Intelligence Clearinghouse
+            <p className="brand-subtitle text-[10px] font-medium tracking-wide hidden sm:block leading-none mt-1 truncate">
+              Research Portal
             </p>
           </div>
         </div>
@@ -261,7 +263,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* ============================================================ */}
         {/* ZONE 2: PRIMARY NAVIGATION BAR (Sleek, Uncrowded Hierarchy)  */}
         {/* ============================================================ */}
-        <nav className="hidden lg:flex items-center space-x-1">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label="Primary navigation">
           {primaryNav.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -281,12 +283,7 @@ export const Header: React.FC<HeaderProps> = ({
                 title={item.desc}
               >
                 <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-emerald-300 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`} />
-                <span>{item.label}</span>
-                {item.badge && !isActive && (
-                  <span className="rounded bg-emerald-100 dark:bg-emerald-950/80 px-1 py-0.2 text-[9px] font-mono font-bold text-emerald-800 dark:text-emerald-300">
-                    {item.badge}
-                  </span>
-                )}
+                  <span className="whitespace-nowrap">{item.shortLabel ?? item.label}</span>
               </button>
             );
           })}
@@ -307,7 +304,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Compass className={`h-3.5 w-3.5 ${isSecondaryActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}`} />
               <span>
-                {isSecondaryActive ? activeSecondaryTool?.label : 'Intelligence & Tools'}
+                Tools
               </span>
               <ChevronDown className={`h-3 w-3 text-slate-400 transition-transform duration-200 ${toolsDropdownOpen ? 'rotate-180' : ''}`} />
             </button>

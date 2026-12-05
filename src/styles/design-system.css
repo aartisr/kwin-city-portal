@@ -172,6 +172,23 @@ html.theme-paper .site-header .header-nav-item:not([class*='bg-slate-900']):not(
   color: #64748b !important;
 }
 
+html.theme-academic .site-header .brand-name-primary,
+html.theme-paper .site-header .brand-name-primary {
+  color: #0f172a !important;
+}
+
+html.theme-dark .site-header .brand-name-primary {
+  color: #f8fafc !important;
+}
+
+.site-header .brand-name-accent {
+  color: var(--color-accent) !important;
+}
+
+.site-header .brand-subtitle {
+  color: var(--color-text-muted) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-ping,
