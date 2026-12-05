@@ -80,6 +80,7 @@ bun run lint
 bun run build
 bun run validate:seo
 bun run validate:research
+bun run validate:contrast
 ```
 
 ## Private registry deployment

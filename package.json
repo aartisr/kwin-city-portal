@@ -22,7 +22,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "validate:seo": "node scripts/validate-sitemap.mjs",
-    "validate:research": "node scripts/validate-research.mjs"
+    "validate:research": "node scripts/validate-research.mjs",
+    "validate:contrast": "node scripts/validate-contrast.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

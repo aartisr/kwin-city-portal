@@ -169,6 +169,39 @@ html.theme-paper :not(button):not(a):not([data-force-dark]):is(
   button[class~="text-cyan-200"], button[class~="text-cyan-300"] {
     color: var(--color-accent-strong) !important;
   }
+
+  :not(button):not(a):not([data-force-dark]):is(
+    [class~="bg-slate-950"], [class~="bg-slate-900"], [class~="bg-slate-800"],
+    [class*="bg-slate-950/"], [class*="bg-slate-900/"], [class*="bg-slate-800/"],
+    [class*="bg-teal-950"], [class*="bg-cyan-950"], [class*="bg-emerald-950"],
+    [class*="bg-indigo-950"], [class*="bg-blue-950"], [class*="bg-amber-950"],
+    [class*="bg-purple-950"]
+  ) {
+    background-color: var(--color-surface-muted) !important;
+    color: var(--color-text) !important;
+    border-color: var(--color-border) !important;
+  }
+
+  :not(button):not(a):not([data-force-dark]):is(
+    [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
+    [class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"],
+    [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
+    [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
+    [class~="text-indigo-200"], [class~="text-indigo-300"], [class~="text-blue-200"],
+    [class~="text-blue-300"], [class~="text-purple-200"], [class~="text-purple-300"],
+    [class~="text-amber-200"], [class~="text-amber-300"]
+  ) {
+    color: var(--color-text) !important;
+  }
+
+  :is([class*="hover:bg-slate-900"], [class*="hover:bg-slate-800"]):hover {
+    background-color: var(--color-surface-hover) !important;
+    color: var(--color-heading) !important;
+  }
+
+  :is([class*="hover:text-slate-200"], [class*="hover:text-slate-300"]):hover {
+    color: var(--color-heading) !important;
+  }
 }
 
 html.theme-academic :not(button):not(a):not([data-force-dark]):is(

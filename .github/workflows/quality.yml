@@ -30,5 +30,7 @@ jobs:
         run: bun run validate:seo
       - name: Validate research governance
         run: bun run validate:research
+      - name: Validate centralized contrast system
+        run: bun run validate:contrast
       - name: Build production bundle
         run: bun run build
