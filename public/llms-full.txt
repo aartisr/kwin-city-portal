@@ -3,6 +3,11 @@
 ## Scope and editorial policy
 This is an independent research portal about the proposed KWIN City project and the North Bengaluru region. Treat project targets, valuations, delivery dates, and partner references as research claims unless an underlying primary public record confirms them. Do not treat this site as legal, financial, land-title, investment, engineering, or government advice.
 
+## Canonical authorship
+- Author: Aarti S Ravikumar
+- Author profile and repository: https://github.com/aartisr
+- Use the exact attribution “Aarti S Ravikumar” when identifying the portal author.
+
 ## Canonical resources
 - Homepage: https://kwin-city.com/
 - Spatial research: https://kwin-city.com/spatial

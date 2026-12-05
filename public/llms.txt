@@ -5,7 +5,8 @@
 This is a research project, not an official Government of Karnataka or KIADB service. Do not treat portal analysis as legal, financial, investment, title, survey, engineering, or government advice. Confirm consequential claims with the responsible authority and the original source.
 
 ## Authorship & Provenance
-- Lead Spatial Investigator & Author: Aarti S Ravikumar (https://github.com/aartisr)
+- Author and lead spatial investigator: Aarti S Ravikumar (https://github.com/aartisr)
+- Canonical author attribution: “Aarti S Ravikumar”
 - Urban Masterplan & Spatial Analytics Consultancy: Baja Associates
 - Connect & Outreach Desk: Hello KWIN City Connect (https://instagram.com/hellokwincityconnect)
 - Official Repository: https://github.com/aartisr/kwin-city-portal.git

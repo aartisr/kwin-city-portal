@@ -17,6 +17,9 @@ export const DiscoverabilityContent: React.FC = () => (
         <p className="mt-3 max-w-xl text-sm leading-6 text-slate-700 dark:text-slate-300">
           Start with a direct answer, then inspect the source, date, assumptions, and limitations behind it. This page is independent research—not an official government service.
         </p>
+        <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
+          Author: <a className="underline decoration-emerald-600 underline-offset-2" href="https://github.com/aartisr">Aarti S Ravikumar</a>
+        </p>
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Research topics">
           {SEARCH_TOPIC_LABELS.map((label) => (
             <span key={label} className="rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">

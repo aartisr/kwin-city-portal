@@ -35,7 +35,7 @@ const staticHeadingCount = (html.match(/<h1\b/g) ?? []).length;
 const componentHeadingCount = routeComponentSources.reduce((count, source) => count + (source.match(/<h1\b/g) ?? []).length, 0);
 const requiredDiscoveryResources = ['/llms.txt', '/llms-full.txt', '/openapi.json'];
 const missingDiscoveryResources = requiredDiscoveryResources.filter((path) => !sitemapUrls.has(`${origin}${path}`));
-const requiredHtmlSignals = ['application/ld+json', 'FAQPage', 'og:image:width', 'rel="author"', 'rel="alternate" type="text/plain"'];
+const requiredHtmlSignals = ['application/ld+json', 'FAQPage', 'Aarti S Ravikumar', 'citation_author', 'og:image:width', 'rel="author"', 'rel="alternate" type="text/plain"'];
 const missingHtmlSignals = requiredHtmlSignals.filter((signal) => !html.includes(signal));
 
 if (missing.length) {

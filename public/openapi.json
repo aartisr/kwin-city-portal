@@ -2,10 +2,10 @@
   "openapi": "3.0.3",
   "info": {
     "title": "KWIN City Spatial Intelligence & Land Valuation API",
-    "description": "Read-only independent research context for KWIN City. It is not an authoritative government record or decision-making service.",
+    "description": "Read-only independent research context authored by Aarti S Ravikumar for KWIN City. It is not an authoritative government record or decision-making service.",
     "version": "1.0.0",
     "contact": {
-      "name": "Aarti S Ravikumar & Baja Associates",
+      "name": "Aarti S Ravikumar",
       "url": "https://kwin-city.com/",
       "email": "connect@hellokwincity.org"
     }
