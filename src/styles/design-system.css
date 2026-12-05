@@ -160,11 +160,25 @@ html.high-contrast {
 html.theme-academic .site-header .header-nav-item,
 html.theme-paper .site-header .header-nav-item {
   color: #334155 !important;
+  background-color: transparent !important;
 }
 
-html.theme-academic .site-header .header-nav-item:hover,
-html.theme-paper .site-header .header-nav-item:hover {
+html.theme-academic .site-header .header-nav-item:not([class*='bg-slate-900']):hover,
+html.theme-paper .site-header .header-nav-item:not([class*='bg-slate-900']):hover {
+  background-color: #e2e8f0 !important;
   color: #0f172a !important;
+}
+
+html.theme-dark .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-emerald-600']):hover {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.theme-academic .site-header .header-nav-item:focus-visible,
+html.theme-paper .site-header .header-nav-item:focus-visible,
+html.theme-dark .site-header .header-nav-item:focus-visible {
+  outline: 3px solid var(--color-focus) !important;
+  outline-offset: 2px;
 }
 
 html.theme-academic .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-indigo-50']) svg,
