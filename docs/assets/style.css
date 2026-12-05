@@ -20,6 +20,7 @@ h2 { font:700 2rem/1.15 Georgia, serif; margin:60px 0 16px; }
 .card p { color:var(--muted); font-size:.94rem; margin:0; }
 .note { border-left:3px solid var(--amber); background:#fff9ed; margin-top:42px; padding:18px 20px; }
 .meta { color:var(--muted); font-size:.86rem; margin-top:-10px; }
+.byline { color:var(--muted); font-size:.92rem; margin:0 0 24px; }
 .prose { max-width:760px; }
 .prose li { margin:8px 0; }
 .table-wrap { border:1px solid var(--line); border-radius:12px; overflow:auto; }

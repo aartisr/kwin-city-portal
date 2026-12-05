@@ -28,6 +28,8 @@ jobs:
         run: bun run lint
       - name: Validate indexable routes and metadata
         run: bun run validate:seo
+      - name: Validate GitHub Pages and Wiki publication quality
+        run: bun run validate:publication
       - name: Validate research governance
         run: bun run validate:research
       - name: Validate centralized contrast system
