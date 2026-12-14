@@ -6,6 +6,11 @@ import { ThemeProvider } from './context/ThemeContext';
 import { UserProvider } from './context/UserContext';
 import './index.css';
 
+// Built route documents include a semantic HTML fallback for crawlers that do
+// not execute JavaScript. Remove it before React mounts so the application has
+// one visible, route-owned heading rather than a duplicate fallback heading.
+document.getElementById('crawlable-route-heading')?.remove();
+
 // Automatically register and activate latest service worker version
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   const updateSW = registerSW({

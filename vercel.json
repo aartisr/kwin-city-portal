@@ -3,6 +3,22 @@
   "installCommand": "NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ npm install --include=dev --no-audit --no-fund",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/data-insights", "destination": "/insights", "permanent": true },
+    { "source": "/map", "destination": "/spatial", "permanent": true },
+    { "source": "/land-valuation", "destination": "/valuation", "permanent": true },
+    { "source": "/land-feasibility", "destination": "/feasibility", "permanent": true },
+    { "source": "/regulatory-navigator", "destination": "/regulatory", "permanent": true },
+    { "source": "/risk-assessment", "destination": "/risks", "permanent": true },
+    { "source": "/opportunities-exchange", "destination": "/opportunities", "permanent": true },
+    { "source": "/news-intelligence", "destination": "/news", "permanent": true },
+    { "source": "/social-trends", "destination": "/social", "permanent": true },
+    { "source": "/satellite-monitoring", "destination": "/satellite", "permanent": true },
+    { "source": "/evidence-vault", "destination": "/evidence", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/research-discourse", "destination": "/discourse", "permanent": true }
+  ],
   "crons": [
     {
       "path": "/api/cron",

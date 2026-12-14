@@ -18,6 +18,7 @@ const generated = await Promise.all(routes.map(async (route) => {
     title: extract(html, /<title>([^<]+)<\/title>/, 'title', route.path),
     description: extract(html, /<meta name="description" content="([^"]+)"/, 'description', route.path),
     canonical: extract(html, /<link rel="canonical" href="([^"]+)"/, 'canonical', route.path),
+    h1: extract(html, /<section id="crawlable-route-heading"[^>]*>\s*<h1>([^<]+)<\/h1>/, 'crawlable h1', route.path),
   };
 }));
 
@@ -27,9 +28,10 @@ const duplicateDescriptions = duplicate(generated.map(({ description }) => descr
 const invalid = generated.filter(({ route, title, description, canonical }) =>
   title !== route.title || description !== route.description || !canonical.endsWith(route.path === '/' ? '/' : route.path) || description.length < 150 || description.length > 160,
 );
+const invalidHeadings = generated.filter(({ route, h1 }) => h1 !== route.title);
 
-if (duplicateTitles.length || duplicateDescriptions.length || invalid.length) {
-  throw new Error(`Generated metadata invalid: duplicate titles ${duplicateTitles.length}; duplicate descriptions ${duplicateDescriptions.length}; invalid routes ${invalid.map(({ route }) => route.path).join(', ') || 'none'}.`);
+if (duplicateTitles.length || duplicateDescriptions.length || invalid.length || invalidHeadings.length) {
+  throw new Error(`Generated crawlable documents invalid: duplicate titles ${duplicateTitles.length}; duplicate descriptions ${duplicateDescriptions.length}; invalid metadata ${invalid.map(({ route }) => route.path).join(', ') || 'none'}; invalid h1 ${invalidHeadings.map(({ route }) => route.path).join(', ') || 'none'}.`);
 }
 
 console.log(`Generated crawlable metadata verified for ${generated.length} unique portal documents.`);
