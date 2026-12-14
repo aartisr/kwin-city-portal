@@ -28,9 +28,10 @@
     "validate:research": "node scripts/validate-research.mjs",
     "validate:contrast": "node scripts/validate-contrast.mjs",
     "validate:navigation": "node scripts/validate-navigation.mjs",
+    "validate:crawlable": "node scripts/validate-crawlable-metadata.mjs",
     "test:seo": "node scripts/validate-sitemap.mjs",
     "test:theme": "npm run validate:contrast && node scripts/validate-theme-architecture.mjs",
-    "test": "npm run lint && npm run test:seo && npm run test:theme && npm run validate:navigation && npm run build"
+    "test": "npm run lint && npm run test:seo && npm run test:theme && npm run validate:navigation && npm run build && npm run validate:crawlable"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
