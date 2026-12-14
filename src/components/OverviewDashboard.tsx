@@ -96,13 +96,13 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   <strong className="theme-heading">The Problem:</strong> Brokers sell parcels without disclosing pending KIADB acquisition notices or lake/forest buffers.
                 </p>
                 <p>
-                  <strong className="text-emerald-800 dark:text-emerald-400 font-bold">What you get:</strong> Search any survey number across Doddaballapur & Nelamangala to check Section 28(1) / 28(4) notification status and green-belt restrictions.
+                  <strong className="theme-inverse-accent font-bold">What you get:</strong> Search any survey number across Doddaballapur & Nelamangala to check Section 28(1) / 28(4) notification status and green-belt restrictions.
                 </p>
               </div>
             </div>
             <button
               onClick={() => onNavigateToTool('feasibility')}
-              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 flex items-center justify-between group cursor-pointer"
+              className="theme-inverse-accent mt-4 pt-3 border-t theme-border text-xs font-bold hover:brightness-125 flex items-center justify-between group cursor-pointer"
             >
               <span>Audit Survey Number</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -128,13 +128,13 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   <strong className="theme-heading">The Problem:</strong> Asking prices are inflated by 200%, while statutory compensation formulas are hidden from landowners.
                 </p>
                 <p>
-                  <strong className="text-teal-800 dark:text-teal-400 font-bold">What you get:</strong> Compare official Sub-Registrar Guidance Values, statutory KIADB acquisition awards (2x-4x Solatium), and verified market transactions.
+                  <strong className="theme-inverse-accent font-bold">What you get:</strong> Compare official Sub-Registrar Guidance Values, statutory KIADB acquisition awards (2x-4x Solatium), and verified market transactions.
                 </p>
               </div>
             </div>
             <button
               onClick={() => onNavigateToTool('valuation')}
-              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 flex items-center justify-between group cursor-pointer"
+              className="theme-inverse-accent mt-4 pt-3 border-t theme-border text-xs font-bold hover:brightness-125 flex items-center justify-between group cursor-pointer"
             >
               <span>Calculate Valuation & Payout</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -160,13 +160,13 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   <strong className="theme-heading">The Problem:</strong> Marketing materials promise unrealistic timelines with zero physical evidence.
                 </p>
                 <p>
-                  <strong className="text-cyan-800 dark:text-cyan-400 font-bold">What you get:</strong> Empirical tracking of STRR Package 3 bypasses, 465-acre solar PV grid connections, and university land handovers with civil contractor citations.
+                  <strong className="theme-inverse-accent font-bold">What you get:</strong> Empirical tracking of STRR Package 3 bypasses, 465-acre solar PV grid connections, and university land handovers with civil contractor citations.
                 </p>
               </div>
             </div>
             <button
               onClick={() => onNavigateToTool('spatial')}
-              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 flex items-center justify-between group cursor-pointer"
+              className="theme-inverse-accent mt-4 pt-3 border-t theme-border text-xs font-bold hover:brightness-125 flex items-center justify-between group cursor-pointer"
             >
               <span>Track Construction Milestones</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -192,7 +192,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   <strong className="theme-heading">The Problem:</strong> Banks, lawyers, and investment committees require cited, structured documentation before releasing capital.
                 </p>
                 <p>
-                  <strong className="text-indigo-800 dark:text-indigo-400 font-bold">What you get:</strong> Generate complete PDF dossiers containing GPS boundary coordinates, title clearances, environmental zoning, and valuation comps.
+                  <strong className="theme-inverse-accent font-bold">What you get:</strong> Generate complete PDF dossiers containing GPS boundary coordinates, title clearances, environmental zoning, and valuation comps.
                 </p>
               </div>
             </div>
@@ -204,7 +204,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   onNavigateToTool('feasibility');
                 }
               }}
-              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center justify-between group cursor-pointer"
+              className="theme-inverse-accent mt-4 pt-3 border-t theme-border text-xs font-bold hover:brightness-125 flex items-center justify-between group cursor-pointer"
             >
               <span>Download Due Diligence PDF</span>
               <Download className="h-3.5 w-3.5 group-hover:translate-y-0.5 transition-transform" />

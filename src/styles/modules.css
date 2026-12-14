@@ -49,7 +49,6 @@
   color: var(--color-inverse-heading) !important;
 }
 .theme-inverse-module :where(.theme-text) { color: var(--color-inverse-text) !important; }
-.theme-inverse-module :where(p, span, label, li, td, th) { color: inherit !important; }
 .theme-inverse-module :where(.theme-text-muted) { color: var(--color-inverse-muted) !important; }
 /* Prevent light-surface controls from leaking page-theme tokens into an
  * inverse module. Feature components can safely compose these contracts. */
@@ -99,9 +98,6 @@
 .theme-inverse-card :where(.theme-text) { color: var(--color-inverse-text) !important; }
 .theme-inverse-card :where(.theme-text-muted) {
   color: var(--color-inverse-muted) !important;
-}
-.theme-inverse-card :where(p, span, label, li, td, th) {
-  color: inherit;
 }
 .theme-inverse-card :where(.theme-surface) {
   background-color: var(--color-inverse-surface) !important;
@@ -211,11 +207,6 @@ html[data-contrast='high'] {
 .theme-inverse-panel :where(h1, h2, h3, h4, h5, h6),
 .footer-inverse :where(h1, h2, h3, h4, h5, h6) {
   color: var(--color-inverse-heading) !important;
-}
-
-.theme-inverse-panel :where(p, span, label, li, td, th, strong, em, a, button),
-.footer-inverse :where(p, span, label, li, td, th, strong, em, a, button) {
-  color: inherit !important;
 }
 
 .theme-inverse-panel :where(.text-muted),
