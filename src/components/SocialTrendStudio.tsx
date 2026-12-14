@@ -152,7 +152,7 @@ export const SocialTrendStudio: React.FC = () => {
     { name: 'Facebook', key: 'facebook', handle: 'facebook.com/kwincity', url: 'https://www.facebook.com/kwincity/', icon: Facebook, color: 'text-blue-400 border-blue-500/30 bg-blue-500/10' },
     { name: 'WhatsApp', key: 'whatsapp', handle: 'KWIN Daily Broadcast', url: 'https://whatsapp.com/channel/kwin-city', icon: MessageCircle, color: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' },
     { name: 'LinkedIn', key: 'linkedin', handle: 'linkedin.com/company/kwin-city', url: 'https://linkedin.com/company/kwin-city', icon: Linkedin, color: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10' },
-    { name: 'X (Twitter)', key: 'x', handle: '@KWINCity', url: 'https://x.com/KWINCity', icon: Twitter, color: 'text-slate-200 border-slate-700 bg-slate-800' },
+    { name: 'X (Twitter)', key: 'x', handle: '@KWINCity', url: 'https://x.com/KWINCity', icon: Twitter, color: 'theme-inverse-card' },
     { name: 'YouTube', key: 'youtube', handle: 'youtube.com/@KWINCity', url: 'https://youtube.com/@KWINCity', icon: Youtube, color: 'text-red-400 border-red-500/30 bg-red-500/10' },
   ];
 
@@ -392,35 +392,35 @@ export const SocialTrendStudio: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b theme-border pb-6">
         <div>
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-pink-300 dark:border-pink-500/30 bg-pink-100/90 dark:bg-pink-500/10 px-3 py-1 text-xs font-semibold text-pink-800 dark:text-pink-300">
               Tool #11: Social Media Pulse & Auto-Publisher
             </span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">
+            <span className="text-xs theme-text-muted font-medium">
               Independent Research Trend Engine
             </span>
           </div>
-          <h2 className="mt-2 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h2 className="mt-2 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold theme-heading">
             Hello KWIN City Connect & Research Social Studio
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed">
-            Monitor real-time urban development trends across South Asia and automatically publish verified independent research updates directly to Instagram (<strong className="text-slate-900 dark:text-white font-semibold">@hellokwincityconnect</strong>), Facebook (<strong className="text-slate-900 dark:text-white font-semibold">facebook.com/kwincity</strong>), LinkedIn, X, and YouTube.
+          <p className="mt-1 text-xs sm:text-sm theme-text max-w-2xl leading-relaxed">
+            Monitor real-time urban development trends across South Asia and automatically publish verified independent research updates directly to Instagram (<strong className="theme-heading font-semibold">@hellokwincityconnect</strong>), Facebook (<strong className="theme-heading font-semibold">facebook.com/kwincity</strong>), LinkedIn, X, and YouTube.
           </p>
         </div>
 
         {/* Live Social Radar Status */}
-        <div className="flex items-center gap-2 rounded-xl border border-pink-300 dark:border-pink-500/30 bg-pink-50 dark:bg-pink-950/20 px-3.5 py-2 text-xs text-pink-800 dark:text-pink-300 font-semibold shadow-xs">
+        <div className="flex items-center gap-2 rounded-xl border border-pink-300 bg-pink-50 px-3.5 py-2 text-xs text-pink-900 font-semibold shadow-xs">
           <Flame className="h-4 w-4 text-pink-600 dark:text-pink-400 animate-pulse" />
           <span>Auto-Publish Active: 5 Connected Handles</span>
         </div>
       </div>
 
       {/* Social Media Channels */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 space-y-3 shadow-sm dark:shadow-none">
+      <div className="rounded-2xl border theme-border theme-surface p-5 space-y-3 shadow-sm dark:shadow-none">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-300 flex items-center gap-2">
+          <h3 className="text-xs font-bold uppercase tracking-wider theme-text flex items-center gap-2">
             <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <span>Connected Hello KWIN City Connect & Research Accounts</span>
           </h3>
@@ -445,8 +445,8 @@ export const SocialTrendStudio: React.FC = () => {
                   <IconComp className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-white truncate">{acc.name}</div>
-                  <div className="text-[10px] text-slate-600 dark:text-slate-400 truncate">{acc.handle}</div>
+                  <div className="text-xs font-bold theme-text group-hover:text-emerald-700 dark:group-hover:text-white truncate">{acc.name}</div>
+                  <div className="text-[10px] theme-text-muted truncate">{acc.handle}</div>
                 </div>
               </a>
             );
@@ -462,12 +462,12 @@ export const SocialTrendStudio: React.FC = () => {
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/80 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-500/30 flex items-center gap-1">
                 <span>🏆 NOBEL-GRADE REEL TREATMENT</span>
               </span>
-              <span className="text-[10px] text-purple-700 dark:text-purple-300 font-mono font-semibold">0:45 Cinematic Vertical Video</span>
+              <span className="text-[10px] text-purple-950 font-mono font-semibold">0:45 Cinematic Vertical Video</span>
             </div>
-            <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h4 className="text-base font-bold theme-heading flex items-center gap-2">
               <span>"The Geometry of Human Destiny: Inside KWIN City"</span>
             </h4>
-            <p className="text-xs text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed">
+            <p className="text-xs theme-text max-w-2xl leading-relaxed">
               Award-winning script connecting KWIN’s 5,800-acre Knowledge & Life Sciences Sanctuary directly to frontier Nobel-caliber breakthroughs in genomics, quantum intelligence, and net-zero civilization.
             </p>
           </div>
@@ -494,7 +494,7 @@ export const SocialTrendStudio: React.FC = () => {
         {/* Left Col: Top Trending Topics Radar */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <h3 className="text-sm font-bold theme-text flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-pink-600 dark:text-pink-400" />
               <span>Top Trending Social Topics</span>
             </h3>
@@ -508,8 +508,8 @@ export const SocialTrendStudio: React.FC = () => {
                 onClick={() => setSelectedTrend(trend)}
                 className={`cursor-pointer rounded-2xl border p-4 transition-all shadow-xs ${
                   selectedTrend.id === trend.id
-                    ? 'border-pink-500/70 bg-pink-50/90 dark:bg-pink-950/30 text-slate-900 dark:text-white shadow-md ring-1 ring-pink-500/30'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-slate-800 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900'
+                    ? 'theme-choice-active border-pink-500/70 shadow-md ring-1 ring-pink-500/30'
+                    : 'theme-choice-inactive hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -521,21 +521,21 @@ export const SocialTrendStudio: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                <div className="text-xs font-bold theme-text leading-snug">
                   {trend.topic}
                 </div>
 
-                <p className="mt-2 text-[11px] text-slate-600 dark:text-slate-400 font-normal line-clamp-2">
-                  <strong className="text-slate-900 dark:text-slate-300 font-semibold">KWIN Angle:</strong> {trend.kwinAngle}
+                <p className="mt-2 text-[11px] theme-text-muted font-normal line-clamp-2">
+                  <strong className="theme-heading font-semibold">KWIN Angle:</strong> {trend.kwinAngle}
                 </p>
               </div>
             ))}
           </div>
 
           {/* Recent Published History Log */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 space-y-3 shadow-sm dark:shadow-none">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
-              <div className="text-xs font-bold text-slate-900 dark:text-slate-200 flex items-center gap-2">
+          <div className="rounded-2xl border theme-border theme-surface p-4 space-y-3 shadow-sm dark:shadow-none">
+            <div className="flex items-center justify-between border-b theme-border pb-2">
+              <div className="text-xs font-bold theme-text flex items-center gap-2">
                 <Clock className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>Recent Auto-Published Updates</span>
               </div>
@@ -544,10 +544,10 @@ export const SocialTrendStudio: React.FC = () => {
 
             <div className="space-y-2">
               {publishedHistory.map((pub) => (
-                <div key={pub.id} className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between gap-2">
+                <div key={pub.id} className="p-2.5 rounded-xl border theme-border theme-surface flex items-center justify-between gap-2">
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-[11px] font-bold text-slate-900 dark:text-slate-200 truncate">{pub.trendTopic}</div>
-                    <div className="text-[10px] text-slate-600 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+                    <div className="text-[11px] font-bold theme-text truncate">{pub.trendTopic}</div>
+                    <div className="text-[10px] theme-text-muted flex items-center gap-1.5 font-medium">
                       <span className="text-emerald-700 dark:text-emerald-400 font-semibold">{pub.handle}</span>
                       <span>·</span>
                       <span>{pub.timestamp}</span>
@@ -557,7 +557,7 @@ export const SocialTrendStudio: React.FC = () => {
                     href={pub.postUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white shrink-0"
+                    className="p-1.5 rounded-lg border theme-border bg-white dark:bg-slate-800 theme-text hover:text-slate-950 dark:hover:text-white shrink-0"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
@@ -567,9 +567,9 @@ export const SocialTrendStudio: React.FC = () => {
           </div>
 
           {/* Comment as Kwin City Card */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 space-y-3 shadow-sm dark:shadow-none">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
-              <div className="text-xs font-bold text-slate-900 dark:text-slate-200 flex items-center gap-2">
+          <div className="rounded-2xl border theme-border theme-surface p-4 space-y-3 shadow-sm dark:shadow-none">
+            <div className="flex items-center justify-between border-b theme-border pb-2">
+              <div className="text-xs font-bold theme-text flex items-center gap-2">
                 <MessageSquare className="h-3.5 w-3.5 text-pink-600 dark:text-pink-400" />
                 <span>Comment as Kwin City</span>
               </div>
@@ -584,7 +584,7 @@ export const SocialTrendStudio: React.FC = () => {
                   placeholder="e.g. 1009101682296061_122117439933300107"
                   value={commentPostId}
                   onChange={(e) => setCommentPostId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 p-2.5 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-pink-500/70"
+                  className="w-full rounded-xl border theme-border theme-surface p-2.5 theme-text placeholder-slate-400 focus:outline-none focus:border-pink-500/70"
                 />
               </div>
 
@@ -595,7 +595,7 @@ export const SocialTrendStudio: React.FC = () => {
                   rows={2}
                   value={commentMessage}
                   onChange={(e) => setCommentMessage(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 p-2.5 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-pink-500/70 resize-none"
+                  className="w-full rounded-xl border theme-border theme-surface p-2.5 theme-text placeholder-slate-400 focus:outline-none focus:border-pink-500/70 resize-none"
                 />
               </div>
 
@@ -622,14 +622,14 @@ export const SocialTrendStudio: React.FC = () => {
         <div className="lg:col-span-2 space-y-4">
           
           {/* Platform Tab Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-3">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
               <button
                 onClick={() => setActivePlatform('instagram')}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   activePlatform === 'instagram'
-                    ? 'border border-pink-300 dark:border-pink-500/40 bg-pink-100 dark:bg-pink-500/20 text-pink-900 dark:text-pink-200 font-bold shadow-xs'
-                    : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'theme-choice-active font-bold shadow-xs'
+                    : 'theme-choice-inactive'
                 }`}
               >
                 <Instagram className="h-3.5 w-3.5 text-pink-600 dark:text-pink-400" />
@@ -640,8 +640,8 @@ export const SocialTrendStudio: React.FC = () => {
                 onClick={() => setActivePlatform('linkedin')}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   activePlatform === 'linkedin'
-                    ? 'border border-cyan-300 dark:border-cyan-500/40 bg-cyan-100 dark:bg-cyan-500/20 text-cyan-900 dark:text-cyan-200 font-bold shadow-xs'
-                    : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'theme-choice-active font-bold shadow-xs'
+                    : 'theme-choice-inactive'
                 }`}
               >
                 <Linkedin className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
@@ -652,8 +652,8 @@ export const SocialTrendStudio: React.FC = () => {
                 onClick={() => setActivePlatform('facebook')}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   activePlatform === 'facebook'
-                    ? 'border border-blue-300 dark:border-blue-500/40 bg-blue-100 dark:bg-blue-500/20 text-blue-900 dark:text-blue-200 font-bold shadow-xs'
-                    : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'theme-choice-active font-bold shadow-xs'
+                    : 'theme-choice-inactive'
                 }`}
               >
                 <Facebook className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
@@ -664,8 +664,8 @@ export const SocialTrendStudio: React.FC = () => {
                 onClick={() => setActivePlatform('whatsapp')}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   activePlatform === 'whatsapp'
-                    ? 'border border-emerald-300 dark:border-emerald-500/40 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 font-bold shadow-xs'
-                    : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'theme-choice-active font-bold shadow-xs'
+                    : 'theme-choice-inactive'
                 }`}
               >
                 <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -676,11 +676,11 @@ export const SocialTrendStudio: React.FC = () => {
                 onClick={() => setActivePlatform('x')}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   activePlatform === 'x'
-                    ? 'border border-slate-400 dark:border-slate-600 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold shadow-xs'
-                    : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'theme-choice-active font-bold shadow-xs'
+                    : 'theme-choice-inactive'
                 }`}
               >
-                <Twitter className="h-3.5 w-3.5 text-slate-700 dark:text-slate-300" />
+                <Twitter className="h-3.5 w-3.5 theme-text" />
                 <span>X / Twitter</span>
               </button>
 
@@ -688,8 +688,8 @@ export const SocialTrendStudio: React.FC = () => {
                 onClick={() => setActivePlatform('youtube')}
                 className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   activePlatform === 'youtube'
-                    ? 'border border-red-300 dark:border-red-500/40 bg-red-100 dark:bg-red-500/20 text-red-900 dark:text-red-200 font-bold shadow-xs'
-                    : 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-200'
+                    ? 'theme-choice-active font-bold shadow-xs'
+                    : 'theme-choice-inactive'
                 }`}
               >
                 <Youtube className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
@@ -699,7 +699,7 @@ export const SocialTrendStudio: React.FC = () => {
 
             <button
               onClick={handleRegenerate}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors shadow-xs"
+              className="ui-button ui-button--secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold shadow-xs"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isGenerating ? 'animate-spin text-indigo-600 dark:text-indigo-400' : ''}`} />
               <span>Regenerate Content</span>
@@ -707,14 +707,14 @@ export const SocialTrendStudio: React.FC = () => {
           </div>
 
           {/* Generated Post Box */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 space-y-4 shadow-sm dark:shadow-none">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="rounded-2xl border theme-border theme-surface p-6 space-y-4 shadow-sm dark:shadow-none">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b theme-border pb-3">
               <div>
-                <div className="text-xs font-bold text-slate-900 dark:text-slate-200 flex items-center gap-2">
+                <div className="text-xs font-bold theme-text flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                   <span>{currentContent.type}</span>
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
+                <div className="text-[11px] theme-text-muted font-medium">
                   Posting as: <strong className="text-emerald-700 dark:text-emerald-400 font-mono font-bold">{officialAccounts.find(a => a.key === activePlatform)?.handle}</strong>
                 </div>
               </div>
@@ -731,7 +731,7 @@ export const SocialTrendStudio: React.FC = () => {
 
                 <button
                   onClick={handleNativeShare}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-all shadow-xs"
+                  className="ui-button ui-button--secondary inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold shadow-xs"
                   title="Open native platform composer"
                 >
                   <Share className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -740,7 +740,7 @@ export const SocialTrendStudio: React.FC = () => {
 
                 <button
                   onClick={() => handleCopy(currentContent.caption)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-all shadow-xs"
+                  className="ui-button ui-button--secondary inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold shadow-xs"
                 >
                   {copiedText === currentContent.caption ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />}
                 </button>
@@ -748,7 +748,7 @@ export const SocialTrendStudio: React.FC = () => {
             </div>
 
             {/* Caption Text Box */}
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 text-xs sm:text-sm text-slate-900 dark:text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">
+            <div className="theme-inverse-card rounded-xl border p-4 text-xs sm:text-sm whitespace-pre-wrap font-sans leading-relaxed">
               {currentContent.caption}
             </div>
 
@@ -758,13 +758,13 @@ export const SocialTrendStudio: React.FC = () => {
                 <Hash className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>Recommended Media & Visual Concept</span>
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-normal leading-relaxed">
+              <p className="text-xs theme-text font-normal leading-relaxed">
                 {currentContent.visualConcept}
               </p>
             </div>
 
             {/* Quick Share Bar */}
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400">
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t theme-border text-xs theme-text-muted">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Fact-Checked with KIADB & OpenCity Gazette Records</span>
@@ -792,7 +792,7 @@ export const SocialTrendStudio: React.FC = () => {
       {/* Direct Auto-Publishing Live Modal */}
       {showPublishModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 space-y-5 shadow-2xl">
+          <div className="theme-inverse-panel w-full max-w-md rounded-2xl border p-6 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Zap className="h-5 w-5 text-amber-400" />
@@ -807,7 +807,7 @@ export const SocialTrendStudio: React.FC = () => {
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div className="theme-inverse-card flex items-center gap-3 p-3 rounded-xl border">
                 <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
                   <Globe className="h-5 w-5" />
                 </div>

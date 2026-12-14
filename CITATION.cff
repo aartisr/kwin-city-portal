@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Ravikumar
     given-names: "Aarti S"
-    website: "https://github.com/aartisr"
+    website: "https://ai-aarti.com"
 repository-code: "https://github.com/aartisr/kwin-city-portal"
 url: "https://kwin-city.com/"
 license: MIT

@@ -22,6 +22,7 @@ import {
   Activity,
   ArrowUpRight
 } from 'lucide-react';
+import { AuthorLink } from './ui';
 
 interface FooterProps {
   onNavigateToTool: (toolId: string) => void;
@@ -142,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToTool }) => {
   };
 
   return (
-    <footer className="relative border-t border-slate-800/90 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 text-slate-400 text-xs overflow-hidden">
+    <footer className="footer-inverse relative border-t border-slate-800/90 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 text-slate-400 text-xs overflow-hidden">
       
       {/* Decorative Top Accent Glow Bar */}
       <div className="h-[2px] w-full bg-gradient-to-r from-emerald-500 via-cyan-500 via-indigo-500 to-amber-500 opacity-80" />
@@ -234,13 +235,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToTool }) => {
                 <span>Research Principals & Authorship</span>
               </div>
               <p className="text-[11px] text-slate-400 leading-relaxed font-light">
-                Authored by lead investigator <strong className="text-white font-medium">Aarti S Ravikumar</strong> in collaboration with <strong className="text-white font-medium">Baja Associates</strong> (Urban Masterplan Consultancy) and <strong className="text-emerald-300 font-medium">Hello KWIN City Connect</strong>.
+                Authored by lead investigator <AuthorLink className="text-white font-medium underline underline-offset-2" /> in collaboration with <strong className="text-white font-medium">Baja Associates</strong> (Urban Masterplan Consultancy) and <strong className="text-emerald-300 font-medium">Hello KWIN City Connect</strong>.
               </p>
             </div>
 
             {/* Statutory Disclaimer Box */}
             <div className="rounded-xl border border-amber-500/20 bg-amber-950/20 p-3 text-[11px] text-amber-300/90 leading-relaxed">
-              <strong className="text-amber-200">Disclaimer:</strong> Independent spatial research portal operated by <em>Hello KWIN City Connect</em>, <em>Baja Associates</em>, and <em>Aarti S Ravikumar</em>. Not an official Government of Karnataka or KIADB website. Official updates: <a href="https://kiadb.karnataka.gov.in" target="_blank" rel="noreferrer" className="underline hover:text-amber-100 font-mono">kiadb.karnataka.gov.in</a>.
+              <strong className="text-amber-200">Disclaimer:</strong> Independent spatial research portal operated by <em>Hello KWIN City Connect</em>, <em>Baja Associates</em>, and <AuthorLink className="underline underline-offset-2" />. Not an official Government of Karnataka or KIADB website. Official updates: <a href="https://kiadb.karnataka.gov.in" target="_blank" rel="noreferrer" className="underline hover:text-amber-100 font-mono">kiadb.karnataka.gov.in</a>.
             </div>
 
           </div>
@@ -388,7 +389,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToTool }) => {
         {/* Bottom Bar: Copyright & Telemetry Metrics */}
         <div className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © 2026 KWIN City Research Portal | Baja Associates & Aarti S Ravikumar. All rights reserved.
+            © 2026 KWIN City Research Portal | Baja Associates & <AuthorLink className="underline underline-offset-2" />. All rights reserved.
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-[10px] font-mono text-slate-500">

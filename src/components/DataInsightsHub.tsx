@@ -29,6 +29,7 @@ import {
   Legend 
 } from 'recharts';
 import { OPENCITY_DATA_RECORDS } from '../data/kwin-data';
+import { inverseChartTooltipStyle } from './ui/chartTheme';
 
 export const DataInsightsHub: React.FC = () => {
   const [activeDataset, setActiveDataset] = useState<'aviation' | 'groundwater' | 'jobs' | 'lakes'>('aviation');
@@ -61,7 +62,7 @@ export const DataInsightsHub: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="theme-inverse-module mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
@@ -216,7 +217,7 @@ export const DataInsightsHub: React.FC = () => {
                 <XAxis dataKey="year" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
                 <YAxis stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} tickFormatter={(val) => `${(val / 1000000).toFixed(0)}M`} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#334155', borderRadius: '12px', fontSize: '12px', color: '#f8fafc' }}
+                  contentStyle={inverseChartTooltipStyle}
                   formatter={(value: any) => [`${(Number(value) / 1000000).toFixed(1)} Million Passengers`, 'Annual Traffic']}
                 />
                 <Area type="monotone" dataKey="passengers" name="Passengers" stroke="#3B82F6" strokeWidth={2.5} fillOpacity={1} fill="url(#colorPax)" />
@@ -227,7 +228,7 @@ export const DataInsightsHub: React.FC = () => {
                 <XAxis dataKey="taluk" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 11 }} />
                 <YAxis stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 11 }} tickFormatter={(val) => `${val}m`} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#334155', borderRadius: '12px', fontSize: '12px', color: '#f8fafc' }}
+                  contentStyle={inverseChartTooltipStyle}
                   formatter={(value: any) => [`${value} meters depth`, 'Water Table']}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
@@ -240,7 +241,7 @@ export const DataInsightsHub: React.FC = () => {
                 <XAxis type="number" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 12 }} />
                 <YAxis dataKey="sector" type="category" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 11 }} width={160} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#334155', borderRadius: '12px', fontSize: '12px', color: '#f8fafc' }}
+                  contentStyle={inverseChartTooltipStyle}
                   formatter={(value: any) => [`${Number(value).toLocaleString()} Jobs`, 'Target Employment']}
                 />
                 <Bar dataKey="jobs" name="High-Tech Employment" fill="#10B981" radius={[0, 6, 6, 0]}>
@@ -271,7 +272,7 @@ export const DataInsightsHub: React.FC = () => {
                   <Cell fill="#8B5CF6" />
                 </Pie>
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#020617', borderColor: '#334155', borderRadius: '12px', fontSize: '12px', color: '#f8fafc' }}
+                  contentStyle={inverseChartTooltipStyle}
                   formatter={(value: any) => [`${value} Lakes Managed`, 'Custody Count']}
                 />
               </PieChart>

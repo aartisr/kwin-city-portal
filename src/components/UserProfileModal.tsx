@@ -49,16 +49,16 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="relative w-full max-w-xl flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl flex flex-col rounded-3xl border theme-border theme-surface shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
+        <div className="flex items-center justify-between border-b theme-border px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 theme-text border theme-border">
               <User className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-bold text-slate-950 dark:text-white">
+              <h3 className="font-serif text-lg font-bold theme-heading">
                 Investor Profile & Account Center
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -88,7 +88,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-bold">
                   Active Subscription Tier
                 </div>
-                <div className="text-base font-bold text-slate-950 dark:text-white uppercase font-serif">
+                <div className="text-base font-bold theme-heading uppercase font-serif">
                   {tier} Member
                 </div>
               </div>
@@ -104,7 +104,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             ) : (
               <button
                 onClick={onOpenPricing}
-                className="px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-900 text-xs font-bold text-emerald-800 dark:text-emerald-300"
+                className="px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 theme-surface text-xs font-bold text-emerald-800 dark:text-emerald-300"
               >
                 Change Plan
               </button>
@@ -113,9 +113,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* User Details */}
           {!isEditing ? (
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 space-y-3 text-xs">
-              <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-2">
-                <span className="font-bold text-slate-700 dark:text-slate-300">Account Information</span>
+            <div className="p-4 rounded-2xl border theme-border bg-slate-50/50 dark:bg-slate-950/40 space-y-3 text-xs">
+              <div className="flex justify-between items-center border-b theme-border pb-2">
+                <span className="font-bold theme-text">Account Information</span>
                 <button
                   onClick={() => setIsEditing(true)}
                   className="text-emerald-700 dark:text-emerald-400 font-bold hover:underline"
@@ -124,52 +124,52 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-slate-600 dark:text-slate-400">
+              <div className="grid grid-cols-2 gap-3 theme-text-muted">
                 <div>
                   <div className="text-[10px] uppercase font-semibold text-slate-400">Full Name</div>
-                  <div className="font-bold text-slate-900 dark:text-white mt-0.5">{user.name}</div>
+                  <div className="font-bold theme-heading mt-0.5">{user.name}</div>
                 </div>
                 <div>
                   <div className="text-[10px] uppercase font-semibold text-slate-400">Email Address</div>
-                  <div className="font-bold text-slate-900 dark:text-white mt-0.5 font-mono">{user.email}</div>
+                  <div className="font-bold theme-heading mt-0.5 font-mono">{user.email}</div>
                 </div>
                 <div>
                   <div className="text-[10px] uppercase font-semibold text-slate-400">Primary Role</div>
-                  <div className="font-bold text-slate-900 dark:text-white mt-0.5">{user.role}</div>
+                  <div className="font-bold theme-heading mt-0.5">{user.role}</div>
                 </div>
                 <div>
                   <div className="text-[10px] uppercase font-semibold text-slate-400">Organization</div>
-                  <div className="font-bold text-slate-900 dark:text-white mt-0.5">{user.organization || 'Independent Individual'}</div>
+                  <div className="font-bold theme-heading mt-0.5">{user.organization || 'Independent Individual'}</div>
                 </div>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSave} className="p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-3 text-xs">
-              <div className="font-bold text-slate-900 dark:text-white">Edit Profile Details</div>
+            <form onSubmit={handleSave} className="p-4 rounded-2xl border theme-border theme-surface space-y-3 text-xs">
+              <div className="font-bold theme-heading">Edit Profile Details</div>
               <div>
-                <label className="text-slate-600 dark:text-slate-400">Name</label>
+                <label className="theme-text-muted">Name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2 font-bold"
+                  className="mt-1 w-full rounded-xl border theme-border p-2 font-bold"
                 />
               </div>
               <div>
-                <label className="text-slate-600 dark:text-slate-400">Organization / Fund</label>
+                <label className="theme-text-muted">Organization / Fund</label>
                 <input
                   type="text"
                   value={org}
                   onChange={(e) => setOrg(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2"
+                  className="mt-1 w-full rounded-xl border theme-border p-2"
                 />
               </div>
               <div>
-                <label className="text-slate-600 dark:text-slate-400">Role</label>
+                <label className="theme-text-muted">Role</label>
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value as any)}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2 font-bold"
+                  className="mt-1 w-full rounded-xl border theme-border p-2 font-bold"
                 >
                   <option value="Land Investor">Land Investor</option>
                   <option value="Urban Researcher">Urban Researcher</option>
@@ -198,13 +198,13 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* Invoices History */}
           <div className="space-y-2">
-            <div className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+            <div className="text-xs font-bold theme-text flex items-center justify-between">
               <span>Billing & Tax Invoices ({invoices.length})</span>
               <span className="text-[10px] text-slate-500">GST Input Tax Compliant</span>
             </div>
 
             {invoices.length === 0 ? (
-              <div className="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
+              <div className="p-4 rounded-xl border border-dashed theme-border text-center text-xs text-slate-400">
                 No past billing transactions on record.
               </div>
             ) : (
@@ -212,10 +212,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 {invoices.map((inv) => (
                   <div
                     key={inv.invoiceNumber}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between text-xs"
+                    className="p-3 rounded-xl border theme-border bg-slate-50 dark:bg-slate-950 flex items-center justify-between text-xs"
                   >
                     <div>
-                      <div className="font-mono font-bold text-slate-900 dark:text-white">{inv.invoiceNumber}</div>
+                      <div className="font-mono font-bold theme-heading">{inv.invoiceNumber}</div>
                       <div className="text-[10px] text-slate-500">{inv.date} • {inv.paymentMethod}</div>
                     </div>
                     <div className="text-right">
@@ -232,7 +232,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-slate-200 dark:border-slate-800 px-6 py-3 bg-slate-50 dark:bg-slate-950 flex items-center justify-between text-xs">
+        <div className="border-t theme-border px-6 py-3 bg-slate-50 dark:bg-slate-950 flex items-center justify-between text-xs">
           <button
             onClick={logout}
             className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-semibold hover:underline"

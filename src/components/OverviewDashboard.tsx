@@ -41,10 +41,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       {/* ============================================================ */}
       {/* CORE VALUE PROPOSITION: ZERO BROKER JARGON                    */}
       {/* ============================================================ */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 p-6 sm:p-8 shadow-sm">
+      <div className="theme-inverse-module rounded-2xl border p-6 sm:p-8 shadow-sm">
         
         {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b theme-border pb-5">
           <div>
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
@@ -55,10 +55,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                 Official Karnataka Gazettes & Ground Data
               </span>
             </div>
-            <h2 className="mt-2 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="mt-2 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold theme-heading">
               What This Platform Delivers (Zero Broker Hype)
             </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+          <p className="mt-1 text-sm max-w-3xl leading-relaxed">
               Real estate in North Bengaluru is plagued by speculative broker claims and unverified promises. This portal provides transparent, mathematical, and statutory clarity on the 5,800-acre KWIN City corridor so you can make informed land decisions.
             </p>
           </div>
@@ -78,7 +78,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           
           {/* Pillar 1: Cadastral Title & Acquisition Audit */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
+          <div className="theme-inverse-card rounded-xl border p-5 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
             <div>
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300">
@@ -88,12 +88,12 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Title & Buffer Audit
                 </span>
               </div>
-              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold theme-heading">
                 Survey Number Clearance
               </h3>
-              <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+              <div className="mt-2 text-xs theme-text space-y-1.5 leading-relaxed">
                 <p>
-                  <strong className="text-slate-900 dark:text-white">The Problem:</strong> Brokers sell parcels without disclosing pending KIADB acquisition notices or lake/forest buffers.
+                  <strong className="theme-heading">The Problem:</strong> Brokers sell parcels without disclosing pending KIADB acquisition notices or lake/forest buffers.
                 </p>
                 <p>
                   <strong className="text-emerald-800 dark:text-emerald-400 font-bold">What you get:</strong> Search any survey number across Doddaballapur & Nelamangala to check Section 28(1) / 28(4) notification status and green-belt restrictions.
@@ -102,7 +102,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </div>
             <button
               onClick={() => onNavigateToTool('feasibility')}
-              className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 flex items-center justify-between group cursor-pointer"
+              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 flex items-center justify-between group cursor-pointer"
             >
               <span>Audit Survey Number</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -110,7 +110,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </div>
 
           {/* Pillar 2: Land Valuation & Compensation Math */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 flex flex-col justify-between hover:border-teal-500/40 transition-colors">
+          <div className="theme-inverse-card rounded-xl border p-5 flex flex-col justify-between hover:border-teal-500/40 transition-colors">
             <div>
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-lg bg-teal-100 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300">
@@ -120,12 +120,12 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Valuation Math
                 </span>
               </div>
-              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold theme-heading">
                 Fair Valuation vs. Payout
               </h3>
-              <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+              <div className="mt-2 text-xs theme-text space-y-1.5 leading-relaxed">
                 <p>
-                  <strong className="text-slate-900 dark:text-white">The Problem:</strong> Asking prices are inflated by 200%, while statutory compensation formulas are hidden from landowners.
+                  <strong className="theme-heading">The Problem:</strong> Asking prices are inflated by 200%, while statutory compensation formulas are hidden from landowners.
                 </p>
                 <p>
                   <strong className="text-teal-800 dark:text-teal-400 font-bold">What you get:</strong> Compare official Sub-Registrar Guidance Values, statutory KIADB acquisition awards (2x-4x Solatium), and verified market transactions.
@@ -134,7 +134,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </div>
             <button
               onClick={() => onNavigateToTool('valuation')}
-              className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 flex items-center justify-between group cursor-pointer"
+              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 flex items-center justify-between group cursor-pointer"
             >
               <span>Calculate Valuation & Payout</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -142,7 +142,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </div>
 
           {/* Pillar 3: Ground Reality Progress Radar */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
+          <div className="theme-inverse-card rounded-xl border p-5 flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
             <div>
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-lg bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300">
@@ -152,12 +152,12 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Ground Execution
                 </span>
               </div>
-              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold theme-heading">
                 Actual Physical Milestones
               </h3>
-              <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+              <div className="mt-2 text-xs theme-text space-y-1.5 leading-relaxed">
                 <p>
-                  <strong className="text-slate-900 dark:text-white">The Problem:</strong> Marketing materials promise unrealistic timelines with zero physical evidence.
+                  <strong className="theme-heading">The Problem:</strong> Marketing materials promise unrealistic timelines with zero physical evidence.
                 </p>
                 <p>
                   <strong className="text-cyan-800 dark:text-cyan-400 font-bold">What you get:</strong> Empirical tracking of STRR Package 3 bypasses, 465-acre solar PV grid connections, and university land handovers with civil contractor citations.
@@ -166,7 +166,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </div>
             <button
               onClick={() => onNavigateToTool('spatial')}
-              className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 flex items-center justify-between group cursor-pointer"
+              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 flex items-center justify-between group cursor-pointer"
             >
               <span>Track Construction Milestones</span>
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
@@ -174,7 +174,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </div>
 
           {/* Pillar 4: Due Diligence Dossiers */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-5 flex flex-col justify-between hover:border-indigo-500/40 transition-colors">
+          <div className="theme-inverse-card rounded-xl border p-5 flex flex-col justify-between hover:border-indigo-500/40 transition-colors">
             <div>
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-lg bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300">
@@ -184,12 +184,12 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Audit-Grade Export
                 </span>
               </div>
-              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold theme-heading">
                 Bank-Ready PDF Dossiers
               </h3>
-              <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+              <div className="mt-2 text-xs theme-text space-y-1.5 leading-relaxed">
                 <p>
-                  <strong className="text-slate-900 dark:text-white">The Problem:</strong> Banks, lawyers, and investment committees require cited, structured documentation before releasing capital.
+                  <strong className="theme-heading">The Problem:</strong> Banks, lawyers, and investment committees require cited, structured documentation before releasing capital.
                 </p>
                 <p>
                   <strong className="text-indigo-800 dark:text-indigo-400 font-bold">What you get:</strong> Generate complete PDF dossiers containing GPS boundary coordinates, title clearances, environmental zoning, and valuation comps.
@@ -204,7 +204,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   onNavigateToTool('feasibility');
                 }
               }}
-              className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center justify-between group cursor-pointer"
+              className="mt-4 pt-3 border-t theme-border text-xs font-bold text-indigo-700 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center justify-between group cursor-pointer"
             >
               <span>Download Due Diligence PDF</span>
               <Download className="h-3.5 w-3.5 group-hover:translate-y-0.5 transition-transform" />
@@ -214,14 +214,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* Who Uses This Platform (Practical Roles) */}
-        <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div className="mt-6 pt-5 border-t theme-border grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="flex items-start gap-2.5">
             <div className="p-1.5 rounded-md bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 shrink-0 mt-0.5">
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 dark:text-white block">For Landowners & Farmers</span>
-              <span className="text-slate-600 dark:text-slate-400 mt-0.5 block">
+              <span className="font-bold theme-heading block">For Landowners & Farmers</span>
+              <span className="theme-text-muted mt-0.5 block">
                 Find out if your ancestral land is notified for KIADB acquisition and calculate the exact statutory compensation you are legally entitled to receive.
               </span>
             </div>
@@ -232,8 +232,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 dark:text-white block">For Investors & Buyers</span>
-              <span className="text-slate-600 dark:text-slate-400 mt-0.5 block">
+              <span className="font-bold theme-heading block">For Investors & Buyers</span>
+              <span className="theme-text-muted mt-0.5 block">
                 Verify clear title and check buffer zone restrictions before putting down non-refundable token advances on North Bengaluru land parcels.
               </span>
             </div>
@@ -244,8 +244,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div>
-              <span className="font-bold text-slate-900 dark:text-white block">For Enterprises & Planners</span>
-              <span className="text-slate-600 dark:text-slate-400 mt-0.5 block">
+              <span className="font-bold theme-heading block">For Enterprises & Planners</span>
+              <span className="theme-text-muted mt-0.5 block">
                 Inspect 4-district masterplan zoning, STRR highway connectivity, power/water infrastructure, and Karnataka 45-day single-window approvals.
               </span>
             </div>
@@ -266,12 +266,12 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
 
       {/* Section: The 4 Core Districts Showcase */}
       <div>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b theme-border pb-4">
           <div>
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Masterplan Zones
             </span>
-            <h2 className="mt-1 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="mt-1 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold theme-heading">
               The Four Metropolitan Districts
             </h2>
           </div>
@@ -289,19 +289,19 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             return (
               <div
                 key={dist.id}
-                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                       {dist.acreage} Acres
                     </span>
-                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10px] font-mono text-slate-700 dark:text-slate-300">
+                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10px] font-mono theme-text">
                       {dist.expectedInvestment}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
+                  <h3 className="mt-3 font-['Cinzel',serif] text-base font-bold theme-heading group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
                     {dist.name}
                   </h3>
                   <div className="text-xs text-cyan-800 dark:text-cyan-400 font-semibold">
@@ -317,7 +317,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                       Key Anchor Components:
                     </div>
                     {dist.keyAnchors.slice(0, 2).map((anchor, i) => (
-                      <div key={i} className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+                      <div key={i} className="flex items-center gap-1.5 text-xs theme-text">
                         <CheckCircle2 className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <span className="truncate">{anchor}</span>
                       </div>
@@ -325,8 +325,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   </div>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-                  <span className="text-slate-600 dark:text-slate-400">Target Jobs: <strong className="text-slate-900 dark:text-slate-200">{dist.projectedJobs}</strong></span>
+                <div className="mt-5 pt-3 border-t theme-border flex items-center justify-between text-xs">
+                  <span className="theme-text-muted">Target Jobs: <strong className="theme-text">{dist.projectedJobs}</strong></span>
                   <button
                     onClick={() => onNavigateToTool('spatial')}
                     className="text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 font-bold cursor-pointer"
@@ -342,16 +342,16 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
 
       {/* Section 2: Direct Research & Verification Tools */}
       <div>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b theme-border pb-4">
           <div>
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
               Analysis & Verification Tools
             </span>
-            <h2 className="mt-1 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="mt-1 font-['Cinzel',serif] text-2xl sm:text-3xl font-bold theme-heading">
               Specialized Research & Due Diligence Tools
             </h2>
           </div>
-          <span className="text-xs text-slate-600 dark:text-slate-400 font-mono">
+          <span className="text-xs theme-text-muted font-mono">
             8 Independent Verification Tools
           </span>
         </div>
@@ -361,7 +361,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           {/* Card 1: Valuation Simulator */}
           <div 
             onClick={() => onNavigateToTool('valuation')}
-            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-teal-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
+            className="cursor-pointer rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-teal-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -372,14 +372,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Valuation
                 </span>
               </div>
-              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
+              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold theme-heading group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
                 Land Valuation & Return Simulator
               </h3>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 Model parcel land appreciation from ₹1,400/sq.ft to ₹3,800/sq.ft. Interactive ROI estimator across STRR and NH-44 corridors.
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs text-teal-700 dark:text-teal-400 font-bold pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between text-xs text-teal-700 dark:text-teal-400 font-bold pt-3 border-t theme-border">
               <span>Launch Valuation Simulator</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -388,7 +388,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           {/* Card 2: Regulatory Clearances */}
           <div 
             onClick={() => onNavigateToTool('regulatory')}
-            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-cyan-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
+            className="cursor-pointer rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-cyan-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -399,14 +399,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Statutory Law
                 </span>
               </div>
-              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">
+              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold theme-heading group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">
                 Government Approvals & Clearances
               </h3>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 Karnataka single-window clearances, KUM timelines, KIADB lease-cum-sale workflows, and 100% stamp duty exemption rules.
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs text-cyan-700 dark:text-cyan-400 font-bold pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between text-xs text-cyan-700 dark:text-cyan-400 font-bold pt-3 border-t theme-border">
               <span>View Clearance Steps</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -415,7 +415,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           {/* Card 3: Data Insights */}
           <div 
             onClick={() => onNavigateToTool('insights')}
-            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-blue-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
+            className="cursor-pointer rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-blue-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -426,14 +426,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Civic Data
                 </span>
               </div>
-              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
+              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold theme-heading group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                 Public Infrastructure Datasets
               </h3>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 Official statistics on airport passenger traffic, taluk groundwater table depths, and technical workforce distribution.
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs text-blue-700 dark:text-blue-400 font-bold pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between text-xs text-blue-700 dark:text-blue-400 font-bold pt-3 border-t theme-border">
               <span>Examine Data Charts</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -442,7 +442,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           {/* Card 4: Risk Check Engine */}
           <div 
             onClick={() => onNavigateToTool('risks')}
-            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-amber-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
+            className="cursor-pointer rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-amber-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -453,14 +453,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Risk Scanner
                 </span>
               </div>
-              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold theme-heading group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
                 Title, Flood & Legal Risk Scanner
               </h3>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 Search survey boundaries against Section 28(4) acquisition limits, lake catchment buffers, and rainwater recharge zones.
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs text-amber-700 dark:text-amber-400 font-bold pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between text-xs text-amber-700 dark:text-amber-400 font-bold pt-3 border-t theme-border">
               <span>Scan Risk Vectors</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -469,7 +469,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           {/* Card 5: Public Tenders & Allotments */}
           <div 
             onClick={() => onNavigateToTool('opportunities')}
-            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-purple-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
+            className="cursor-pointer rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-purple-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -480,14 +480,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Tenders & PPP
                 </span>
               </div>
-              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
+              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold theme-heading group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
                 Public Tenders & Commercial Allotments
               </h3>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 Official KIADB expression of interest (EoI) announcements, institutional land parcels, and public-private concession tenders.
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs text-purple-700 dark:text-purple-400 font-bold pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between text-xs text-purple-700 dark:text-purple-400 font-bold pt-3 border-t theme-border">
               <span>Browse Active Tenders</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -496,7 +496,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           {/* Card 6: Evidence & Gazette Archive */}
           <div 
             onClick={() => onNavigateToTool('evidence')}
-            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-indigo-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
+            className="cursor-pointer rounded-2xl border theme-border bg-white/90 dark:bg-slate-900/60 p-6 shadow-xs hover:shadow-md hover:border-indigo-500/50 hover:bg-slate-50/90 dark:hover:bg-slate-900/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between">
@@ -507,14 +507,14 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   Gazette Archive
                 </span>
               </div>
-              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">
+              <h3 className="mt-4 font-['Cinzel',serif] text-lg font-bold theme-heading group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">
                 Official Gazette & Evidence Archive
               </h3>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                 Original Karnataka Government Gazette notifications, KIADB executive orders, and verified cabinet approvals.
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs text-indigo-700 dark:text-indigo-400 font-bold pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between text-xs text-indigo-700 dark:text-indigo-400 font-bold pt-3 border-t theme-border">
               <span>Inspect Gazette Records</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>

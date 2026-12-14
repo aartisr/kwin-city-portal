@@ -26,7 +26,10 @@
     "validate:deployment": "node scripts/validate-deployment.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "validate:research": "node scripts/validate-research.mjs",
-    "validate:contrast": "node scripts/validate-contrast.mjs"
+    "validate:contrast": "node scripts/validate-contrast.mjs",
+    "test:seo": "node scripts/validate-sitemap.mjs",
+    "test:theme": "npm run validate:contrast && node scripts/validate-theme-architecture.mjs",
+    "test": "npm run lint && npm run test:seo && npm run test:theme && npm run build"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

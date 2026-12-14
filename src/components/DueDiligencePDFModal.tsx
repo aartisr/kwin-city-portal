@@ -121,17 +121,17 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border theme-border theme-surface shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
+        <div className="flex items-center justify-between border-b theme-border px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800/40">
               <FileText className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-serif text-lg font-bold text-slate-950 dark:text-white">
+                <h3 className="font-serif text-lg font-bold theme-heading">
                   Automated Due Diligence Dossier Exporter
                 </h3>
                 <span className="rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800/50 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-900 dark:text-emerald-300">
@@ -164,30 +164,30 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Survey No.</label>
+                <label className="text-xs font-semibold theme-text">Survey No.</label>
                 <input
                   type="text"
                   value={formData.surveyNo}
                   onChange={(e) => setFormData({ ...formData, surveyNo: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs font-mono font-bold theme-heading focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Extent (Acres)</label>
+                <label className="text-xs font-semibold theme-text">Extent (Acres)</label>
                 <input
                   type="number"
                   step="0.1"
                   min="0.1"
                   value={formData.acreage}
                   onChange={(e) => setFormData({ ...formData, acreage: parseFloat(e.target.value) || 1 })}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs font-mono font-bold theme-heading focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Village / Hobli</label>
+              <label className="text-xs font-semibold theme-text">Village / Hobli</label>
               <select
                 value={formData.village}
                 onChange={(e) => {
@@ -199,7 +199,7 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
                     guidanceRatePerAcreLakhs: gVal,
                   });
                 }}
-                className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs font-bold theme-heading focus:border-emerald-500 focus:outline-none"
               >
                 <option value="Tubagere Hobli">Tubagere Hobli (Doddaballapur)</option>
                 <option value="Kasaba Hobli (Doddaballapur)">Kasaba Hobli (Doddaballapur)</option>
@@ -211,11 +211,11 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target KWIN Zone</label>
+              <label className="text-xs font-semibold theme-text">Target KWIN Zone</label>
               <select
                 value={formData.selectedZone}
                 onChange={(e) => setFormData({ ...formData, selectedZone: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs font-bold theme-heading focus:border-emerald-500 focus:outline-none"
               >
                 <option value="Knowledge & Higher Education District">Knowledge & Higher Education District</option>
                 <option value="Health & Life Sciences District">Health & Life Sciences District</option>
@@ -227,33 +227,33 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Guidance (₹ Lakhs/Ac)</label>
+                <label className="text-xs font-semibold theme-text">Guidance (₹ Lakhs/Ac)</label>
                 <input
                   type="number"
                   value={formData.guidanceRatePerAcreLakhs}
                   onChange={(e) => setFormData({ ...formData, guidanceRatePerAcreLakhs: parseFloat(e.target.value) || 40 })}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs font-mono font-bold theme-heading focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Market (₹ Lakhs/Ac)</label>
+                <label className="text-xs font-semibold theme-text">Market (₹ Lakhs/Ac)</label>
                 <input
                   type="number"
                   value={formData.marketRatePerAcreLakhs}
                   onChange={(e) => setFormData({ ...formData, marketRatePerAcreLakhs: parseFloat(e.target.value) || 350 })}
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs font-mono font-bold theme-heading focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Investor / Requester Name</label>
+              <label className="text-xs font-semibold theme-text">Investor / Requester Name</label>
               <input
                 type="text"
                 value={formData.investorName}
                 onChange={(e) => setFormData({ ...formData, investorName: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 text-xs theme-heading focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
@@ -265,7 +265,7 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
                 className={`w-full flex items-center justify-center gap-2 rounded-xl py-2 px-3 text-xs font-bold transition border ${
                   isSaved || addedToWatchlist
                     ? 'bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
-                    : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600'
+                    : 'theme-surface theme-border theme-text hover:border-emerald-500 hover:text-emerald-600'
                 }`}
               >
                 {isSaved || addedToWatchlist ? (
@@ -284,8 +284,8 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
           </div>
 
           {/* Right Column: Live Certificate Visual Preview */}
-          <div className="lg:col-span-7 p-6 space-y-4 bg-white dark:bg-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="lg:col-span-7 p-6 space-y-4 theme-surface">
+            <div className="flex items-center justify-between border-b theme-border pb-3">
               <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Document Live Preview
               </span>
@@ -295,10 +295,10 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
             </div>
 
             {/* Formal Certificate Card Mockup */}
-            <div className="rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 p-5 space-y-4 shadow-sm text-slate-900 dark:text-slate-100 font-sans">
+            <div className="rounded-2xl border-2 theme-border theme-surface p-5 space-y-4 shadow-sm theme-text font-sans">
               
               {/* Certificate Top Header */}
-              <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div className="border-b theme-border pb-3">
                 <div className="flex items-center justify-between">
                   <div className="text-[10px] font-mono font-bold text-emerald-800 dark:text-emerald-400">
                     CLEARINGHOUSE REF: KWIN-AUDIT-2026
@@ -307,39 +307,39 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
                     {new Date().toLocaleDateString('en-IN')}
                   </div>
                 </div>
-                <h4 className="text-base font-serif font-bold text-slate-950 dark:text-white mt-1">
+                <h4 className="text-base font-serif font-bold theme-heading mt-1">
                   KWIN CITY STATUTORY LAND DUE DILIGENCE DOSSIER
                 </h4>
-                <div className="text-xs text-slate-600 dark:text-slate-400">
-                  Subject Parcel: <strong className="text-slate-900 dark:text-white">Sy. No. {formData.surveyNo}</strong>, {formData.village}, {formData.taluk}
+                <div className="text-xs theme-text-muted">
+                  Subject Parcel: <strong className="theme-heading">Sy. No. {formData.surveyNo}</strong>, {formData.village}, {formData.taluk}
                 </div>
               </div>
 
               {/* Status Grid */}
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-xl theme-surface border theme-border">
                   <div className="text-[10px] text-slate-500 uppercase font-semibold">KIADB Acquisition Status</div>
                   <div className="font-bold text-emerald-800 dark:text-emerald-400 text-[11px] mt-0.5 truncate">
                     {formData.kiadbStatus}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-xl theme-surface border theme-border">
                   <div className="text-[10px] text-slate-500 uppercase font-semibold">Zoning Classification</div>
-                  <div className="font-bold text-slate-900 dark:text-white text-[11px] mt-0.5 truncate">
+                  <div className="font-bold theme-heading text-[11px] mt-0.5 truncate">
                     {formData.selectedZone}
                   </div>
                 </div>
               </div>
 
               {/* Compensation Breakdown */}
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white">
+              <div className="p-3 rounded-xl theme-surface border theme-border space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold theme-heading">
                   <span>RFCTLARR Act 2013 Entitlement (Rural 2.0x + Solatium 100%)</span>
                   <span className="text-emerald-800 dark:text-emerald-400 font-mono text-sm font-black">
                     ₹{compTotal.toFixed(2)} Lakhs
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-[11px] text-slate-600 dark:text-slate-400 font-mono pt-1 border-t border-slate-100 dark:border-slate-800">
+                <div className="grid grid-cols-3 gap-2 text-[11px] theme-text-muted font-mono pt-1 border-t border-slate-100 dark:border-slate-800">
                   <div>Base: ₹{guidanceTotal.toFixed(2)}L</div>
                   <div>Solatium: ₹{(guidanceTotal * 2.0).toFixed(2)}L</div>
                   <div>Mkt: ₹{marketValuation.toFixed(2)}L</div>
@@ -363,8 +363,8 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
               </div>
 
               {/* Official Seal Mock */}
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-500">
-                <div className="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-300">
+              <div className="pt-2 border-t theme-border flex items-center justify-between text-[10px] text-slate-500">
+                <div className="flex items-center gap-1.5 font-bold theme-text">
                   <ShieldCheck className="h-4 w-4 text-emerald-600" />
                   <span>VERIFIED INDEPENDENT CLEARINGHOUSE AUDIT</span>
                 </div>
@@ -393,11 +393,11 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
         </div>
 
         {/* Modal Footer with Actions */}
-        <div className="border-t border-slate-200 dark:border-slate-800 px-6 py-4 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-center justify-between gap-3">
+        <div className="border-t theme-border px-6 py-4 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border theme-border theme-surface text-xs font-semibold theme-text hover:text-slate-950 dark:hover:text-white transition shadow-2xs"
             >
               <Share2 className="h-3.5 w-3.5" />
               <span>{copiedLink ? 'Link Copied!' : 'Share Audit'}</span>
@@ -405,7 +405,7 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border theme-border theme-surface text-xs font-semibold theme-text hover:text-slate-950 dark:hover:text-white transition shadow-2xs"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print Preview</span>
@@ -415,7 +415,7 @@ export const DueDiligencePDFModal: React.FC<DueDiligencePDFModalProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
+              className="px-4 py-2 rounded-xl text-xs font-semibold theme-text-muted hover:text-slate-900 dark:hover:text-white transition"
             >
               Close
             </button>

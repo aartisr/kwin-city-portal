@@ -49,7 +49,7 @@ export const PWAInstallBadge: React.FC<PWAInstallBadgeProps> = ({
         onClick={handleInstallClick}
         aria-label="Install KWIN City App"
         title="Install KWIN City App (Offline & Fast Access)"
-        className={`group relative inline-flex items-center justify-center h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:border-emerald-500/50 text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-all duration-200 cursor-pointer shadow-2xs shrink-0 ${className}`}
+        className={`group relative inline-flex items-center justify-center h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-lg border theme-border bg-slate-50/90 dark:bg-slate-900/90 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:border-emerald-500/50 theme-text hover:text-emerald-700 dark:hover:text-emerald-400 transition-all duration-200 cursor-pointer shadow-2xs shrink-0 ${className}`}
       >
         <span className="relative flex h-2 w-2 absolute -top-0.5 -right-0.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

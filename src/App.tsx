@@ -57,6 +57,7 @@ import { WatchlistModal } from './components/WatchlistModal';
 import { PricingAndCheckoutModal } from './components/PricingAndCheckoutModal';
 import { UserProfileModal } from './components/UserProfileModal';
 import { DiscoverabilityContent } from './components/DiscoverabilityContent';
+import { GuidedJourney } from './components/GuidedJourney';
 import { SEARCH_FAQS } from './data/search-content';
 import type { WatchlistParcel } from './context/UserContext';
 
@@ -109,6 +110,25 @@ const pageDescriptions: Record<PortalTab, string> = {
   contact: 'Contact the KWIN City independent research desk for data, survey, media, or partnership inquiries with clear routing and response context.',
   discourse: 'Join a moderated, evidence-led discussion on KWIN City research, planning, and regional development with source-first participation guidance.',
 };
+
+// Search-result titles are intentionally shorter than the full in-app labels.
+// Keeping this map centralized prevents route-by-route metadata drift.
+const pageSearchTitles: Record<PortalTab, string> = {
+  overview: 'KWIN City Research Portal | North Bengaluru',
+  spatial: 'KWIN City Spatial Masterplan Explorer',
+  valuation: 'KWIN City Land Valuation Research',
+  feasibility: 'KWIN City Land Feasibility Calculator',
+  regulatory: 'KWIN City Regulatory & KIADB Research',
+  insights: 'KWIN City Data Insights | North Bengaluru',
+  risks: 'KWIN City Land Risk Assessment',
+  opportunities: 'KWIN City Opportunities & Inquiries',
+  news: 'KWIN City News & Gazette Intelligence',
+  social: 'KWIN City Social Research Trends',
+  satellite: 'KWIN City Satellite & Earth Observation',
+  evidence: 'KWIN City Evidence & Citation Vault',
+  contact: 'Contact the KWIN City Research Desk',
+  discourse: 'KWIN City Research Discussion',
+};
 export default function App() {
   // Central Theme State from ThemeContext
   const { theme, highContrast, fontSize, readingMode } = useTheme();
@@ -120,6 +140,7 @@ export default function App() {
   const [isGovernanceOpen, setIsGovernanceOpen] = useState(false);
   const [isCitationOpen, setIsCitationOpen] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
+  const [isJourneyOpen, setIsJourneyOpen] = useState(false);
 
   // Due Diligence & Monetization Ecosystem states
   const [isWatchlistOpen, setIsWatchlistOpen] = useState(false);
@@ -241,12 +262,12 @@ Revamped Academic Enhancements:
   };
 
   const rootClasses = [
-    'min-h-screen flex flex-col font-sans transition-colors',
+    'theme-root min-h-screen flex flex-col font-sans transition-colors',
     theme === 'academic' 
-      ? 'theme-academic bg-[#FAF9F5] text-slate-900' 
+      ? 'theme-academic theme-surface'
       : theme === 'paper' 
-        ? 'theme-paper bg-white text-slate-950' 
-        : 'theme-dark bg-[#090D16] text-slate-100',
+        ? 'theme-paper theme-surface'
+        : 'theme-dark theme-surface',
     highContrast ? 'high-contrast' : '',
     fontSize === 'large' ? 'font-large' : '',
     readingMode ? 'reading-mode' : '',
@@ -254,8 +275,9 @@ Revamped Academic Enhancements:
 
   useEffect(() => {
     const metadata = pageMetadata[activeTab] ?? pageMetadata.overview;
+    const searchTitle = pageSearchTitles[activeTab] ?? pageSearchTitles.overview;
 
-    document.title = `${metadata} | KWIN City Research Portal`;
+    document.title = searchTitle;
 
     const description = pageDescriptions[activeTab] ?? pageDescriptions.overview;
     const canonicalHref = `https://kwin-city.com${window.location.pathname}`;
@@ -268,12 +290,12 @@ Revamped Academic Enhancements:
       }
     };
 
-    setMetaContent('meta[name="title"]', metadata);
+    setMetaContent('meta[name="title"]', searchTitle);
     setMetaContent('meta[name="description"]', description);
-    setMetaContent('meta[property="og:title"]', metadata);
+    setMetaContent('meta[property="og:title"]', searchTitle);
     setMetaContent('meta[property="og:description"]', description);
     setMetaContent('meta[property="og:url"]', canonicalHref);
-    setMetaContent('meta[name="twitter:title"]', metadata);
+    setMetaContent('meta[name="twitter:title"]', searchTitle);
     setMetaContent('meta[name="twitter:description"]', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalHref);
 
@@ -291,6 +313,16 @@ Revamped Academic Enhancements:
           publisher: { '@id': 'https://kwin-city.com/#research-project' },
           isPartOf: { '@id': 'https://kwin-city.com/#website' },
           about: { '@id': 'https://kwin-city.com/#research-project' },
+          inLanguage: 'en-IN',
+          isAccessibleForFree: true,
+        },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://kwin-city.com/#website',
+          url: 'https://kwin-city.com/',
+          name: 'KWIN City Research Portal',
+          description: 'Independent, evidence-first research on KWIN City and the North Bengaluru growth corridor.',
+          publisher: { '@id': 'https://kwin-city.com/#research-project' },
           inLanguage: 'en-IN',
           isAccessibleForFree: true,
         },
@@ -352,15 +384,49 @@ Revamped Academic Enhancements:
           {/* Real-time Ticker Bar */}
           <ViralTickerBar />
 
-          {/* Academic Hero Section */}
-          <Hero onNavigateToTool={setActiveTab} />
+          {/* The hero is intentionally homepage-only. Keeping it above every
+              tool made navigation feel like a no-op because the selected
+              screen appeared far below an unchanged landing section. */}
+          {activeTab === 'overview' && (
+            <Hero
+              onNavigateToTool={setActiveTab}
+              onStartJourney={() => setIsJourneyOpen(true)}
+            />
+          )}
 
           {/* Active Tab Content with Suspense Loading Fallback */}
-          <main className="flex-1 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+          <main
+            id="portal-content"
+            tabIndex={-1}
+            aria-live="polite"
+            className="flex-1 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 scroll-mt-24 focus:outline-none"
+          >
+            {activeTab !== 'overview' && (
+              <section className="module-context-banner mb-8 rounded-2xl border px-5 py-4 shadow-sm" aria-labelledby="active-module-title">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="module-context-banner__eyebrow text-[11px] font-bold uppercase tracking-[0.18em]">Active research module</p>
+                    <h1 id="active-module-title" className="module-context-banner__title mt-1 text-xl font-bold tracking-tight">
+                      {pageMetadata[activeTab]}
+                    </h1>
+                    <p className="module-context-banner__description mt-1 max-w-3xl text-sm leading-6">
+                      {pageDescriptions[activeTab]}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('overview')}
+                    className="module-context-banner__action shrink-0 rounded-xl border px-4 py-2 text-sm font-bold shadow-sm transition focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  >
+                    Back to overview
+                  </button>
+                </div>
+              </section>
+            )}
             <Suspense fallback={
               <div className="flex flex-col items-center justify-center py-20 space-y-4">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
-                <p className="text-xs font-mono uppercase tracking-widest text-slate-600 dark:text-slate-400 font-bold">
+                <p className="text-xs font-mono uppercase tracking-widest theme-text-muted font-bold">
                   Retrieving Spatial & Econometric Intelligence...
                 </p>
               </div>
@@ -429,6 +495,14 @@ Revamped Academic Enhancements:
             }}
           />
 
+          <GuidedJourney
+            isOpen={isJourneyOpen}
+            activeTab={activeTab}
+            onOpen={() => setIsJourneyOpen(true)}
+            onClose={() => setIsJourneyOpen(false)}
+            onNavigateToTool={setActiveTab}
+          />
+
           {/* Academic AI Assistant Drawer */}
           <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40">
             <button
@@ -463,7 +537,7 @@ Revamped Academic Enhancements:
           />
 
           {/* Secondary Sub-navigation Tabs */}
-          <div className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 shadow-2xs">
+          <div className="sticky top-0 z-30 border-b theme-border bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 shadow-2xs">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-x-auto py-2.5">
               <div className="flex items-center gap-2 min-w-max">
                 <button
@@ -471,7 +545,7 @@ Revamped Academic Enhancements:
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     scorecardTab === 'scorecard'
                       ? 'bg-emerald-700 text-white shadow-2xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+                      : 'theme-text hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
                   <BarChart3 className="w-3.5 h-3.5" />
@@ -483,7 +557,7 @@ Revamped Academic Enhancements:
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     scorecardTab === 'comparison'
                       ? 'bg-emerald-700 text-white shadow-2xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+                      : 'theme-text hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
                   <Scale className="w-3.5 h-3.5" />
@@ -495,7 +569,7 @@ Revamped Academic Enhancements:
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     scorecardTab === 'due-diligence'
                       ? 'bg-emerald-700 text-white shadow-2xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+                      : 'theme-text hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -507,7 +581,7 @@ Revamped Academic Enhancements:
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     scorecardTab === 'project-facts'
                       ? 'bg-emerald-700 text-white shadow-2xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+                      : 'theme-text hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
                   <Building2 className="w-3.5 h-3.5" />
@@ -519,7 +593,7 @@ Revamped Academic Enhancements:
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     scorecardTab === 'sandbox'
                       ? 'bg-emerald-700 text-white shadow-2xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
+                      : 'theme-text hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -530,7 +604,7 @@ Revamped Academic Enhancements:
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => setIsExportModalOpen(true)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5 shadow-2xs"
+                  className="px-3 py-1.5 rounded-lg border theme-border bg-white dark:bg-slate-800 text-xs font-bold theme-text hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5 shadow-2xs"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                   <span>Export Report</span>

@@ -1,4 +1,14 @@
 import React, { useState } from 'react';
+import { AuthorLink } from './ui';
+
+const renderAuthorMention = (text: string) => {
+  const parts = text.split('Aarti S Ravikumar');
+  return parts.flatMap((part, index) => (
+    index === parts.length - 1
+      ? [part]
+      : [part, <AuthorLink key={`author-${index}`} className="underline underline-offset-2" />]
+  ));
+};
 import { 
   X, 
   Copy, 
@@ -36,7 +46,7 @@ export const ViralInfraCardModal: React.FC<ViralInfraCardModalProps> = ({ isOpen
       bullets: [
         '📍 Location: Doddaballapur Hub, North Bengaluru (~45 mins to BIAL)',
         '🏛️ Masterplan Area: 5,800 Acres across 5 Special Economic Zones',
-        '🔬 Authors: Aarti S Ravikumar & Baja Associates Research Desk'
+        '🔬 Author: Aarti S Ravikumar (https://ai-aarti.com) & Baja Associates Research Desk'
       ],
       color: 'from-emerald-500/20 via-slate-900 to-slate-950 border-emerald-500/40 text-emerald-300'
     },
@@ -65,7 +75,7 @@ export const ViralInfraCardModal: React.FC<ViralInfraCardModalProps> = ({ isOpen
     citation: {
       tag: 'RESEARCH CITATION & PROVENANCE',
       headline: 'KWIN City Independent Spatial Intelligence Portal',
-      highlight: 'Authored by Aarti S Ravikumar & Baja Associates',
+      highlight: 'Authored by Aarti S Ravikumar (https://ai-aarti.com) & Baja Associates',
       bullets: [
         '🌐 Official Portal: https://kwin-city.com/',
         '🛡️ Cryptographic Vault: SHA-256 Fact Verification Active',
@@ -80,7 +90,7 @@ export const ViralInfraCardModal: React.FC<ViralInfraCardModalProps> = ({ isOpen
   const shareText = `🏛️ KWIN City (Doddaballapur, North Bengaluru) Spatial Intelligence & Land Valuation Model:
 ${current.headline}
 👉 ${current.highlight}
-Research by Aarti S Ravikumar & Baja Associates
+Research by Aarti S Ravikumar (https://ai-aarti.com) & Baja Associates
 Explore: https://kwin-city.com/ #KWINCity #Bengaluru #RealEstate #UrbanPlanning`;
 
   const handleCopy = () => {
@@ -103,7 +113,7 @@ Explore: https://kwin-city.com/ #KWINCity #Bengaluru #RealEstate #UrbanPlanning`
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8 shadow-2xl space-y-6 text-slate-200">
+      <div data-theme-surface="light" className="relative w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8 shadow-2xl space-y-6 text-slate-200">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -135,10 +145,10 @@ Explore: https://kwin-city.com/ #KWINCity #Bengaluru #RealEstate #UrbanPlanning`
             <button
               key={type}
               onClick={() => setCardType(type)}
-              className={`px-3 py-2 rounded-xl text-xs font-semibold capitalize transition-all border ${
+              className={`theme-focusable px-3 py-2 rounded-xl text-xs font-semibold capitalize transition-all border ${
                 cardType === type
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-md'
-                  : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                  ? 'theme-choice-active shadow-md'
+                  : 'theme-choice-inactive'
               }`}
             >
               {type === 'investor' && '📈 Land Valuation'}
@@ -150,33 +160,35 @@ Explore: https://kwin-city.com/ #KWINCity #Bengaluru #RealEstate #UrbanPlanning`
         </div>
 
         {/* Visual Infographic Card Preview */}
-        <div className={`p-6 sm:p-8 rounded-2xl border bg-gradient-to-br ${current.color} shadow-2xl space-y-4`}>
+        <div
+          className={`theme-inverse-panel p-6 sm:p-8 rounded-2xl border bg-gradient-to-br ${current.color} shadow-2xl space-y-4`}
+        >
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
             <span className="text-[10px] font-mono uppercase tracking-widest font-bold px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800">
               {current.tag}
             </span>
-            <span className="text-[10px] font-mono text-slate-400">kwin-city.com</span>
+            <span className="text-[10px] font-mono">kwin-city.com</span>
           </div>
 
           <div>
-            <h4 className="text-lg sm:text-xl font-bold text-white font-['Cinzel',serif] leading-tight">
+            <h4 className="text-lg sm:text-xl font-bold font-['Cinzel',serif] leading-tight">
               {current.headline}
             </h4>
             <div className="mt-2 text-xs font-mono font-bold text-emerald-300 bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-500/30">
-              {current.highlight}
+              {renderAuthorMention(current.highlight)}
             </div>
           </div>
 
-          <ul className="space-y-1.5 text-xs text-slate-300 font-light pt-1">
+          <ul className="space-y-1.5 text-xs font-light pt-1">
             {current.bullets.map((b, i) => (
               <li key={i} className="flex items-center gap-1.5">
-                <span>{b}</span>
+                <span>{renderAuthorMention(b)}</span>
               </li>
             ))}
           </ul>
 
-          <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-            <span>Authored by Aarti S Ravikumar & Baja Associates</span>
+          <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
+            <span>Authored by <AuthorLink className="underline underline-offset-2" /> &amp; Baja Associates</span>
             <span>Hello KWIN City Connect</span>
           </div>
         </div>

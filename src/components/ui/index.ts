@@ -8,3 +8,4 @@ export { Card, CardHeader, CardBody, CardFooter } from './Card';
 export { MetricCard } from './MetricCard';
 export { SectionHeader } from './SectionHeader';
 export { Modal } from './Modal';
+export { AuthorLink, AUTHOR_URL } from './AuthorLink';

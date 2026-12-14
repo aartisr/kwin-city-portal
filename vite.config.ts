@@ -19,6 +19,7 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
           'robots.txt',
           'sitemap.xml',
+          'ai.txt',
         ],
         manifest: {
           id: '/',

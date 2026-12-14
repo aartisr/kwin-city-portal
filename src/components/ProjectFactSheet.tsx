@@ -37,11 +37,11 @@ export const ProjectFactSheet: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h2 className="text-xl font-bold text-slate-950 dark:text-white font-serif flex items-center gap-2">
+        <h2 className="text-xl font-bold theme-heading font-serif flex items-center gap-2">
           <Building2 className="w-5 h-5 text-emerald-700 dark:text-teal-400" />
           KWIN City Mega-Project: Baseline Reference Facts
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
+        <p className="text-xs sm:text-sm theme-text-muted font-normal">
           Essential facts about the official Government of Karnataka development that <code className="text-emerald-900 dark:text-teal-300 font-bold bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">kwin-city.com</code> analyzes and covers.
         </p>
       </div>
@@ -51,15 +51,15 @@ export const ProjectFactSheet: React.FC = () => {
         {KWIN_FACTS.map((fact, idx) => (
           <div
             key={idx}
-            className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1 shadow-2xs"
+            className="p-3.5 rounded-2xl theme-surface border theme-border space-y-1 shadow-2xs"
           >
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            <div className="text-[11px] font-bold uppercase tracking-wider theme-text-muted">
               {fact.metric}
             </div>
-            <div className="text-lg font-bold text-slate-950 dark:text-white font-serif">
+            <div className="text-lg font-bold theme-heading font-serif">
               {fact.value}
             </div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-400 leading-tight font-normal">
+            <div className="text-[11px] theme-text-muted leading-tight font-normal">
               {fact.context}
             </div>
           </div>
@@ -68,7 +68,7 @@ export const ProjectFactSheet: React.FC = () => {
 
       {/* Four Districts Blueprint */}
       <div className="space-y-3">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+        <h3 className="text-sm font-bold uppercase tracking-wider theme-text">
           The 4 Core Masterplan Districts
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -83,7 +83,7 @@ export const ProjectFactSheet: React.FC = () => {
                 </span>
                 <span className="text-xs font-mono font-bold opacity-60">0{i + 1}</span>
               </div>
-              <h4 className="text-sm font-bold text-slate-950 dark:text-white font-serif">{dist.name}</h4>
+              <h4 className="text-sm font-bold theme-heading font-serif">{dist.name}</h4>
               <p className="text-xs leading-relaxed font-normal opacity-90">{dist.focus}</p>
             </div>
           ))}

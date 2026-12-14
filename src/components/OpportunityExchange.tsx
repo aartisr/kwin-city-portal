@@ -64,7 +64,7 @@ export const OpportunityExchange: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="theme-inverse-module mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">

@@ -2,7 +2,7 @@
 
 > Evidence-first public research for understanding the proposed KWIN City and the wider North Bengaluru growth corridor.
 
-Author: **Aarti S Ravikumar** · [author profile](https://github.com/aartisr) · [source repository](https://github.com/aartisr/kwin-city-portal)
+Author: **[Aarti S Ravikumar](https://ai-aarti.com)** · [source repository](https://github.com/aartisr/kwin-city-portal)
 
 [Explore the portal](https://kwin-city.com/) · [Read the claim ledger](https://kwin-city.com/evidence) · [Browse the API](https://kwin-city.com/openapi.json) · [Read the full machine guide](https://kwin-city.com/llms-full.txt)
 

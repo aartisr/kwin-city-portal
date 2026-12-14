@@ -21,10 +21,10 @@ export const Card: React.FC<CardProps> = ({
     <div
       id={id}
       onClick={onClick}
-      className={`rounded-2xl bg-white dark:bg-slate-900/80 p-5 sm:p-6 shadow-xs dark:shadow-none transition-all ${
-        bordered ? 'border border-slate-200 dark:border-slate-800' : ''
+      className={`ui-card rounded-2xl p-5 sm:p-6 shadow-xs transition-all ${
+        bordered ? '' : 'border-transparent'
       } ${
-        hoverable ? 'cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md' : ''
+        hoverable ? 'cursor-pointer hover:shadow-md' : ''
       } ${className}`}
     >
       {children}
@@ -33,19 +33,19 @@ export const Card: React.FC<CardProps> = ({
 };
 
 export const CardHeader: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 mb-4 ${className}`}>
+  <div className={`ui-card__header flex items-center justify-between border-b pb-3 mb-4 ${className}`}>
     {children}
   </div>
 );
 
 export const CardTitle: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <h3 className={`font-serif text-base sm:text-lg font-bold text-slate-900 dark:text-white ${className}`}>
+  <h3 className={`ui-card__title font-serif text-base sm:text-lg font-bold ${className}`}>
     {children}
   </h3>
 );
 
 export const CardDescription: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <p className={`text-xs text-slate-600 dark:text-slate-400 mt-0.5 ${className}`}>
+  <p className={`ui-card__description text-xs mt-0.5 ${className}`}>
     {children}
   </p>
 );
@@ -57,7 +57,7 @@ export const CardBody: React.FC<{ children: React.ReactNode; className?: string 
 );
 
 export const CardFooter: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between ${className}`}>
+  <div className={`ui-card__footer mt-5 pt-3 border-t flex items-center justify-between ${className}`}>
     {children}
   </div>
 );

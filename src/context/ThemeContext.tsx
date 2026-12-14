@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect } from 'react';
 
 export type AppTheme = 'academic' | 'paper' | 'dark';
 
@@ -74,7 +74,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const toggleReadingMode = () => setReadingMode(!readingMode);
 
   // Synchronize CSS attributes on root document
-  useEffect(() => {
+  // Apply the theme before the browser paints. This prevents a stale `dark`
+  // class from briefly winning over the selected light theme and producing
+  // white-on-light flashes or screenshots.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     root.setAttribute('data-contrast', highContrast ? 'high' : 'normal');

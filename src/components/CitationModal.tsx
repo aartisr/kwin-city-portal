@@ -46,20 +46,20 @@ export const CitationModal: React.FC<CitationModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div 
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 text-slate-900 dark:text-slate-100 font-['Plus_Jakarta_Sans']"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl theme-surface border theme-border shadow-2xl p-6 sm:p-8 theme-text font-['Plus_Jakarta_Sans']"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex items-start justify-between border-b theme-border pb-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
               <Quote className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold font-serif text-slate-900 dark:text-white">
+              <h2 className="text-xl font-bold font-serif theme-heading">
                 Cite This Academic Monograph
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs theme-text-muted">
                 Official bibliographic references for academic publications, policy papers, and institutional memos.
               </p>
             </div>
@@ -75,7 +75,7 @@ export const CitationModal: React.FC<CitationModalProps> = ({
         {/* Formats List */}
         <div className="space-y-4 pt-5">
           {Object.entries(citations).map(([format, text]) => (
-            <div key={format} className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50 dark:bg-slate-800/40">
+            <div key={format} className="rounded-xl border theme-border p-4 bg-slate-50 dark:bg-slate-800/40">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-mono">
                   {format}
@@ -97,7 +97,7 @@ export const CitationModal: React.FC<CitationModalProps> = ({
                   )}
                 </button>
               </div>
-              <pre className="text-xs font-mono whitespace-pre-wrap break-all text-slate-800 dark:text-slate-300 leading-relaxed bg-white/80 dark:bg-slate-950/60 p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800">
+              <pre className="text-xs font-mono whitespace-pre-wrap break-all theme-text leading-relaxed theme-surface p-2.5 rounded-lg border theme-border">
                 {text}
               </pre>
             </div>
@@ -105,7 +105,7 @@ export const CitationModal: React.FC<CitationModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-4 flex items-center justify-between">
+        <div className="mt-6 border-t theme-border pt-4 flex items-center justify-between">
           <span className="text-[11px] text-slate-500 font-mono">
             Digital Object Identifier (DOI): 10.5281/zenodo.kwin.2026.04
           </span>

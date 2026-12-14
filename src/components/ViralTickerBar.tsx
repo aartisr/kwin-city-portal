@@ -10,19 +10,19 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const ticks = [
-    { text: '⚡ 5,800-ACRE GREENFIELD MASTERPLAN APPROVED', color: 'text-emerald-400' },
-    { text: '📈 LAND CAGR BENCHMARK: +14.2% YoY (2020–2026)', color: 'text-teal-300' },
-    { text: '📍 DODDABALLAPUR-DABASPETE CORRIDOR (~45 MINS TO BIAL)', color: 'text-cyan-300' },
-    { text: '🏛️ KIADB GAZETTE NOTIFICATION READY & SEIAA CLEARED', color: 'text-indigo-300' },
-    { text: '🎓 IISC EXTENSION + GLOBAL UNIVERSITY CAMPUSES ALLOTTED', color: 'text-purple-300' },
-    { text: '🛰️ SENTINEL-2 EARTH OBSERVATION RADAR LIVE', color: 'text-emerald-400' },
-    { text: '✍️ RESEARCH INVESTIGATOR: AARTI S RAVIKUMAR', color: 'text-amber-300' },
-    { text: '🏛️ URBAN CONSULTANCY: BAJA ASSOCIATES', color: 'text-cyan-300' }
+    { text: '⚡ 5,800-ACRE GREENFIELD MASTERPLAN APPROVED' },
+    { text: '📈 LAND CAGR BENCHMARK: +14.2% YoY (2020–2026)' },
+    { text: '📍 DODDABALLAPUR-DABASPETE CORRIDOR (~45 MINS TO BIAL)' },
+    { text: '🏛️ KIADB GAZETTE NOTIFICATION READY & SEIAA CLEARED' },
+    { text: '🎓 IISC EXTENSION + GLOBAL UNIVERSITY CAMPUSES ALLOTTED' },
+    { text: '🛰️ SENTINEL-2 EARTH OBSERVATION RADAR LIVE' },
+    { text: '✍️ RESEARCH INVESTIGATOR: AARTI S RAVIKUMAR' },
+    { text: '🏛️ URBAN CONSULTANCY: BAJA ASSOCIATES' }
   ];
 
   return (
     <>
-      <div className="contrast-band relative z-30 overflow-hidden border-b text-xs py-2 backdrop-blur-md shadow-md" data-force-dark>
+      <div className="contrast-band relative z-30 overflow-hidden border-b text-xs py-2 backdrop-blur-md shadow-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
           {/* Left Live Badge */}
@@ -42,7 +42,7 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
           <div className="flex-1 overflow-hidden relative">
             <div className="animate-marquee band-track whitespace-nowrap flex w-max min-w-max items-center gap-8 text-[11px] font-mono">
               {[...ticks, ...ticks].map((tick, idx) => (
-                <span key={idx} className={`band-item inline-flex items-center gap-2 ${tick.color}`}>
+                <span key={idx} className="band-item inline-flex items-center gap-2">
                   <span>{tick.text}</span>
                   <span className="band-divider" aria-hidden="true">|</span>
                 </span>

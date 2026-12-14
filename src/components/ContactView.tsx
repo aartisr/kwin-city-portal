@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AuthorLink } from './ui';
 import { 
   Mail, 
   Phone, 
@@ -94,11 +95,11 @@ export const ContactView: React.FC = () => {
               <span>Independent Research Desk & Contact Portal</span>
             </span>
           </div>
-          <h2 id="contact-page-title" className="mt-3 font-['Cinzel',serif] text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+          <h2 id="contact-page-title" className="mt-3 font-['Cinzel',serif] text-2xl sm:text-4xl font-bold theme-heading">
             Contact & Inquiry Desk
           </h2>
-          <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
-            Connect with lead researcher <strong className="text-slate-900 dark:text-white font-semibold">Aarti S Ravikumar</strong>, spatial consultancy <strong className="text-slate-900 dark:text-white font-semibold">Baja Associates</strong>, and the <strong className="text-emerald-700 dark:text-emerald-300 font-semibold">Hello KWIN City Connect</strong> team for spatial dataset verification, land survey inquiries, masterplan documentation, or institutional research partnerships.
+          <p className="mt-2 text-sm theme-text leading-relaxed font-normal">
+            Connect with lead researcher <AuthorLink className="font-semibold underline decoration-emerald-600 underline-offset-2" />, spatial consultancy <strong className="theme-heading font-semibold">Baja Associates</strong>, and the <strong className="text-emerald-700 dark:text-emerald-300 font-semibold">Hello KWIN City Connect</strong> team for spatial dataset verification, land survey inquiries, masterplan documentation, or institutional research partnerships.
           </p>
         </div>
       </div>
@@ -107,13 +108,13 @@ export const ContactView: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Left 2 Cols: Interactive Inquiry Form */}
-        <div className="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
-          <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+        <div className="lg:col-span-2 rounded-2xl border theme-border theme-surface p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+          <div className="border-b theme-border pb-4">
+            <h2 className="text-lg font-bold theme-heading flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <span>Send a Research or Survey Inquiry</span>
             </h2>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-xs theme-text-muted">
               Fill in your contact details below. Inquiries are tracked with a unique reference number.
             </p>
           </div>
@@ -123,8 +124,8 @@ export const ContactView: React.FC = () => {
               <div className="flex justify-center">
                 <CheckCircle2 className="h-12 w-12 text-emerald-600 dark:text-emerald-400" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Inquiry Received Successfully!</h3>
-              <p className="text-xs text-slate-700 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
+              <h3 className="text-lg font-bold theme-heading">Inquiry Received Successfully!</h3>
+              <p className="text-xs theme-text max-w-md mx-auto leading-relaxed">
                 Thank you for reaching out to <strong className="text-emerald-700 dark:text-emerald-300">Hello KWIN City Connect</strong>. Your research request has been logged.
               </p>
               <div className="inline-block rounded-xl border border-emerald-500/30 bg-slate-900 text-emerald-400 px-4 py-2 text-xs font-mono">
@@ -136,7 +137,7 @@ export const ContactView: React.FC = () => {
                     setSubmittedRef(null);
                     setFormData({ name: '', email: '', phone: '', category: 'Research & Spatial Data', surveyNumber: '', message: '' });
                   }}
-                  className="rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-5 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors"
+                  className="rounded-xl bg-slate-100 dark:bg-slate-800 border theme-border px-5 py-2 text-xs font-semibold theme-text hover:text-slate-950 dark:hover:text-white transition-colors"
                 >
                   Submit Another Inquiry
                 </button>
@@ -146,7 +147,7 @@ export const ContactView: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="contact-name-input" className="text-xs font-semibold theme-text">
                     Your Full Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -156,12 +157,12 @@ export const ContactView: React.FC = () => {
                     placeholder="e.g. Dr. Ramesh Kumar"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full rounded-xl border theme-border theme-surface px-3.5 py-2.5 text-xs theme-heading placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="contact-email-input" className="text-xs font-semibold theme-text">
                     Email Address <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -171,14 +172,14 @@ export const ContactView: React.FC = () => {
                     placeholder="e.g. ramesh@institution.org"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full rounded-xl border theme-border theme-surface px-3.5 py-2.5 text-xs theme-heading placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-phone-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="contact-phone-input" className="text-xs font-semibold theme-text">
                     Phone / WhatsApp Number
                   </label>
                   <input
@@ -187,19 +188,19 @@ export const ContactView: React.FC = () => {
                     placeholder="e.g. +91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="w-full rounded-xl border theme-border theme-surface px-3.5 py-2.5 text-xs theme-heading placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-category-select" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label htmlFor="contact-category-select" className="text-xs font-semibold theme-text">
                     Inquiry Category
                   </label>
                   <select
                     id="contact-category-select"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full rounded-xl border theme-border theme-surface px-3.5 py-2.5 text-xs theme-heading focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   >
                     <option value="Research & Spatial Data">Research & Spatial Data Requests</option>
                     <option value="Land Survey Verification">Survey Number & KIADB Land Verification</option>
@@ -211,7 +212,7 @@ export const ContactView: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-survey-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="contact-survey-input" className="text-xs font-semibold theme-text">
                   Survey Number or Location (Optional)
                 </label>
                 <input
@@ -220,12 +221,12 @@ export const ContactView: React.FC = () => {
                   placeholder="e.g. Sy No. 142/2A, Doddaballapur Hub"
                   value={formData.surveyNumber}
                   onChange={(e) => setFormData({ ...formData, surveyNumber: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full rounded-xl border theme-border theme-surface px-3.5 py-2.5 text-xs theme-heading placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:border-emerald-500"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message-input" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="contact-message-input" className="text-xs font-semibold theme-text">
                   Message / Details <span className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -235,7 +236,7 @@ export const ContactView: React.FC = () => {
                   placeholder="Type your inquiry details here..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full rounded-xl border theme-border theme-surface px-3.5 py-2.5 text-xs theme-heading placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 ></textarea>
               </div>
 
@@ -252,7 +253,7 @@ export const ContactView: React.FC = () => {
 
                 <a
                   href={`mailto:connect@hellokwincity.org?subject=Inquiry: ${encodeURIComponent(formData.category)}&body=${encodeURIComponent(formData.message)}`}
-                  className="text-xs text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 flex items-center gap-1"
+                  className="text-xs theme-text-muted hover:text-emerald-600 dark:hover:text-emerald-300 flex items-center gap-1"
                 >
                   <Mail className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>Or send email directly via default mail app</span>
@@ -267,24 +268,24 @@ export const ContactView: React.FC = () => {
           
           {/* Research & Spatial Advisory Principal Card */}
           <div className="rounded-2xl border border-amber-300 dark:border-amber-500/30 bg-amber-50/30 dark:bg-slate-900/90 p-6 space-y-4 shadow-sm dark:shadow-none">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-amber-200 dark:border-slate-800 pb-3">
+            <h3 className="text-sm font-bold theme-heading flex items-center gap-2 border-b border-amber-200 dark:border-slate-800 pb-3">
               <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
               <span>Independent Research Principals</span>
             </h3>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white text-sm">Aarti S Ravikumar</div>
+              <div className="p-3 rounded-xl border theme-border theme-surface space-y-1">
+                <AuthorLink className="font-bold theme-heading text-sm underline decoration-emerald-600 underline-offset-2" />
                 <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Principal Research Investigator & Author</div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-light pt-1 leading-relaxed">
+                <p className="text-[11px] theme-text-muted font-light pt-1 leading-relaxed">
                   Leading empirical spatial intelligence, land valuation modeling, and statutory clearinghouse evaluation for KWIN City.
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white text-sm">Baja Associates</div>
+              <div className="p-3 rounded-xl border theme-border theme-surface space-y-1">
+                <div className="font-bold theme-heading text-sm">Baja Associates</div>
                 <div className="text-[11px] text-cyan-700 dark:text-cyan-400 font-semibold">Urban Masterplan & Spatial Analytics Consultancy</div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-light pt-1 leading-relaxed">
+                <p className="text-[11px] theme-text-muted font-light pt-1 leading-relaxed">
                   Specialized spatial development advisory tracking Doddaballapur & North Bengaluru megaproject corridors.
                 </p>
               </div>
@@ -292,8 +293,8 @@ export const ContactView: React.FC = () => {
           </div>
 
           {/* Social Channels Card */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 space-y-4 shadow-sm dark:shadow-none">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="rounded-2xl border theme-border theme-surface p-6 space-y-4 shadow-sm dark:shadow-none">
+            <h3 className="text-sm font-bold theme-heading flex items-center gap-2 border-b theme-border pb-3">
               <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span>Hello KWIN City Connect Handles</span>
             </h3>
@@ -307,14 +308,14 @@ export const ContactView: React.FC = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
+                    className="flex items-center justify-between p-3 rounded-xl border theme-border bg-slate-50 dark:bg-slate-950 hover:border-slate-300 dark:hover:border-slate-700 transition-all group"
                   >
                     <div className="flex items-center gap-3">
                       <div className={`p-2 rounded-lg border ${social.color}`}>
                         <IconComponent className="h-4 w-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-900 dark:text-slate-200">{social.name}</div>
+                        <div className="text-xs font-bold theme-text">{social.name}</div>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">{social.handle}</div>
                       </div>
                     </div>
@@ -326,19 +327,19 @@ export const ContactView: React.FC = () => {
           </div>
 
           {/* Government Offices Directory */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 space-y-4 shadow-sm dark:shadow-none">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="rounded-2xl border theme-border theme-surface p-6 space-y-4 shadow-sm dark:shadow-none">
+            <h3 className="text-sm font-bold theme-heading flex items-center gap-2 border-b theme-border pb-3">
               <Building className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
               <span>Official Government Offices</span>
             </h3>
 
-            <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
-              <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <div className="space-y-3 text-xs theme-text">
+              <div className="p-3 rounded-xl border theme-border bg-slate-50 dark:bg-slate-950 space-y-1">
+                <div className="font-bold theme-heading flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>KIADB Head Office</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-light">
+                <p className="text-[11px] theme-text-muted font-light">
                   4th & 5th Floor, East Wing, Khanija Bhavan, 49, Race Course Rd, High Grounds, Bengaluru, Karnataka 560001
                 </p>
                 <div className="pt-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-mono font-medium">
@@ -346,12 +347,12 @@ export const ContactView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <div className="p-3 rounded-xl border theme-border bg-slate-50 dark:bg-slate-950 space-y-1">
+                <div className="font-bold theme-heading flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
                   <span>Karnataka Udyog Mitra (KUM)</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-light">
+                <p className="text-[11px] theme-text-muted font-light">
                   Single-Window Clearance Cell for Investment & Allotments
                 </p>
                 <div className="pt-1 text-[11px] text-cyan-700 dark:text-cyan-400 font-mono font-medium">

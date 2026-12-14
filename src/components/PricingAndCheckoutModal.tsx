@@ -144,16 +144,16 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border theme-border theme-surface shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
+        <div className="flex items-center justify-between border-b theme-border px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800/40">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-bold text-slate-950 dark:text-white">
+              <h3 className="font-serif text-lg font-bold theme-heading">
                 {checkoutStep === 'select' ? 'Intelligence Tiers & Monetization' : checkoutStep === 'payment' ? 'Secure Checkout Gateway' : 'Subscription Confirmation'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -182,8 +182,8 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     onClick={() => setBillingCycle('annual')}
                     className={`px-4 py-2 rounded-xl transition ${
                       billingCycle === 'annual'
-                        ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'theme-surface text-emerald-800 dark:text-emerald-300 shadow-2xs'
+                        : 'theme-text-muted'
                     }`}
                   >
                     Annual Unlimited Access (Save 40%)
@@ -192,8 +192,8 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     onClick={() => setBillingCycle('per-report')}
                     className={`px-4 py-2 rounded-xl transition ${
                       billingCycle === 'per-report'
-                        ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-400'
+                        ? 'theme-surface text-emerald-800 dark:text-emerald-300 shadow-2xs'
+                        : 'theme-text-muted'
                     }`}
                   >
                     Single Dossier Pay-as-you-go
@@ -205,29 +205,29 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 
                 {/* Free Explorer */}
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 space-y-4 flex flex-col justify-between shadow-2xs">
+                <div className="p-5 rounded-2xl border theme-border theme-surface space-y-4 flex flex-col justify-between shadow-2xs">
                   <div className="space-y-3">
                     <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
                       CIVIC & ACADEMIC
                     </span>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white font-serif">Free Explorer</h4>
-                    <div className="text-2xl font-black text-slate-900 dark:text-white font-serif">
+                    <h4 className="text-base font-bold theme-heading font-serif">Free Explorer</h4>
+                    <div className="text-2xl font-black theme-heading font-serif">
                       ₹0 <span className="text-xs text-slate-500 font-normal">/ forever</span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs theme-text-muted leading-relaxed">
                       Essential macro insights and basic village calculators for curious citizens and students.
                     </p>
 
                     <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-slate-400 shrink-0" />
                         <span>Interactive GIS Spatial Map</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-slate-400 shrink-0" />
                         <span>Basic Survey Compensation Math</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-slate-400 shrink-0" />
                         <span>Discourse Lab Reading Access</span>
                       </div>
@@ -243,7 +243,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                   <button
                     disabled={tier === 'free'}
                     onClick={() => handleProceedToPayment('free')}
-                    className="w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 disabled:opacity-50"
+                    className="w-full py-2.5 rounded-xl border theme-border text-xs font-bold theme-text disabled:opacity-50"
                   >
                     {tier === 'free' ? 'Current Free Plan' : 'Select Free'}
                   </button>
@@ -259,35 +259,35 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     <span className="text-[10px] font-mono font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-widest">
                       STATUTORY ACCREDITED
                     </span>
-                    <h4 className="text-base font-bold text-slate-950 dark:text-white font-serif">Pro Due Diligence</h4>
+                    <h4 className="text-base font-bold theme-heading font-serif">Pro Due Diligence</h4>
                     <div className="text-2xl font-black text-emerald-800 dark:text-emerald-400 font-serif">
                       ₹{billingCycle === 'annual' ? '9,999' : '2,999'}{' '}
                       <span className="text-xs text-slate-500 font-normal">
                         {billingCycle === 'annual' ? '/ year' : '/ parcel dossier'}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs theme-text leading-relaxed">
                       Complete statutory verification, Bhoomi title mutation audits, and unwatermarked vector PDF exports.
                     </p>
 
                     <div className="space-y-2 pt-2 border-t border-emerald-200 dark:border-emerald-800/80 text-xs">
-                      <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-medium">
+                      <div className="flex items-center gap-2 theme-text font-medium">
                         <Check className="h-4 w-4 text-emerald-600 shrink-0" />
                         <span>Instant Official Vector PDF Reports</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-medium">
+                      <div className="flex items-center gap-2 theme-text font-medium">
                         <Check className="h-4 w-4 text-emerald-600 shrink-0" />
                         <span>KIADB Sec 28-1 & 28-4 Gazette Alerts</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-medium">
+                      <div className="flex items-center gap-2 theme-text font-medium">
                         <Check className="h-4 w-4 text-emerald-600 shrink-0" />
                         <span>RFCTLARR 2013 Payout Multipliers</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-medium">
+                      <div className="flex items-center gap-2 theme-text font-medium">
                         <Check className="h-4 w-4 text-emerald-600 shrink-0" />
                         <span>Lake Catchment & Green Belt Check</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-medium">
+                      <div className="flex items-center gap-2 theme-text font-medium">
                         <Check className="h-4 w-4 text-emerald-600 shrink-0" />
                         <span>Unlimited Watchlist Monitoring</span>
                       </div>
@@ -304,33 +304,33 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                 </div>
 
                 {/* Institutional & Fund Tier */}
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 space-y-4 flex flex-col justify-between shadow-2xs">
+                <div className="p-5 rounded-2xl border theme-border theme-surface space-y-4 flex flex-col justify-between shadow-2xs">
                   <div className="space-y-3">
                     <span className="text-[10px] font-mono font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-widest">
                       ENTERPRISE & PE FUNDS
                     </span>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white font-serif">Institutional Fund</h4>
+                    <h4 className="text-base font-bold theme-heading font-serif">Institutional Fund</h4>
                     <div className="text-2xl font-black text-indigo-800 dark:text-indigo-400 font-serif">
                       ₹49,000 <span className="text-xs text-slate-500 font-normal">/ month</span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs theme-text-muted leading-relaxed">
                       For developers, real estate funds, and corporate hospitals requiring raw spatial telemetry and batch parsing.
                     </p>
 
                     <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-indigo-600 shrink-0" />
                         <span>Batch Audit (up to 500 parcels)</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-indigo-600 shrink-0" />
                         <span>Cadastral GeoJSON / Shapefile Export</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-indigo-600 shrink-0" />
                         <span>REST API for Ingestion & Webhooks</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 theme-text">
                         <Check className="h-4 w-4 text-indigo-600 shrink-0" />
                         <span>2 Monthly Legal Consultations</span>
                       </div>
@@ -351,13 +351,13 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
           {/* Payment Step */}
           {checkoutStep === 'payment' && (
             <div className="max-w-xl mx-auto space-y-5 animate-in fade-in duration-200">
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold border-b border-slate-200 dark:border-slate-800 pb-2">
-                  <span className="text-slate-600 dark:text-slate-400">Order Summary:</span>
-                  <span className="text-slate-900 dark:text-white font-mono">{basePrices[selectedPlan].label}</span>
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border theme-border space-y-3">
+                <div className="flex items-center justify-between text-xs font-bold border-b theme-border pb-2">
+                  <span className="theme-text-muted">Order Summary:</span>
+                  <span className="theme-heading font-mono">{basePrices[selectedPlan].label}</span>
                 </div>
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                  <div className="flex justify-between theme-text-muted">
                     <span>Base Subscription</span>
                     <span>₹{currentPrice.toLocaleString('en-IN')}</span>
                   </div>
@@ -367,11 +367,11 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                       <span>-₹{(currentPrice - discountedPrice).toLocaleString('en-IN')}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                  <div className="flex justify-between theme-text-muted">
                     <span>Applicable GST (18%)</span>
                     <span>₹{gstAmount.toLocaleString('en-IN')}</span>
                   </div>
-                  <div className="flex justify-between text-base font-black text-slate-950 dark:text-white pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <div className="flex justify-between text-base font-black theme-heading pt-2 border-t theme-border">
                     <span>Total Amount Payable</span>
                     <span className="text-emerald-800 dark:text-emerald-400 font-mono">₹{finalTotal.toLocaleString('en-IN')}</span>
                   </div>
@@ -387,7 +387,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     placeholder="Enter Coupon (e.g. EARLYINVESTOR)"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold uppercase focus:border-emerald-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border theme-border theme-surface text-xs font-mono font-bold uppercase focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
                 <button
@@ -402,7 +402,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
 
               {/* Payment Methods */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+                <label className="text-xs font-bold theme-text uppercase tracking-wider">
                   Select Payment Gateway
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -412,7 +412,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     className={`p-3 rounded-2xl border text-center space-y-1 transition ${
                       paymentMethod === 'upi'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-400'
+                        : 'theme-border theme-surface text-slate-700 dark:text-slate-400'
                     }`}
                   >
                     <QrCode className="h-5 w-5 mx-auto text-emerald-600" />
@@ -425,7 +425,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     className={`p-3 rounded-2xl border text-center space-y-1 transition ${
                       paymentMethod === 'card'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-400'
+                        : 'theme-border theme-surface text-slate-700 dark:text-slate-400'
                     }`}
                   >
                     <CreditCard className="h-5 w-5 mx-auto text-emerald-600" />
@@ -438,7 +438,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                     className={`p-3 rounded-2xl border text-center space-y-1 transition ${
                       paymentMethod === 'netbanking'
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-300 font-bold'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-400'
+                        : 'theme-border theme-surface text-slate-700 dark:text-slate-400'
                     }`}
                   >
                     <Building className="h-5 w-5 mx-auto text-emerald-600" />
@@ -449,8 +449,8 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
 
               {/* Realistic Gateway UI */}
               {paymentMethod === 'upi' && (
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-center space-y-2">
-                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border theme-border text-center space-y-2">
+                  <div className="text-xs font-semibold theme-text">
                     Scan dynamic Bharat UPI QR or enter VPA:
                   </div>
                   <div className="inline-block p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
@@ -474,29 +474,29 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
               {paymentMethod === 'card' && (
                 <div className="space-y-2 text-xs">
                   <div>
-                    <label className="text-slate-700 dark:text-slate-300 font-semibold">Card Number</label>
+                    <label className="theme-text font-semibold">Card Number</label>
                     <input
                       type="text"
                       placeholder="4111 •••• •••• 4242"
-                      className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-mono"
+                      className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 font-mono"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-slate-700 dark:text-slate-300 font-semibold">Expiry (MM/YY)</label>
+                      <label className="theme-text font-semibold">Expiry (MM/YY)</label>
                       <input
                         type="text"
                         placeholder="12/28"
-                        className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-mono"
+                        className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 font-mono"
                       />
                     </div>
                     <div>
-                      <label className="text-slate-700 dark:text-slate-300 font-semibold">CVV</label>
+                      <label className="theme-text font-semibold">CVV</label>
                       <input
                         type="password"
                         placeholder="•••"
                         maxLength={4}
-                        className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-mono"
+                        className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-2 font-mono"
                       />
                     </div>
                   </div>
@@ -540,7 +540,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
               </div>
 
               <div>
-                <h4 className="font-serif text-xl font-bold text-slate-950 dark:text-white">
+                <h4 className="font-serif text-xl font-bold theme-heading">
                   Payment Verified & Plan Activated!
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -549,7 +549,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
               </div>
 
               {/* Receipt Box */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-left space-y-2 text-xs">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border theme-border text-left space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Invoice Ref:</span>
                   <span className="font-mono font-bold">{latestInvoice.invoiceNumber}</span>
@@ -560,11 +560,11 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Transaction ID:</span>
-                  <span className="font-mono text-slate-700 dark:text-slate-300">{latestInvoice.transactionHash}</span>
+                  <span className="font-mono theme-text">{latestInvoice.transactionHash}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">Corporate GSTIN:</span>
-                  <span className="font-mono text-slate-700 dark:text-slate-300">{latestInvoice.gstNumber}</span>
+                  <span className="font-mono theme-text">{latestInvoice.gstNumber}</span>
                 </div>
               </div>
 
@@ -581,7 +581,7 @@ export const PricingAndCheckoutModal: React.FC<PricingAndCheckoutModalProps> = (
         </div>
 
         {/* Footer */}
-        <div className="border-t border-slate-200 dark:border-slate-800 px-6 py-3 bg-slate-50 dark:bg-slate-950 flex items-center justify-between text-xs text-slate-500">
+        <div className="border-t theme-border px-6 py-3 bg-slate-50 dark:bg-slate-950 flex items-center justify-between text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             <span>256-bit Encrypted Banking Handshake • Instant GST Tax Receipt</span>

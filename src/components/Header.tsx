@@ -277,12 +277,12 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className={`header-nav-item relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-900'
+                    ? 'header-nav-item--active shadow-xs'
+                    : ''
                 }`}
                 title={item.desc}
               >
-                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-emerald-300 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`} />
+                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-current' : 'theme-text-muted'}`} />
                   <span className="whitespace-nowrap">{item.shortLabel ?? item.label}</span>
               </button>
             );
@@ -297,16 +297,16 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               className={`header-nav-item flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 isSecondaryActive
-                  ? 'border border-indigo-500/50 bg-indigo-50 text-indigo-950 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-900'
+                  ? 'header-nav-item--selected shadow-xs'
+                  : ''
               }`}
               aria-expanded={toolsDropdownOpen}
             >
-              <Compass className={`h-3.5 w-3.5 ${isSecondaryActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}`} />
+              <Compass className={`h-3.5 w-3.5 ${isSecondaryActive ? 'text-current' : 'theme-text-muted'}`} />
               <span>
                 Tools
               </span>
-              <ChevronDown className={`h-3 w-3 text-slate-400 transition-transform duration-200 ${toolsDropdownOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`h-3 w-3 theme-text-muted transition-transform duration-200 ${toolsDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {/* World-Class Structured Mega-Menu Popover */}
@@ -314,10 +314,10 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="site-tools-menu absolute right-0 mt-2 w-[min(720px,calc(100vw-1.5rem))] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/98 dark:bg-slate-950/98 p-4 sm:p-5 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150" aria-label="Specialized research tools">
                 
                 {/* Popover Header */}
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-3 mb-4">
+                <div className="flex items-center justify-between border-b theme-border pb-3 mb-4">
                   <div className="flex items-center gap-2">
                     <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-                    <span className="text-xs font-bold font-['Cinzel',serif] uppercase tracking-wider text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold font-['Cinzel',serif] uppercase tracking-wider theme-heading">
                       Specialized Land Intelligence Modules
                     </span>
                   </div>
@@ -331,7 +331,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {toolCategories.map((category) => (
                     <div key={category.title} className="space-y-2">
                       <div>
-                        <div className="text-[11px] font-bold text-slate-900 dark:text-slate-200">
+                        <div className="text-[11px] font-bold theme-text">
                           {category.title}
                         </div>
                         <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
@@ -350,16 +350,16 @@ export const Header: React.FC<HeaderProps> = ({
                                 setActiveTab(tool.id);
                                 setToolsDropdownOpen(false);
                               }}
-                              className={`w-full group flex items-start gap-2.5 rounded-xl p-2 text-left transition-all cursor-pointer ${
+                              className={`site-tools-menu__item w-full group flex items-start gap-2.5 rounded-xl border p-2 text-left transition-all cursor-pointer ${
                                 isActive
-                                  ? 'bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/30 text-emerald-950 dark:text-emerald-200'
-                                  : 'hover:bg-slate-100/80 dark:hover:bg-slate-900/80 text-slate-700 dark:text-slate-300'
+                                  ? 'site-tools-menu__item--active'
+                                  : 'border-transparent theme-text'
                               }`}
                             >
-                              <div className={`p-1.5 rounded-lg mt-0.5 shrink-0 transition-colors ${
+                              <div className={`site-tools-menu__icon p-1.5 rounded-lg mt-0.5 shrink-0 transition-colors ${
                                 isActive 
-                                  ? 'bg-emerald-600 text-white' 
-                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 group-hover:bg-emerald-100 group-hover:text-emerald-800 dark:group-hover:bg-emerald-950 dark:group-hover:text-emerald-300'
+                                  ? ''
+                                  : 'group-hover:text-emerald-700'
                               }`}>
                                 <ToolIcon className="h-3.5 w-3.5" />
                               </div>
@@ -370,15 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                                     {tool.label}
                                   </span>
                                   {tool.badge && (
-                                    <span className={`shrink-0 rounded px-1 py-0.2 text-[8px] font-mono font-bold uppercase ${
-                                      tool.badgeColor === 'amber'
-                                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                                        : tool.badgeColor === 'cyan'
-                                          ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300'
-                                          : tool.badgeColor === 'indigo'
-                                            ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'
-                                            : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                                    }`}>
+                                    <span className="site-tools-menu__badge shrink-0 rounded px-1 py-0.2 text-[8px] font-mono font-bold uppercase">
                                       {tool.badge}
                                     </span>
                                   )}
@@ -396,7 +388,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* Popover Footer Strip */}
-                <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="mt-4 pt-3 border-t theme-border flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-1.5">
                     <kbd className="rounded border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold">
                       ⌘K
@@ -430,7 +422,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="global-search-trigger"
             onClick={onOpenSearch}
-            className="flex h-8.5 w-8.5 sm:h-auto sm:w-auto items-center justify-center sm:justify-start gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 hover:bg-slate-100 dark:bg-slate-900/80 dark:hover:bg-slate-900 sm:px-2.5 sm:py-1.5 text-xs text-slate-600 dark:text-slate-300 transition-colors shadow-2xs cursor-pointer shrink-0"
+            className="flex h-8.5 w-8.5 sm:h-auto sm:w-auto items-center justify-center sm:justify-start gap-2 rounded-lg border theme-border bg-slate-50/80 hover:bg-slate-100 dark:bg-slate-900/80 dark:hover:bg-slate-900 sm:px-2.5 sm:py-1.5 text-xs text-slate-600 dark:text-slate-300 transition-colors shadow-2xs cursor-pointer shrink-0"
             title="Search survey numbers, gazettes, or tools (⌘K)"
           >
             <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5 text-slate-400" />
@@ -466,7 +458,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setAccountDropdownOpen(!accountDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 p-1 sm:px-2 sm:py-1 transition-all shadow-2xs cursor-pointer group shrink-0"
+              className="flex items-center gap-1.5 rounded-lg border theme-border theme-surface hover:border-slate-300 dark:hover:border-slate-700 p-1 sm:px-2 sm:py-1 transition-all shadow-2xs cursor-pointer group shrink-0"
               title="Executive Workspace: Watchlist, Plan & Profile"
               aria-expanded={accountDropdownOpen}
             >
@@ -495,16 +487,16 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* The Executive Workspace Popover */}
             {accountDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-950 p-4 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 space-y-4">
+              <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 theme-surface p-4 shadow-2xl backdrop-blur-2xl z-50 animate-in fade-in zoom-in-95 duration-150 space-y-4">
                 
                 {/* User Identity Header */}
-                <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div className="border-b theme-border pb-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-bold shadow-sm">
                       {userInitial}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                      <div className="text-sm font-bold theme-heading truncate">
                         {user?.name || 'Investor Workspace'}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
@@ -518,13 +510,13 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* Plan & Subscription Card */}
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3">
+                <div className="rounded-xl border theme-border bg-slate-50 dark:bg-slate-900/60 p-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-[10px] uppercase font-mono tracking-wider text-slate-500 dark:text-slate-400">
                         Access Level
                       </div>
-                      <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
+                      <div className="text-xs font-bold theme-heading flex items-center gap-1.5 mt-0.5">
                         <Sparkles className="h-3.5 w-3.5 text-amber-500" />
                         <span className="uppercase">{tier} Membership</span>
                       </div>
@@ -552,7 +544,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenWatchlist();
                         setAccountDropdownOpen(false);
                       }}
-                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 transition cursor-pointer"
+                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 theme-text transition cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-400">
@@ -577,7 +569,7 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenDueDiligencePDF();
                         setAccountDropdownOpen(false);
                       }}
-                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 transition cursor-pointer"
+                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 theme-text transition cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400">
@@ -600,10 +592,10 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenProfile();
                         setAccountDropdownOpen(false);
                       }}
-                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 transition cursor-pointer"
+                      className="w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 theme-text transition cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 theme-text">
                           <User className="h-3.5 w-3.5" />
                         </div>
                         <div>
@@ -620,7 +612,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Optional PWA Install Option (Integrated Seamlessly) */}
                 {isInstallable && (
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+                  <div className="pt-2 border-t theme-border">
                     <button
                       onClick={() => {
                         install();
@@ -647,7 +639,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-8.5 w-8.5 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white lg:hidden shadow-2xs cursor-pointer shrink-0"
+            className="flex h-8.5 w-8.5 sm:h-9 sm:w-9 items-center justify-center rounded-lg border theme-border theme-surface theme-text hover:text-slate-950 dark:hover:text-white lg:hidden shadow-2xs cursor-pointer shrink-0"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -660,7 +652,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* MOBILE & TABLET SLIDE-OVER NAVIGATION SHEET                  */}
       {/* ============================================================ */}
       {mobileMenuOpen && (
-        <div className="border-b border-slate-200 dark:border-slate-800 bg-white/98 dark:bg-slate-950/98 px-4 py-5 lg:hidden max-h-[85vh] overflow-y-auto space-y-5 shadow-2xl animate-in slide-in-from-top-2 duration-150">
+        <div className="border-b theme-border bg-white/98 dark:bg-slate-950/98 px-4 py-5 lg:hidden max-h-[85vh] overflow-y-auto space-y-5 shadow-2xl animate-in slide-in-from-top-2 duration-150">
           
           {/* Quick Search in Mobile */}
           <div 
@@ -668,11 +660,11 @@ export const Header: React.FC<HeaderProps> = ({
               onOpenSearch();
               setMobileMenuOpen(false);
             }}
-            className="flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-2.5 text-xs text-slate-500 cursor-pointer"
+            className="flex items-center gap-2.5 rounded-xl border theme-border bg-slate-50 dark:bg-slate-900 p-2.5 text-xs text-slate-500 cursor-pointer"
           >
             <Search className="h-4 w-4 text-emerald-600" />
             <span className="flex-1 font-medium">Search survey number, village, or tool...</span>
-            <kbd className="rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[9px] font-bold">
+            <kbd className="rounded border theme-border bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[9px] font-bold">
               ⌘K
             </kbd>
           </div>
@@ -698,7 +690,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onOpenWatchlist();
                   setMobileMenuOpen(false);
                 }}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-center space-y-1 relative cursor-pointer"
+                className="p-2.5 rounded-xl border theme-border bg-slate-50 dark:bg-slate-900 theme-text text-center space-y-1 relative cursor-pointer"
               >
                 <Bookmark className="h-4 w-4 mx-auto text-indigo-600" />
                 <div className="text-[10px] font-bold">Watchlist ({watchlist.length})</div>
@@ -721,7 +713,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Core Navigation Section */}
           <div className="space-y-2">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold border-b theme-border pb-1">
               Core Diligence & Masterplan
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -738,7 +730,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className={`flex items-center gap-2 rounded-xl p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs'
-                        : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300'
+                        : 'border theme-border bg-slate-50 dark:bg-slate-900/60 theme-text'
                     }`}
                   >
                     <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-emerald-300 dark:text-white' : 'text-slate-500'}`} />
@@ -752,7 +744,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Categorized Secondary Modules */}
           {toolCategories.map((category) => (
             <div key={category.title} className="space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold border-b theme-border pb-1">
                 {category.title}
               </div>
               <div className="space-y-1.5">
@@ -769,7 +761,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className={`w-full flex items-center justify-between rounded-xl p-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${
                         isActive
                           ? 'border border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-200'
-                          : 'border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-slate-700 dark:text-slate-300'
+                          : 'border theme-border bg-slate-50 dark:bg-slate-900/60 theme-text'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -789,13 +781,13 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* User Account Drawer Footer */}
           {onOpenProfile && (
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="pt-3 border-t theme-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 flex items-center justify-center text-xs font-bold">
                   {userInitial}
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  <div className="text-xs font-bold theme-heading truncate">
                     {user?.name || 'Investor Workspace'}
                   </div>
                   <div className="text-[10px] text-slate-500 font-mono">

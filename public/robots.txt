@@ -4,6 +4,7 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /openapi.json
+Allow: /ai.txt
 Allow: /api/
 
 Sitemap: https://kwin-city.com/sitemap.xml

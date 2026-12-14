@@ -32,19 +32,19 @@ export const ComparisonMatrix: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white font-serif">
+          <h2 className="text-xl font-bold theme-heading font-serif">
             Comparative Benchmark Analysis
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
+          <p className="text-xs sm:text-sm theme-text-muted font-normal">
             How <strong className="text-emerald-800 dark:text-teal-400 font-bold">kwin-city.com</strong> stacks against Official Government Channels and Commercial Property Aggregators.
           </p>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 shadow-2xs">
+      <div className="overflow-x-auto rounded-2xl border theme-border theme-surface shadow-2xs">
         <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[650px]">
           <thead>
-            <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 text-slate-900 dark:text-slate-200">
+            <tr className="border-b theme-border theme-surface theme-text">
               <th className="py-3.5 px-4 font-bold w-1/4">Evaluation Parameter</th>
               <th className="py-3.5 px-4 font-bold w-1/4 text-emerald-950 dark:text-teal-300 bg-emerald-50/60 dark:bg-teal-950/20 border-x border-emerald-200 dark:border-teal-900/40">
                 kwin-city.com (Subject)
@@ -72,7 +72,7 @@ export const ComparisonMatrix: React.FC = () => {
                   <div className="flex items-center gap-2">
                     {renderStatus(row.kwinCityCom.status)}
                   </div>
-                  <p className="text-xs text-slate-800 dark:text-slate-300 leading-relaxed font-normal">
+                  <p className="text-xs theme-text leading-relaxed font-normal">
                     {row.kwinCityCom.notes}
                   </p>
                 </td>
@@ -82,7 +82,7 @@ export const ComparisonMatrix: React.FC = () => {
                   <div className="flex items-center gap-2">
                     {renderStatus(row.officialGov.status)}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+                  <p className="text-xs theme-text-muted leading-relaxed font-normal">
                     {row.officialGov.notes}
                   </p>
                 </td>
@@ -92,7 +92,7 @@ export const ComparisonMatrix: React.FC = () => {
                   <div className="flex items-center gap-2">
                     {renderStatus(row.realtorPortals.status)}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+                  <p className="text-xs theme-text-muted leading-relaxed font-normal">
                     {row.realtorPortals.notes}
                   </p>
                 </td>
@@ -102,10 +102,10 @@ export const ComparisonMatrix: React.FC = () => {
         </table>
       </div>
 
-      <div className="p-4 rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 text-xs text-slate-700 dark:text-slate-400 flex items-start gap-2.5 shadow-2xs">
+      <div className="p-4 rounded-xl theme-surface border theme-border text-xs text-slate-700 dark:text-slate-400 flex items-start gap-2.5 shadow-2xs">
         <HelpCircle className="w-4 h-4 text-emerald-700 dark:text-teal-400 shrink-0 mt-0.5" />
         <div>
-          <strong className="text-slate-950 dark:text-white">Key Takeaway:</strong> <code className="text-emerald-900 dark:text-teal-300 font-bold bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">kwin-city.com</code> fills a valuable vacuum in spatial synthesis and UX that traditional government websites lack. However, it cannot replace government gazettes for title verification or statutory boundaries.
+          <strong className="theme-heading">Key Takeaway:</strong> <code className="text-emerald-900 dark:text-teal-300 font-bold bg-slate-100 dark:bg-slate-900 px-1 py-0.5 rounded">kwin-city.com</code> fills a valuable vacuum in spatial synthesis and UX that traditional government websites lack. However, it cannot replace government gazettes for title verification or statutory boundaries.
         </div>
       </div>
     </div>

@@ -1,10 +1,15 @@
 @import "tailwindcss";
+/* ThemeContext owns the theme state. Tailwind dark utilities must follow the
+ * canonical data attribute, never the user's OS preference. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @import "./styles/design-system.css";
+@import "./styles/modules.css";
 
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
+
 
 .animate-marquee {
   display: flex;
@@ -30,333 +35,13 @@
 }
 
 /* ========================================================
-   CENTRAL THEME ENGINE & CONTRAST MATRICES (WCAG AAA/AA)
-   ======================================================== */
-
-:root {
-}
-
-/* 1. ACADEMIC ARCHIVAL THEME (Default: Scholarly Warm Parchment) */
-html.theme-academic,
-.theme-academic {
-  --bg-canvas: var(--color-canvas);
-  --bg-card: var(--color-surface);
-  --bg-card-subtle: var(--color-surface-muted);
-  --bg-card-hover: var(--color-surface-hover);
-  --border-card: var(--color-border);
-  --border-strong: var(--color-border-strong);
-  --ink-heading: var(--color-heading);
-  --ink-body: var(--color-text);
-  --ink-muted: var(--color-text-muted);
-  background-color: #faf9f5 !important;
-  color: #1e293b !important;
-}
-
-/* 2. CRISP PAPER LIGHT THEME (Pure Editorial White) */
-html.theme-paper,
-.theme-paper {
-  --bg-canvas: var(--color-canvas);
-  --bg-card: var(--color-surface);
-  --bg-card-subtle: var(--color-surface-muted);
-  --bg-card-hover: var(--color-surface-hover);
-  --border-card: var(--color-border);
-  --border-strong: var(--color-border-strong);
-  --ink-heading: var(--color-heading);
-  --ink-body: var(--color-text);
-  --ink-muted: var(--color-text-muted);
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-/* 3. OBSIDIAN DARK THEME (Classic Dark Terminal) */
-html.theme-dark,
-.theme-dark {
-  --bg-canvas: var(--color-canvas);
-  --bg-card: var(--color-surface);
-  --bg-card-subtle: var(--color-surface-muted);
-  --bg-card-hover: var(--color-surface-hover);
-  --border-card: var(--color-border);
-  --border-strong: var(--color-border-strong);
-  --ink-heading: var(--color-heading);
-  --ink-body: var(--color-text);
-  --ink-muted: var(--color-text-muted);
-  background-color: #090d16 !important;
-  color: #e2e8f0 !important;
-}
-
-/* ========================================================
-   COMPREHENSIVE CONTRAST NORMALIZATIONS FOR LIGHT THEMES
-   ======================================================== */
-
-.theme-academic,
-.theme-paper {
-  /* Typography enhancements */
-  font-family: var(--font-sans);
-
-  .font-cinzel,
-  h1, h2, h3,
-  .font-serif {
-    font-family: var(--font-serif);
-    letter-spacing: -0.015em;
-  }
-
-  /* Root & Layout Containers */
-  .bg-slate-950:not([class*="text-white"]):not(button):not(a[class*="bg-"]):not([data-force-dark]),
-  .bg-slate-950\/95:not([data-force-dark]),
-  .bg-slate-950\/90:not([data-force-dark]),
-  .bg-slate-950\/80:not([data-force-dark]),
-  .bg-slate-900\/95:not([data-force-dark]) {
-    background-color: var(--bg-canvas);
-    color: var(--ink-body);
-  }
-
-  /* Structural Cards & Modals in light mode */
-  .bg-slate-900:not(button):not([class*="from-"]):not([data-force-dark]),
-  .bg-slate-900\/90:not([data-force-dark]),
-  .bg-slate-900\/80:not([data-force-dark]),
-  .bg-slate-900\/70:not([data-force-dark]),
-  .bg-slate-900\/60:not([data-force-dark]),
-  .bg-slate-900\/50:not([data-force-dark]),
-  .bg-slate-900\/40:not([data-force-dark]),
-  .bg-slate-900\/30:not([data-force-dark]) {
-    background-color: var(--bg-card);
-    border-color: var(--border-card);
-    color: var(--ink-body);
-    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
-  }
-
-  /* Secondary nested cards and subtle backgrounds in light mode */
-  .bg-slate-800:not(button):not([data-force-dark]),
-  .bg-slate-800\/90:not([data-force-dark]),
-  .bg-slate-800\/80:not([data-force-dark]),
-  .bg-slate-800\/70:not([data-force-dark]),
-  .bg-slate-800\/50:not([data-force-dark]),
-  .bg-slate-800\/40:not([data-force-dark]),
-  .bg-slate-800\/30:not([data-force-dark]) {
-    background-color: var(--bg-card-subtle);
-    border-color: var(--border-strong);
-    color: var(--ink-body);
-  }
-
-  /* Borders: elevate from faint dark borders to crisp slate definition */
-  .border-slate-800,
-  .border-slate-800\/80,
-  .border-slate-800\/70,
-  .border-slate-800\/60,
-  .border-slate-800\/50,
-  .border-slate-700,
-  .border-slate-700\/80,
-  .border-slate-700\/60,
-  .border-slate-700\/50 {
-    border-color: var(--border-card);
-  }
-
-  /* Text colors on light backgrounds */
-  p.text-slate-100,
-  p.text-slate-200,
-  p.text-slate-300,
-  p.text-slate-400,
-  span.text-slate-100,
-  span.text-slate-200,
-  span.text-slate-300,
-  span.text-slate-400,
-  div.text-slate-100,
-  div.text-slate-200,
-  div.text-slate-300,
-  div.text-slate-400,
-  label.text-slate-100,
-  label.text-slate-200,
-  label.text-slate-300,
-  label.text-slate-400 {
-    color: var(--ink-body);
-  }
-
-  h1.text-white,
-  h2.text-white,
-  h3.text-white,
-  h4.text-white,
-  h5.text-white,
-  h6.text-white,
-  h1.text-slate-100,
-  h2.text-slate-100,
-  h3.text-slate-100,
-  h4.text-slate-100,
-  h1.text-slate-200,
-  h2.text-slate-200,
-  h3.text-slate-200,
-  h4.text-slate-200 {
-    color: var(--ink-heading);
-  }
-
-  p.text-slate-500,
-  span.text-slate-500,
-  div.text-slate-500,
-  label.text-slate-500 {
-    color: var(--ink-muted);
-  }
-
-  /* Interactive States */
-  .hover\:bg-slate-900:hover,
-  .hover\:bg-slate-800:hover {
-    background-color: var(--bg-card-hover);
-    color: var(--ink-heading);
-  }
-
-  /* Header & Footer */
-  header {
-    background-color: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid var(--border-card);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  }
-
-  footer {
-    background-color: var(--bg-card-subtle);
-    border-top: 1px solid var(--border-card);
-  }
-
-  /* CRITICAL CONTRAST PROTECTIONS: Always preserve white text on solid/gradient colored buttons & badges */
-  button.bg-emerald-600,
-  button.bg-emerald-500,
-  button.bg-indigo-600,
-  button.bg-indigo-500,
-  button.bg-teal-600,
-  button.bg-teal-500,
-  button.bg-blue-600,
-  button.bg-rose-600,
-  button.bg-amber-600,
-  button.bg-purple-600,
-  button.bg-slate-900,
-  button.bg-slate-950,
-  button[class*="bg-gradient-"],
-  a[class*="bg-gradient-"],
-  [class*="bg-gradient-"].text-white,
-  [class*="bg-gradient-"] .text-white,
-  .btn-primary,
-  .btn-gradient {
-    color: #ffffff !important;
-  }
-
-  button.bg-emerald-600 *,
-  button.bg-indigo-600 *,
-  button.bg-teal-600 *,
-  button.bg-rose-600 *,
-  button.bg-blue-600 *,
-  button.bg-slate-900 *,
-  button.bg-slate-950 *,
-  button[class*="bg-gradient-"] *,
-  a[class*="bg-gradient-"] * {
-    color: inherit;
-  }
-
-  /* Form Controls */
-  input:not([type="checkbox"]):not([type="radio"]), 
-  select, 
-  textarea {
-    background-color: #ffffff;
-    border-color: #cbd5e1;
-    color: #0f172a;
-  }
-
-  input::placeholder, textarea::placeholder {
-    color: #64748b;
-  }
-
-  input:focus, select:focus, textarea:focus {
-    border-color: #0d9488;
-    outline: 2px solid rgba(13, 148, 136, 0.25);
-  }
-}
-
-/* ========================================================
-   HIGH CONTRAST MODE (WCAG AAA Strict - 10:1+ Contrast)
-   ======================================================== */
-
-html.high-contrast,
-.high-contrast {
-  /* Emphasize outlines and borders */
-  * {
-    border-width: max(1px, inherit);
-  }
-
-  .border-slate-800,
-  .border-slate-700,
-  .border-card {
-    border-color: #475569 !important;
-  }
-
-  /* Stronger text contrast */
-  .text-slate-300,
-  .text-slate-400 {
-    color: #000000 !important;
-    font-weight: 500;
-  }
-
-  .text-slate-500 {
-    color: #1e293b !important;
-    font-weight: 500;
-  }
-
-  /* Buttons & focus rings */
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible {
-    outline: 3px solid #000000 !important;
-    outline-offset: 2px !important;
-  }
-}
-
-/* In Dark high contrast mode */
-html.high-contrast.theme-dark,
-.high-contrast.theme-dark {
-  .border-slate-800,
-  .border-slate-700 {
-    border-color: #64748b !important;
-  }
-  .text-slate-400,
-  .text-slate-300 {
-    color: #ffffff !important;
-  }
-  .text-slate-500 {
-    color: #cbd5e1 !important;
-  }
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible {
-    outline: 3px solid #38bdf8 !important;
-  }
-}
-
-/* ========================================================
-   ACCESSIBILITY: LARGE FONT MODE
-   ======================================================== */
-
-html.font-large body {
-  font-size: 17px;
-  line-height: 1.7;
-}
-
-html.font-large .text-xs {
-  font-size: 0.85rem !important;
-  line-height: 1.25rem !important;
-}
-
-html.font-large .text-sm {
-  font-size: 0.975rem !important;
-  line-height: 1.45rem !important;
-}
-
-html.font-large .text-base {
-  font-size: 1.125rem !important;
-  line-height: 1.75rem !important;
-}
-
-/* ========================================================
    RESPONSIVE UTILITIES & NO-BLOWOUT PREVENTIONS
    ======================================================== */
 
 /* Prevent horizontal scroll leaks on mobile */
 body, html {
   overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -397,10 +82,10 @@ pre, code, .font-mono {
 
 /* Minimum 44px touch targets on mobile for interactive elements */
 @media (max-width: 640px) {
-  button, 
+  button,
   a.touch-target,
   [role="button"] {
-    min-height: 40px;
+    min-height: 44px;
   }
 
   input, select, textarea {
@@ -411,4 +96,46 @@ pre, code, .font-mono {
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
   }
+
+  /* Dense desktop grids become a single readable column on phones. Their
+   * sm/md/lg variants still take over at the intended breakpoints. */
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fixed.bottom-6 {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .fixed.right-6 {
+    right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .ui-modal__panel {
+    max-height: calc(100dvh - 1rem);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
 }
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  /* Tablets get breathing room without forcing desktop-density controls. */
+  .site-header nav[aria-label="Primary navigation"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* End of global foundation. */

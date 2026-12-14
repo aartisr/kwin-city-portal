@@ -71,7 +71,7 @@ export const AcademicBanner: React.FC<AcademicBannerProps> = ({
           {/* Academic Governance Modal Trigger */}
           <button
             onClick={onOpenGovernance}
-            className="px-2 py-1 rounded-md bg-white hover:bg-amber-100/60 text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
+            className="px-2 py-1 rounded-md bg-white hover:bg-amber-100/60 text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border theme-border text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
             title="View Academic Research Charter and Advisory Board"
           >
             <BookOpen className="w-3 h-3 text-amber-800 dark:text-emerald-400" />
@@ -81,7 +81,7 @@ export const AcademicBanner: React.FC<AcademicBannerProps> = ({
           {/* Citation Generator Trigger */}
           <button
             onClick={onOpenCitation}
-            className="px-2 py-1 rounded-md bg-white hover:bg-amber-100/60 text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
+            className="px-2 py-1 rounded-md bg-white hover:bg-amber-100/60 text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border theme-border text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
             title="Generate academic citation in APA, IEEE, or BibTeX"
           >
             <Quote className="w-3 h-3 text-amber-800 dark:text-cyan-400" />

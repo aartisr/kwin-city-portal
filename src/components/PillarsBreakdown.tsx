@@ -86,14 +86,14 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
     <div className="space-y-6">
       {/* Category Filter Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-slate-950 dark:text-white font-serif flex items-center gap-2">
+        <h2 className="text-xl font-bold theme-heading font-serif flex items-center gap-2">
           Dimension Breakdown & Findings
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-700">
+          <span className="text-xs font-semibold theme-text-muted bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full border theme-border">
             {filteredPillars.length} Evaluated
           </span>
         </h2>
 
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-950/60 rounded-xl border theme-border">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -101,7 +101,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
               className={`text-xs px-3 py-1.5 rounded-lg transition font-bold ${
                 selectedCategory === cat.id
                   ? 'bg-emerald-700 text-white shadow-2xs'
-                  : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+                  : 'theme-text hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
               }`}
             >
               {cat.label}
@@ -120,7 +120,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
             <div
               key={pillar.id}
               id={`pillar-${pillar.id}`}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 overflow-hidden shadow-2xs"
+              className="rounded-2xl border theme-border theme-surface hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 overflow-hidden shadow-2xs"
             >
               {/* Header Bar */}
               <div
@@ -133,7 +133,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-slate-950 dark:text-white tracking-tight font-serif">
+                      <h3 className="text-base sm:text-lg font-bold theme-heading tracking-tight font-serif">
                         {pillar.name}
                       </h3>
                       <span
@@ -144,23 +144,23 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
                         {pillar.verdict}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-1 sm:line-clamp-none max-w-2xl font-normal">
+                    <p className="text-xs theme-text-muted mt-1 line-clamp-1 sm:line-clamp-none max-w-2xl font-normal">
                       {pillar.summary}
                     </p>
                   </div>
                 </div>
 
                 {/* Score & Weight Indicator */}
-                <div className="flex items-center justify-between md:justify-end gap-6 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between md:justify-end gap-6 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 theme-border">
                   <div className="text-right">
                     <div className="flex items-baseline justify-end gap-1">
-                      <span className="text-2xl font-black text-slate-950 dark:text-white font-serif">
+                      <span className="text-2xl font-black theme-heading font-serif">
                         {pillar.score.toFixed(1)}
                       </span>
                       <span className="text-xs text-slate-500 font-semibold">/ 10</span>
                     </div>
-                    <div className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">
-                      Weight: <strong className="text-slate-900 dark:text-slate-200">{activeWeight}%</strong>
+                    <div className="text-[11px] theme-text-muted font-semibold">
+                      Weight: <strong className="theme-text">{activeWeight}%</strong>
                     </div>
                   </div>
 
@@ -185,10 +185,10 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
 
               {/* Collapsible Deep-Dive Content */}
               {isExpanded && (
-                <div className="p-4 sm:p-6 border-t border-slate-200 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/40 space-y-6">
+                <div className="p-4 sm:p-6 border-t theme-border bg-slate-50/50 dark:bg-slate-950/40 space-y-6">
                   {/* Summary Callout */}
-                  <div className="text-sm text-slate-800 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xs font-normal">
-                    <strong className="text-slate-950 dark:text-white font-bold">Evaluation Summary: </strong>
+                  <div className="text-sm theme-text leading-relaxed theme-surface p-4 rounded-xl border theme-border shadow-2xs font-normal">
+                    <strong className="theme-heading font-bold">Evaluation Summary: </strong>
                     {pillar.summary}
                   </div>
 
@@ -199,7 +199,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
                       <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-400 flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400" /> Strengths & Best Practices
                       </h4>
-                      <ul className="space-y-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                      <ul className="space-y-2 text-xs sm:text-sm theme-text">
                         {pillar.strengths.map((st, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-emerald-700 dark:text-emerald-400 font-bold">•</span>
@@ -214,7 +214,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
                       <h4 className="text-xs font-bold uppercase tracking-wider text-rose-900 dark:text-rose-400 flex items-center gap-1.5">
                         <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400" /> Vulnerabilities & Limitations
                       </h4>
-                      <ul className="space-y-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                      <ul className="space-y-2 text-xs sm:text-sm theme-text">
                         {pillar.weaknesses.map((wk, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-rose-700 dark:text-rose-400 font-bold">•</span>
@@ -227,17 +227,17 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
 
                   {/* Sub-metrics Breakdown Grid */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                    <h4 className="text-xs font-bold uppercase tracking-wider theme-text-muted">
                       Component Metrics & Sub-Scores
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                       {pillar.metrics.map((m, idx) => (
                         <div
                           key={idx}
-                          className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-2xs"
+                          className="p-3.5 rounded-xl theme-surface border theme-border space-y-2 shadow-2xs"
                         >
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-bold text-slate-900 dark:text-slate-200">{m.label}</span>
+                            <span className="font-bold theme-text">{m.label}</span>
                             <span className="font-mono font-bold text-teal-800 dark:text-teal-400">{m.score.toFixed(1)}/10</span>
                           </div>
                           <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
@@ -246,7 +246,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
                               style={{ width: `${m.score * 10}%` }}
                             />
                           </div>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-tight pt-0.5">
+                          <p className="text-[11px] theme-text-muted leading-tight pt-0.5">
                             {m.description}
                           </p>
                         </div>
@@ -259,7 +259,7 @@ export const PillarsBreakdown: React.FC<PillarsBreakdownProps> = ({ pillars, wei
                     <h4 className="text-xs font-bold uppercase tracking-wider text-teal-950 dark:text-teal-300 flex items-center gap-1.5">
                       <Lightbulb className="w-4 h-4 text-teal-700 dark:text-teal-400" /> Actionable Recommendations to Reach 9+/10
                     </h4>
-                    <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                    <ul className="space-y-1.5 text-xs sm:text-sm theme-text">
                       {pillar.recommendations.map((rec, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <span className="text-teal-700 dark:text-teal-400 font-bold">{i + 1}.</span>

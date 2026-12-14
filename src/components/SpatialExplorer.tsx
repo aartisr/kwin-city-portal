@@ -106,7 +106,7 @@ export const SpatialExplorer: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="theme-inverse-module mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
@@ -132,14 +132,14 @@ export const SpatialExplorer: React.FC = () => {
           <div className="flex rounded-xl border border-slate-800 bg-slate-900 p-1 text-xs">
             <button
               onClick={() => setActiveTab('cadastral-villages')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-all ${activeTab === 'cadastral-villages' ? 'bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
+              className={`theme-focusable flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-all ${activeTab === 'cadastral-villages' ? 'theme-choice-active font-bold shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
             >
               <Layers className="h-3.5 w-3.5" />
               <span>28-Village Cadastral GIS</span>
             </button>
             <button
               onClick={() => setActiveTab('district-zones')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-all ${activeTab === 'district-zones' ? 'bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
+              className={`theme-focusable flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition-all ${activeTab === 'district-zones' ? 'theme-choice-active font-bold shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
             >
               <Compass className="h-3.5 w-3.5" />
               <span>4-District Masterplan</span>
@@ -148,7 +148,7 @@ export const SpatialExplorer: React.FC = () => {
 
           <button
             onClick={handleDownloadMasterGeoJSON}
-            className="flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-all"
+            className="theme-action-emerald theme-focusable flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all"
             title="Download full 28-Village Cadastral FeatureCollection (.geojson)"
           >
             {downloadedGeoJson ? <Check className="h-4 w-4 text-emerald-400" /> : <Download className="h-4 w-4" />}

@@ -45,7 +45,7 @@ export const ScorecardHeader: React.FC<ScorecardHeaderProps> = ({
   ];
 
   return (
-    <header className="relative border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md pt-8 pb-8 px-4 sm:px-6 lg:px-8 transition-colors">
+    <header className="relative border-b theme-border bg-white/95 dark:bg-slate-900/90 backdrop-blur-md pt-8 pb-8 px-4 sm:px-6 lg:px-8 transition-colors">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Top Disclaimer Warning Banner - High Contrast */}
@@ -73,16 +73,16 @@ export const ScorecardHeader: React.FC<ScorecardHeaderProps> = ({
               <Sparkles className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
               Comprehensive Web Intelligence Audit
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 dark:text-white font-serif">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight theme-heading font-serif">
               Evaluation: <span className="text-emerald-800 dark:text-emerald-400">https://kwin-city.com/</span>
             </h1>
-            <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
+            <p className="theme-text text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
               In-depth independent audit across 7 critical dimensions: Technical Architecture (PWA), Spatial Content Depth, UI/UX Design, Domain Authority & Official Affiliation Clarity, Commercial Disclosures, and Investor Decision Utility.
             </p>
           </div>
 
           {/* Primary Score Badge */}
-          <div className="flex items-center gap-4 bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm dark:shadow-xl shrink-0">
+          <div className="flex items-center gap-4 theme-surface border theme-border p-4 rounded-2xl shadow-sm dark:shadow-xl shrink-0">
             <div
               className={`flex flex-col items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-xl border-2 shadow-2xs ${getScoreColor(
                 compositeScore
@@ -97,8 +97,8 @@ export const ScorecardHeader: React.FC<ScorecardHeaderProps> = ({
 
             <div className="space-y-1.5">
               <div className="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Grade & Verdict</div>
-              <div className="text-base sm:text-lg font-bold text-slate-950 dark:text-white">{getGrade(compositeScore)}</div>
-              <div className="text-xs text-slate-600 dark:text-slate-400 max-w-[210px] leading-tight">
+              <div className="text-base sm:text-lg font-bold theme-heading">{getGrade(compositeScore)}</div>
+              <div className="text-xs theme-text-muted max-w-[210px] leading-tight">
                 High information value & PWA execution, moderated by critical official attribution gaps.
               </div>
               <div className="text-[11px] text-teal-800 dark:text-teal-400 font-bold pt-1">
@@ -111,7 +111,7 @@ export const ScorecardHeader: React.FC<ScorecardHeaderProps> = ({
         {/* Archetype Quick-Weight Selector & Tools */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5 mr-1">
+            <span className="text-xs font-bold uppercase tracking-wider theme-text-muted flex items-center gap-1.5 mr-1">
               <Scale className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" /> Perspective:
             </span>
             {archetypes.map((arch) => (
@@ -121,7 +121,7 @@ export const ScorecardHeader: React.FC<ScorecardHeaderProps> = ({
                 className={`text-xs px-3 py-1.5 rounded-lg border transition font-bold ${
                   activeArchetype === arch.id
                     ? 'bg-emerald-50 border-emerald-600 text-emerald-950 dark:bg-teal-500/20 dark:border-teal-500/50 dark:text-teal-300 shadow-2xs'
-                    : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/60 theme-text hover:text-slate-950 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
                 {arch.label}
@@ -132,7 +132,7 @@ export const ScorecardHeader: React.FC<ScorecardHeaderProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={onOpenWeights}
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 theme-text border theme-border transition shadow-2xs"
               title="Customize evaluation pillar weightings"
             >
               <Sliders className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" /> Adjust Weights

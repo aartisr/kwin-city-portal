@@ -95,16 +95,16 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
 
       {/* Popover Menu */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xl z-50 animate-fadeIn font-['Plus_Jakarta_Sans']">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border theme-border theme-surface p-4 shadow-2xl z-50 animate-fadeIn font-['Plus_Jakarta_Sans']">
           
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between pb-3 border-b theme-border">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
                 <Palette className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                <h4 className="text-xs font-bold theme-heading">
                   Display & Accessibility Engine
                 </h4>
                 <p className="text-[10px] text-slate-500">
@@ -122,7 +122,7 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
 
           {/* Theme Choices */}
           <div className="py-3 space-y-2">
-            <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <label className="text-[11px] font-semibold theme-text uppercase tracking-wider">
               Color Architecture
             </label>
             <div className="grid grid-cols-1 gap-2">
@@ -137,8 +137,8 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
                     }}
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/40 text-slate-900 dark:text-white shadow-xs'
-                        : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+                        ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/40 theme-heading shadow-xs'
+                        : 'theme-border hover:bg-slate-50 dark:hover:bg-slate-800/60 theme-text'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -169,8 +169,8 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
           </div>
 
           {/* Accessibility & Ergonomic Toggles */}
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
-            <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+          <div className="pt-2 border-t theme-border space-y-2">
+            <label className="text-[11px] font-semibold theme-text uppercase tracking-wider">
               Visual Ergonomics
             </label>
             
@@ -182,7 +182,7 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
                 className={`flex items-center justify-between p-2 rounded-xl border text-left text-xs transition-colors ${
                   highContrast
                     ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 font-bold'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'theme-border theme-text hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
@@ -202,7 +202,7 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
                 className={`flex items-center justify-between p-2 rounded-xl border text-left text-xs transition-colors ${
                   fontSize === 'large'
                     ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200 font-bold'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'theme-border theme-text hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
@@ -220,12 +220,12 @@ export const ThemeController: React.FC<ThemeControllerProps> = ({ compact = fals
           </div>
 
           {/* Compliance Status Badge */}
-          <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
+          <div className="mt-3 pt-3 border-t theme-border flex items-center justify-between text-[11px] text-slate-500">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>WCAG 2.1 AA/AAA Verified</span>
             </span>
-            <span className="font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400">
+            <span className="font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded theme-text-muted">
               {highContrast ? 'Ratio: ≥10:1' : 'Ratio: ≥7:1'}
             </span>
           </div>

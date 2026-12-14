@@ -1,0 +1,336 @@
+/* Component contracts
+ *
+ * This file contains reusable visual contracts. Components opt into a
+ * contract by name; themes only provide tokens. No component needs to know
+ * how another theme is implemented.
+ */
+
+/* Core semantic primitives. These are the only theme-aware text/surface
+ * contracts feature components should need for ordinary UI. */
+.theme-canvas { background-color: var(--color-canvas); color: var(--color-text); }
+.theme-surface { background-color: var(--color-surface); color: var(--color-text); }
+.theme-heading { color: var(--color-heading); }
+.theme-text { color: var(--color-text); }
+.theme-text-muted { color: var(--color-text-muted); }
+.theme-text-muted :where(strong, b) { color: var(--color-heading); }
+.theme-border { border-color: var(--color-border); }
+.theme-focusable:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Hero is an intentional inverse presentation band. Its content must not
+ * inherit the page theme's light-surface text tokens. */
+.theme-hero {
+  background: var(--color-module-bg);
+  color: var(--color-inverse-text);
+}
+.theme-hero__title { color: var(--color-inverse-heading) !important; }
+.theme-hero__description { color: var(--color-inverse-text) !important; }
+
+.theme-inverse-module {
+  /* Context tokens: descendants using ordinary semantic contracts inherit
+   * the inverse palette without needing page-specific color classes. */
+  --color-surface: var(--color-inverse-surface);
+  --color-surface-muted: #0f2230;
+  --color-surface-hover: var(--color-inverse-action);
+  --color-heading: var(--color-inverse-heading);
+  --color-text: var(--color-inverse-text);
+  --color-text-muted: var(--color-inverse-muted);
+  --color-border: var(--color-inverse-border);
+  --color-border-strong: var(--color-inverse-action-border);
+  --color-focus: var(--color-inverse-text);
+  background: var(--color-inverse-surface) !important;
+  background-color: var(--color-inverse-surface) !important;
+  border-color: var(--color-inverse-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-module :where(h1, h2, h3, h4, h5, h6, .theme-heading) {
+  color: var(--color-inverse-heading) !important;
+}
+.theme-inverse-module :where(.theme-text) { color: var(--color-inverse-text) !important; }
+.theme-inverse-module :where(p, span, label, li, td, th) { color: inherit !important; }
+.theme-inverse-module :where(.theme-text-muted) { color: var(--color-inverse-muted) !important; }
+/* Prevent light-surface controls from leaking page-theme tokens into an
+ * inverse module. Feature components can safely compose these contracts. */
+.theme-inverse-module :where(.theme-surface) {
+  background-color: var(--color-inverse-surface) !important;
+  border-color: var(--color-inverse-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-module :where(.theme-surface):hover {
+  background-color: var(--color-inverse-action) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-module :where(button, a).theme-surface {
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-control {
+  background: var(--color-inverse-surface);
+  border-color: var(--color-inverse-border);
+  color: var(--color-inverse-text);
+}
+.theme-inverse-control:hover {
+  background: var(--color-inverse-action);
+  border-color: var(--color-inverse-action-border);
+  color: var(--color-inverse-text);
+}
+
+/* Nested dark surfaces use this contract when they live inside a light page.
+ * It prevents page-level text tokens from leaking into an intentionally
+ * inverse card, while preserving explicit semantic heading/muted accents. */
+.theme-inverse-card {
+  --color-surface: var(--color-inverse-surface);
+  --color-surface-muted: #0f2230;
+  --color-surface-hover: var(--color-inverse-action);
+  --color-heading: var(--color-inverse-heading);
+  --color-text: var(--color-inverse-text);
+  --color-text-muted: var(--color-inverse-muted);
+  --color-border: var(--color-inverse-border);
+  --color-border-strong: var(--color-inverse-action-border);
+  --color-focus: var(--color-inverse-text);
+  background-color: var(--color-inverse-surface) !important;
+  border-color: var(--color-inverse-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-card :where(h1, h2, h3, h4, h5, h6, .theme-heading) {
+  color: var(--color-inverse-heading) !important;
+}
+.theme-inverse-card :where(.theme-text) { color: var(--color-inverse-text) !important; }
+.theme-inverse-card :where(.theme-text-muted) {
+  color: var(--color-inverse-muted) !important;
+}
+.theme-inverse-card :where(p, span, label, li, td, th) {
+  color: inherit;
+}
+.theme-inverse-card :where(.theme-surface) {
+  background-color: var(--color-inverse-surface) !important;
+  border-color: var(--color-inverse-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-accent { color: var(--color-inverse-accent) !important; }
+.theme-inverse-choice-active {
+  background: var(--color-inverse-action) !important;
+  border-color: var(--color-inverse-action-border) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-choice-inactive {
+  background: var(--color-inverse-surface) !important;
+  border-color: var(--color-inverse-border) !important;
+  color: var(--color-inverse-muted) !important;
+}
+.theme-inverse-choice-inactive:hover {
+  background: var(--color-inverse-action) !important;
+  color: var(--color-inverse-text) !important;
+}
+.theme-inverse-choice-active :where(.theme-heading),
+.theme-inverse-choice-inactive :where(.theme-heading) {
+  color: var(--color-inverse-heading) !important;
+}
+.theme-inverse-choice-active :where(.theme-text-muted),
+.theme-inverse-choice-inactive :where(.theme-text-muted) {
+  color: var(--color-inverse-muted) !important;
+}
+
+.module-context-banner {
+  background: var(--context-bg);
+  border-color: var(--context-border);
+  color: var(--context-text);
+}
+.module-context-banner__eyebrow { color: var(--context-eyebrow); }
+.module-context-banner__title { color: var(--context-title); }
+.module-context-banner__description { color: var(--context-text); }
+.module-context-banner__action {
+  background: var(--context-action-bg);
+  border-color: var(--context-action-border);
+  color: var(--context-action-text);
+}
+.module-context-banner__action:hover { background: var(--context-action-hover); }
+
+:root {
+  --context-bg: #ecfdf5;
+  --context-border: #a7f3d0;
+  --context-eyebrow: #047857;
+  --context-title: #064e3b;
+  --context-text: #1e293b;
+  --context-action-bg: #ffffff;
+  --context-action-border: #047857;
+  --context-action-text: #065f46;
+  --context-action-hover: #d1fae5;
+}
+html[data-theme='dark'] {
+  --context-bg: #123d38;
+  --context-border: #34d399;
+  --context-eyebrow: #a7f3d0;
+  --context-title: #f0fdf4;
+  --context-text: #e6f4f1;
+  --context-action-bg: #07111f;
+  --context-action-border: #34d399;
+  --context-action-text: #d1fae5;
+  --context-action-hover: #0f513f;
+}
+html[data-contrast='high'] {
+  --context-bg: #000000;
+  --context-border: #ffffff;
+  --context-eyebrow: #ffffff;
+  --context-title: #ffffff;
+  --context-text: #ffffff;
+  --context-action-bg: #000000;
+  --context-action-border: #ffffff;
+  --context-action-text: #ffffff;
+  --context-action-hover: #1e293b;
+}
+
+.theme-choice-active {
+  background: var(--color-control-selected-bg);
+  border-color: var(--color-control-selected-border);
+  color: var(--color-control-selected-text);
+}
+.theme-choice-inactive {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+.theme-choice-inactive:hover { background: var(--color-surface-hover); color: var(--color-heading); }
+.theme-choice-active :where(.theme-text, .theme-heading) { color: var(--color-control-selected-text) !important; }
+.theme-choice-inactive :where(.theme-text, .theme-heading) { color: var(--color-text-muted) !important; }
+
+.theme-action-emerald {
+  background: var(--color-action-bg);
+  border: 1px solid var(--color-action-border);
+  color: var(--color-action-text);
+}
+
+.theme-inverse-panel,
+.footer-inverse {
+  background: var(--color-inverse-surface);
+  border-color: var(--color-inverse-border);
+  color: var(--color-inverse-text);
+}
+
+.theme-inverse-panel :where(h1, h2, h3, h4, h5, h6),
+.footer-inverse :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--color-inverse-heading) !important;
+}
+
+.theme-inverse-panel :where(p, span, label, li, td, th, strong, em, a, button),
+.footer-inverse :where(p, span, label, li, td, th, strong, em, a, button) {
+  color: inherit !important;
+}
+
+.theme-inverse-panel :where(.text-muted),
+.footer-inverse :where(.text-muted) {
+  color: var(--color-inverse-muted);
+}
+
+.ui-button {
+  border-radius: 0.75rem;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.ui-button:active { transform: scale(0.98); }
+.ui-button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.ui-button:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-button--primary { background: var(--color-accent); border: 1px solid var(--color-accent-strong); color: var(--color-on-accent); }
+.ui-button--secondary, .ui-button--outline { background: var(--color-surface); border: 1px solid var(--color-border-strong); color: var(--color-heading); }
+.ui-button--ghost { background: transparent; border: 1px solid transparent; color: var(--color-text); }
+.ui-button--amber { background: var(--color-warning); border: 1px solid var(--color-warning); color: var(--color-warning-text); }
+.ui-button:hover { filter: brightness(0.96); }
+.ui-button--ghost:hover, .ui-button--secondary:hover, .ui-button--outline:hover { background: var(--color-surface-hover); }
+
+.ui-card { background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+.ui-card__header, .ui-card__footer { border-color: var(--color-border); }
+.ui-card__title { color: var(--color-heading); }
+.ui-card__description { color: var(--color-text-muted); }
+.ui-section-eyebrow { background: var(--color-control-selected-bg); border: 1px solid var(--color-control-selected-border); color: var(--color-control-selected-text); }
+.ui-section-title, .ui-metric-value { color: var(--color-heading); }
+.ui-section-description, .ui-metric-title, .ui-metric-subtitle { color: var(--color-text-muted); }
+.ui-metric-icon { background: var(--color-surface-muted); color: var(--color-accent); }
+.ui-metric-trend { border-color: var(--color-border); }
+.ui-modal__backdrop { background: rgb(7 17 31 / 70%); }
+.ui-modal__panel { background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+.ui-modal__header { border-color: var(--color-border); }
+.ui-modal__title { color: var(--color-heading); }
+.ui-modal__close { color: var(--color-text-muted); }
+.ui-modal__close:hover { background: var(--color-surface-hover); color: var(--color-heading); }
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--badge-border);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+  transition: filter 160ms ease, transform 160ms ease;
+}
+.ui-badge:hover { filter: brightness(0.97); }
+.ui-badge--emerald { --badge-bg: #ecfdf5; --badge-border: #6ee7b7; --badge-text: #065f46; }
+.ui-badge--cyan { --badge-bg: #ecfeff; --badge-border: #67e8f9; --badge-text: #155e75; }
+.ui-badge--amber { --badge-bg: #fffbeb; --badge-border: #fcd34d; --badge-text: #78350f; }
+.ui-badge--indigo { --badge-bg: #eef2ff; --badge-border: #a5b4fc; --badge-text: #312e81; }
+.ui-badge--pink { --badge-bg: #fdf2f8; --badge-border: #f9a8d4; --badge-text: #831843; }
+.ui-badge--blue { --badge-bg: #eff6ff; --badge-border: #93c5fd; --badge-text: #1e3a8a; }
+.ui-badge--slate { --badge-bg: #f1f5f9; --badge-border: #cbd5e1; --badge-text: #0f172a; }
+.ui-badge--red { --badge-bg: #fef2f2; --badge-border: #fca5a5; --badge-text: #7f1d1d; }
+.ui-badge--sm { padding: 0.125rem 0.5rem; font-size: 10px; }
+.ui-badge--md { padding: 0.25rem 0.75rem; font-size: 0.75rem; }
+.ui-badge--lg { padding: 0.375rem 0.875rem; font-size: 0.75rem; }
+
+html[data-theme='dark'] .ui-badge--emerald { --badge-bg: rgb(16 185 129 / 12%); --badge-border: rgb(52 211 153 / 35%); --badge-text: #a7f3d0; }
+html[data-theme='dark'] .ui-badge--cyan { --badge-bg: rgb(6 182 212 / 12%); --badge-border: rgb(34 211 238 / 35%); --badge-text: #a5f3fc; }
+html[data-theme='dark'] .ui-badge--amber { --badge-bg: rgb(245 158 11 / 12%); --badge-border: rgb(251 191 36 / 35%); --badge-text: #fde68a; }
+html[data-theme='dark'] .ui-badge--indigo { --badge-bg: rgb(99 102 241 / 12%); --badge-border: rgb(129 140 248 / 35%); --badge-text: #c7d2fe; }
+html[data-theme='dark'] .ui-badge--pink { --badge-bg: rgb(236 72 153 / 12%); --badge-border: rgb(244 114 182 / 35%); --badge-text: #fbcfe8; }
+html[data-theme='dark'] .ui-badge--blue { --badge-bg: rgb(59 130 246 / 12%); --badge-border: rgb(96 165 250 / 35%); --badge-text: #bfdbfe; }
+html[data-theme='dark'] .ui-badge--slate { --badge-bg: #1e293b; --badge-border: #475569; --badge-text: #cbd5e1; }
+html[data-theme='dark'] .ui-badge--red { --badge-bg: rgb(239 68 68 / 12%); --badge-border: rgb(248 113 113 / 35%); --badge-text: #fecaca; }
+
+.site-header { background: color-mix(in srgb, var(--color-surface) 95%, transparent); border-color: color-mix(in srgb, var(--color-border) 90%, transparent); }
+.site-header .brand-name-primary { color: var(--color-heading); }
+.site-header .brand-name-accent { color: var(--color-accent); }
+.site-header .brand-subtitle { color: var(--color-text-muted); }
+.site-header .header-nav-item { color: var(--color-text-muted); }
+.site-header .header-nav-item:hover { background: var(--color-surface-hover); color: var(--color-heading); }
+.site-header .header-nav-item:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.site-header .header-nav-item--active { background: var(--color-heading); color: var(--color-on-accent); }
+html[data-theme='dark'] .site-header .header-nav-item--active { background: var(--color-accent); color: var(--color-on-accent); }
+.site-header .header-nav-item--selected { background: var(--color-control-selected-bg); border-color: var(--color-control-selected-border); color: var(--color-control-selected-text); }
+.site-tools-menu { background: color-mix(in srgb, var(--color-surface) 98%, transparent); border-color: var(--color-border-strong); color: var(--color-heading); }
+.site-tools-menu__item:hover { background: var(--color-surface-hover); }
+.site-tools-menu__item--active { background: var(--color-control-selected-bg); border-color: var(--color-control-selected-border); color: var(--color-control-selected-text); }
+.site-tools-menu__icon { background: var(--color-surface-muted); color: var(--color-text-muted); }
+.site-tools-menu__item--active .site-tools-menu__icon { background: var(--color-accent); color: var(--color-on-accent); }
+.site-tools-menu__badge { background: var(--color-control-selected-bg); border: 1px solid var(--color-control-selected-border); color: var(--color-control-selected-text); }
+
+.feasibility-module {
+  background: var(--color-module-bg);
+  color: var(--color-module-text);
+}
+
+.feasibility-module__title { color: var(--color-module-heading); }
+.feasibility-module__description { color: var(--color-module-muted); }
+
+.feasibility-module__card {
+  background: var(--color-module-card);
+  border: 1px solid var(--color-module-border);
+  color: var(--color-module-text);
+}
+
+.feasibility-module__empty {
+  background: var(--color-module-card-muted);
+  border: 1px dashed var(--color-module-border);
+  color: var(--color-module-text);
+}
+
+.feasibility-module :where(input, select, textarea) {
+  background: var(--color-module-input);
+  border-color: var(--color-module-border);
+  color: var(--color-module-heading);
+}
+
+.feasibility-module :where(input, select, textarea)::placeholder {
+  color: var(--color-module-muted);
+}

@@ -139,17 +139,17 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
-      <div className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border theme-border theme-surface shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
+        <div className="flex items-center justify-between border-b theme-border px-6 py-4 bg-slate-50 dark:bg-slate-950/60">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-300 dark:border-indigo-800/40">
               <Bookmark className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-serif text-lg font-bold text-slate-950 dark:text-white">
+                <h3 className="font-serif text-lg font-bold theme-heading">
                   My Tracked Parcels & Portfolio Watchlist
                 </h3>
                 <span className="rounded-full bg-indigo-100 dark:bg-indigo-950/60 border border-indigo-300 dark:border-indigo-800/50 px-2 py-0.5 text-[10px] font-mono font-bold text-indigo-900 dark:text-indigo-300">
@@ -171,16 +171,16 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
         </div>
 
         {/* Portfolio Stats Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-slate-100/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 text-xs">
-          <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-slate-100/70 dark:bg-slate-950/40 border-b theme-border text-xs">
+          <div className="p-3 rounded-2xl theme-surface border theme-border">
             <div className="text-[10px] text-slate-500 uppercase font-semibold">Total Tracked Extent</div>
-            <div className="text-base font-bold text-slate-900 dark:text-white font-mono mt-0.5">
+            <div className="text-base font-bold theme-heading font-mono mt-0.5">
               {totalPortfolioAcreage.toFixed(1)} Acres
             </div>
             <div className="text-[10px] text-slate-400">{Math.round(totalPortfolioAcreage * 40)} Guntas</div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-3 rounded-2xl theme-surface border theme-border">
             <div className="text-[10px] text-slate-500 uppercase font-semibold">Govt Guidance Portfolio</div>
             <div className="text-base font-bold text-amber-700 dark:text-amber-400 font-mono mt-0.5">
               ₹{totalGuidanceValueLakhs.toFixed(2)} Lakhs
@@ -188,7 +188,7 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
             <div className="text-[10px] text-slate-400">Official Baseline Value</div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-3 rounded-2xl theme-surface border theme-border">
             <div className="text-[10px] text-slate-500 uppercase font-semibold">Projected Market Value</div>
             <div className="text-base font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">
               ₹{(totalMarketValueLakhs / 100).toFixed(2)} Crores
@@ -196,7 +196,7 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
             <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">+14.2% Annualized CAGR</div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+          <div className="p-3 rounded-2xl theme-surface border theme-border flex flex-col justify-between">
             <div className="text-[10px] text-slate-500 uppercase font-semibold">Active Gazette Watch</div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-400">
               <Bell className="h-3.5 w-3.5" />
@@ -223,7 +223,7 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
               <button
                 onClick={handleExportAllPDF}
                 disabled={watchlist.length === 0}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition shadow-2xs disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border theme-border theme-surface text-xs font-bold theme-text hover:text-slate-950 dark:hover:text-white transition shadow-2xs disabled:opacity-50"
               >
                 <Download className="h-3.5 w-3.5 text-emerald-600" />
                 <span>Export Consolidated Portfolio PDF</span>
@@ -239,7 +239,7 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
                   <Smartphone className="h-4 w-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-xs font-bold theme-heading">
                     Automated SMS & Email Gazette Alerts (P1 Pipeline)
                   </h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -254,24 +254,24 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
               <div>
-                <label className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase font-mono">Mobile (SMS)</label>
+                <label className="text-[10px] font-semibold theme-text-muted uppercase font-mono">Mobile (SMS)</label>
                 <input
                   type="text"
                   value={alertPhone}
                   onChange={(e) => setAlertPhone(e.target.value)}
                   placeholder="+91 98860 12345"
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold text-slate-900 dark:text-white"
+                  className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-1.5 text-xs font-mono font-bold theme-heading"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase font-mono">Alert Email</label>
+                <label className="text-[10px] font-semibold theme-text-muted uppercase font-mono">Alert Email</label>
                 <input
                   type="email"
                   value={alertEmail}
                   onChange={(e) => setAlertEmail(e.target.value)}
                   placeholder="investor@fund.com"
-                  className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                  className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-1.5 text-xs font-bold theme-heading"
                 />
               </div>
 
@@ -304,23 +304,23 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Survey No.</label>
+                  <label className="text-[11px] font-semibold theme-text">Survey No.</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. 54/3B"
                     value={newSurvey}
                     onChange={(e) => setNewSurvey(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold"
+                    className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-1.5 text-xs font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Village</label>
+                  <label className="text-[11px] font-semibold theme-text">Village</label>
                   <select
                     value={newVillage}
                     onChange={(e) => setNewVillage(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold"
+                    className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-1.5 text-xs font-bold"
                   >
                     <option value="Tubagere Hobli">Tubagere Hobli</option>
                     <option value="Kasaba Hobli">Kasaba Hobli</option>
@@ -331,23 +331,23 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Extent (Acres)</label>
+                  <label className="text-[11px] font-semibold theme-text">Extent (Acres)</label>
                   <input
                     type="number"
                     step="0.1"
                     min="0.1"
                     value={newAcreage}
                     onChange={(e) => setNewAcreage(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold"
+                    className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-1.5 text-xs font-mono font-bold"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">District Zone</label>
+                  <label className="text-[11px] font-semibold theme-text">District Zone</label>
                   <select
                     value={newZone}
                     onChange={(e) => setNewZone(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold"
+                    className="mt-1 w-full rounded-xl border theme-border theme-surface px-3 py-1.5 text-xs font-bold"
                   >
                     <option value="Knowledge & Higher Education District">Knowledge District</option>
                     <option value="Health & Life Sciences District">Health & Life Sciences</option>
@@ -361,7 +361,7 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingNew(false)}
-                  className="px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400"
+                  className="px-3 py-1.5 text-xs theme-text-muted"
                 >
                   Cancel
                 </button>
@@ -379,7 +379,7 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
           {watchlist.length === 0 ? (
             <div className="p-12 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
               <Bookmark className="h-8 w-8 mx-auto text-slate-400" />
-              <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No Parcels in Watchlist</div>
+              <div className="text-sm font-bold theme-text">No Parcels in Watchlist</div>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
                 Use the Survey Feasibility calculator, Spatial Masterplan, or the button above to add land parcels to track.
               </p>
@@ -389,25 +389,25 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
               {watchlist.map((parcel) => (
                 <div
                   key={parcel.id}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700 transition space-y-3 shadow-2xs"
+                  className="p-4 rounded-2xl border theme-border theme-surface hover:border-slate-300 dark:hover:border-slate-700 transition space-y-3 shadow-2xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
+                        <span className="font-mono text-sm font-bold theme-heading">
                           Sy. No. {parcel.surveyNo}
                         </span>
                         <span className="text-xs text-slate-500 font-medium">({parcel.village}, {parcel.taluk})</span>
-                        <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:text-slate-300">
+                        <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-semibold theme-text">
                           {parcel.acreage} Acres
                         </span>
                         <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 text-[10px] font-bold">
                           {parcel.zone}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                      <div className="text-xs theme-text-muted flex items-center gap-2">
                         <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                        <span>Status: <strong className="text-slate-900 dark:text-white font-semibold">{parcel.kiadbStatus}</strong></span>
+                        <span>Status: <strong className="theme-heading font-semibold">{parcel.kiadbStatus}</strong></span>
                       </div>
                     </div>
 
@@ -433,9 +433,9 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
 
                   {/* Financial & Alert Bar */}
                   <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between text-xs gap-3">
-                    <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-4 theme-text-muted">
                       <div>
-                        Guidance: <strong className="text-slate-900 dark:text-white font-mono">₹{(parcel.guidanceRatePerAcreLakhs * parcel.acreage).toFixed(1)}L</strong>
+                        Guidance: <strong className="theme-heading font-mono">₹{(parcel.guidanceRatePerAcreLakhs * parcel.acreage).toFixed(1)}L</strong>
                       </div>
                       <div>
                         Est. Market: <strong className="text-emerald-700 dark:text-emerald-400 font-mono">₹{(parcel.marketRatePerAcreLakhs * parcel.acreage).toFixed(1)}L</strong>
@@ -498,13 +498,13 @@ export const WatchlistModal: React.FC<WatchlistModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-slate-200 dark:border-slate-800 px-6 py-3.5 bg-slate-50 dark:bg-slate-950 flex items-center justify-between">
+        <div className="border-t theme-border px-6 py-3.5 bg-slate-50 dark:bg-slate-950 flex items-center justify-between">
           <div className="text-xs text-slate-500">
             Real-time synchronization with Karnataka Revenue Department Bhoomi registry.
           </div>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
+            className="px-4 py-2 rounded-xl text-xs font-semibold theme-text-muted hover:text-slate-900 dark:hover:text-white transition"
           >
             Done
           </button>

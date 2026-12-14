@@ -25,6 +25,7 @@ import {
 import { useUser } from '../context/UserContext';
 import { DueDiligencePDFModal } from './DueDiligencePDFModal';
 import { PricingAndCheckoutModal } from './PricingAndCheckoutModal';
+import { AuthorLink } from './ui';
 
 export const LandFeasibilityCalculator: React.FC = () => {
   const { addToWatchlist, isParcelInWatchlist, tier } = useUser();
@@ -86,7 +87,7 @@ export const LandFeasibilityCalculator: React.FC = () => {
 - 2026 Market Valuation Benchmark: ₹${marketValuation2026.toFixed(2)} Lakhs (₹3.95 Cr/Acre)
 - Estimated Karnataka Govt Stamp Duty & Tax: ₹${totalGovernmentTax.toFixed(2)} Lakhs
 
-🔬 Research Authors: Aarti S Ravikumar & Baja Associates
+🔬 Research Author: Aarti S Ravikumar (https://ai-aarti.com) & Baja Associates
 🌐 Verified Portal: https://kwin-city.com/`;
 
   const copyDossier = () => {
@@ -103,19 +104,19 @@ export const LandFeasibilityCalculator: React.FC = () => {
   ];
 
   return (
-    <section className="py-12 bg-slate-950 text-slate-100 font-['Plus_Jakarta_Sans',sans-serif]">
+    <section className="feasibility-module py-12 font-['Plus_Jakarta_Sans',sans-serif]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header Title */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+        <div className="feasibility-module__intro text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
             <Calculator className="h-4 w-4 text-emerald-400" />
             <span>Interactive Feasibility & ROI Engine</span>
           </div>
-          <h2 className="font-['Cinzel',serif] text-2xl sm:text-4xl font-bold text-white tracking-wide">
+          <h2 className="feasibility-module__title font-['Cinzel',serif] text-2xl sm:text-4xl font-bold tracking-wide">
             Survey Land Feasibility & Investment Calculator
           </h2>
-          <p className="text-sm text-slate-300 font-light leading-relaxed">
+          <p className="feasibility-module__description text-sm font-light leading-relaxed">
             Instantly evaluate Doddaballapur land survey numbers, KIADB compensation rates, Karnataka stamp duties, and investment ROI projections for KWIN City.
           </p>
         </div>
@@ -124,7 +125,7 @@ export const LandFeasibilityCalculator: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left 5 Cols: Input Form */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 space-y-5 shadow-xl">
+          <div className="feasibility-module__card lg:col-span-5 rounded-2xl p-6 space-y-5 shadow-xl">
             <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
               <Search className="h-5 w-5 text-emerald-400" />
               <h3 className="text-base font-bold text-white">Inspect Survey Land Parcel</h3>
@@ -213,7 +214,7 @@ export const LandFeasibilityCalculator: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             
             {hasCalculated ? (
-              <div className="rounded-2xl border border-emerald-500/40 bg-slate-900/95 p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in duration-300">
+              <div className="feasibility-module__card rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in duration-300">
                 
                 {/* Dossier Header */}
                 <div className="flex items-start justify-between border-b border-slate-800 pb-4">
@@ -368,12 +369,12 @@ export const LandFeasibilityCalculator: React.FC = () => {
                 </div>
 
                 <p className="text-[11px] text-slate-400 italic pt-2 border-t border-slate-800">
-                  *Note: Feasibility ratings generated from spatial models authored by Aarti S Ravikumar and Baja Associates. Final awards subject to official KIADB Gazette verification.
+                  *Note: Feasibility ratings generated from spatial models authored by <AuthorLink className="underline decoration-emerald-500 underline-offset-2" /> and Baja Associates. Final awards subject to official KIADB Gazette verification.
                 </p>
 
               </div>
             ) : (
-              <div className="h-full min-h-[300px] flex flex-col items-center justify-center p-8 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 text-center space-y-3">
+              <div className="feasibility-module__empty h-full min-h-[300px] flex flex-col items-center justify-center p-8 rounded-2xl text-center space-y-3">
                 <div className="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 text-emerald-400">
                   <Calculator className="h-8 w-8" />
                 </div>
@@ -389,7 +390,7 @@ export const LandFeasibilityCalculator: React.FC = () => {
         </div>
 
         {/* Section 2: ROI Investment Simulator */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl">
+        <div className="feasibility-module__card rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <div>
               <div className="flex items-center gap-2">
@@ -490,7 +491,7 @@ export const LandFeasibilityCalculator: React.FC = () => {
         </div>
 
         {/* Section 3: Smart City Benchmarking Matrix */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 space-y-6 shadow-xl">
+        <div className="feasibility-module__card rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-cyan-400" />

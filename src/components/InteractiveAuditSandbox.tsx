@@ -67,24 +67,24 @@ export const InteractiveAuditSandbox: React.FC<InteractiveAuditSandboxProps> = (
   const projectedScore = Math.min(10, currentScore + potentialGain);
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 space-y-6 shadow-2xs">
+    <div className="rounded-2xl border theme-border theme-surface p-6 space-y-6 shadow-2xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-teal-400 uppercase tracking-wider mb-1">
             <Sparkles className="w-3.5 h-3.5" /> Simulation Sandbox
           </div>
-          <h2 className="text-xl font-bold text-slate-950 dark:text-white font-serif">
+          <h2 className="text-xl font-bold theme-heading font-serif">
             How https://kwin-city.com/ Can Reach a 9.0+ / 10 Score
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
+          <p className="text-xs sm:text-sm theme-text-muted font-normal">
             Toggle high-impact governance and technical upgrades to model the rating progression.
           </p>
         </div>
 
         {/* Projected Score Badge */}
-        <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl flex items-center gap-4 shrink-0 shadow-2xs">
+        <div className="bg-slate-50 dark:bg-slate-950 border theme-border p-3.5 rounded-2xl flex items-center gap-4 shrink-0 shadow-2xs">
           <div className="text-right">
-            <div className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-400 font-bold">
+            <div className="text-[11px] uppercase tracking-wider theme-text-muted font-bold">
               Projected Score
             </div>
             <div className="text-2xl font-black text-emerald-700 dark:text-emerald-400 font-serif">
@@ -111,7 +111,7 @@ export const InteractiveAuditSandbox: React.FC<InteractiveAuditSandboxProps> = (
               className={`p-4 rounded-2xl border cursor-pointer select-none transition-all duration-200 flex items-start gap-3 shadow-2xs ${
                 isActive
                   ? 'bg-emerald-50/70 border-emerald-400 dark:bg-teal-950/20 dark:border-teal-500/50 shadow-xs'
-                  : 'bg-white dark:bg-slate-950/40 border-slate-200 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700'
+                  : 'theme-surface theme-border hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               <input
@@ -122,7 +122,7 @@ export const InteractiveAuditSandbox: React.FC<InteractiveAuditSandboxProps> = (
               />
               <div className="flex-1 space-y-1">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-950 dark:text-white leading-snug font-serif">
+                  <h4 className="text-xs sm:text-sm font-bold theme-heading leading-snug font-serif">
                     {item.title}
                   </h4>
                   <span className="text-[11px] font-mono font-bold text-emerald-800 dark:text-teal-400 shrink-0 ml-2">
@@ -130,17 +130,17 @@ export const InteractiveAuditSandbox: React.FC<InteractiveAuditSandboxProps> = (
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">{item.category}</div>
-                <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-normal">{item.detail}</p>
+                <p className="text-xs theme-text leading-relaxed font-normal">{item.detail}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5 shadow-2xs">
+      <div className="p-4 rounded-xl theme-surface border theme-border text-xs theme-text flex items-start gap-2.5 shadow-2xs">
         <AlertCircle className="w-4 h-4 text-emerald-700 dark:text-teal-400 shrink-0 mt-0.5" />
         <div className="leading-relaxed font-normal">
-          <strong className="text-slate-950 dark:text-white font-bold">Strategic Takeaway:</strong> The site does not need a massive technical overhaul—its PWA and spatial analysis are already in the 8.0–8.4 range. Rather, its score is weighed down by <strong>editorial transparency and official disclaimers (4.8–5.2)</strong>. Implementing the checklist above immediately elevates <code className="text-emerald-900 dark:text-teal-300 font-bold bg-slate-200 dark:bg-slate-900 px-1 py-0.5 rounded">kwin-city.com</code> to an authoritative tier.
+          <strong className="theme-heading font-bold">Strategic Takeaway:</strong> The site does not need a massive technical overhaul—its PWA and spatial analysis are already in the 8.0–8.4 range. Rather, its score is weighed down by <strong>editorial transparency and official disclaimers (4.8–5.2)</strong>. Implementing the checklist above immediately elevates <code className="text-emerald-900 dark:text-teal-300 font-bold bg-slate-200 dark:bg-slate-900 px-1 py-0.5 rounded">kwin-city.com</code> to an authoritative tier.
         </div>
       </div>
     </div>

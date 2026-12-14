@@ -22,6 +22,7 @@ import {
 } from 'recharts';
 import { VALUATION_ZONES } from '../data/value-add-data';
 import { ValuationZone } from '../types';
+import { inverseChartTooltipStyle } from './ui/chartTheme';
 
 export const ValuationIndex: React.FC = () => {
   const [selectedZoneId, setSelectedZoneId] = useState<string>(VALUATION_ZONES[0].id);
@@ -53,7 +54,7 @@ export const ValuationIndex: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="theme-inverse-module mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
@@ -81,9 +82,9 @@ export const ValuationIndex: React.FC = () => {
             <button
               key={zone.id}
               onClick={() => setSelectedZoneId(zone.id)}
-              className={`rounded-xl px-3 py-2 text-xs font-medium transition-all ${
+              className={`theme-choice rounded-xl px-3 py-2 text-xs font-medium transition-all ${
                 zone.id === selectedZoneId
-                  ? 'border border-teal-500/40 bg-teal-500/20 text-teal-200 shadow-md ring-1 ring-teal-500/30'
+                  ? 'theme-choice-active border border-teal-500/40 bg-teal-500/20 text-teal-200 shadow-md ring-1 ring-teal-500/30'
                   : 'border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
               }`}
             >
@@ -185,7 +186,7 @@ export const ValuationIndex: React.FC = () => {
           </div>
 
           {/* Projection Calculation Result Card */}
-          <div className="rounded-2xl border border-teal-500/30 bg-gradient-to-br from-teal-950/40 via-slate-900 to-slate-950 p-6 shadow-xl">
+          <div className="theme-inverse-panel rounded-2xl border border-teal-500/30 bg-gradient-to-br from-teal-950/40 via-slate-900 to-slate-950 p-6 shadow-xl">
             <div className="text-xs font-mono font-semibold uppercase tracking-wider text-teal-400">
               Econometric Forecast ({2026 + holdingPeriodYears})
             </div>
@@ -257,7 +258,7 @@ export const ValuationIndex: React.FC = () => {
                   <XAxis dataKey="year" stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 11 }} />
                   <YAxis stroke="#64748b" tick={{ fill: '#94a3b8', fontSize: 11 }} tickFormatter={(val) => `₹${val}`} />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#020617', borderColor: '#334155', borderRadius: '12px', fontSize: '12px', color: '#f8fafc' }}
+                    contentStyle={inverseChartTooltipStyle}
                     formatter={(value: any) => [`₹${Number(value).toLocaleString()}/sq.ft`, '']}
                   />
                   <Area type="monotone" dataKey="marketRate" name="Market Rate" stroke="#14b8a6" strokeWidth={2.5} fillOpacity={1} fill="url(#colorMarket)" />

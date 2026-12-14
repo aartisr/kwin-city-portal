@@ -36,10 +36,29 @@
   --color-inverse-icon: #fcd34d;
   --color-inverse-action: #12443d;
   --color-inverse-action-border: #34d399;
+
+  /* Component contract tokens. Components consume these; themes override them. */
+  --color-control-selected-bg: #d1fae5;
+  --color-control-selected-border: #047857;
+  --color-control-selected-text: #065f46;
+  --color-action-bg: #d1fae5;
+  --color-action-border: #047857;
+  --color-action-text: #065f46;
+  --color-module-bg: linear-gradient(135deg, #123d38 0%, #0f172a 45%, #050b14 100%);
+  --color-module-card: rgb(7 17 31 / 94%);
+  --color-module-card-muted: rgb(7 17 31 / 72%);
+  --color-module-input: #07111f;
+  --color-module-border: #176b62;
+  --color-module-heading: #f8fafc;
+  --color-module-text: #e6f4f1;
+  --color-module-muted: #b6c8d1;
+  --color-warning: #b45309;
+  --color-warning-text: #ffffff;
 }
 
+
 html[data-theme='paper'],
-html.theme-paper {
+html[data-theme='academic'] {
   --color-canvas: #ffffff;
   --color-surface: #ffffff;
   --color-surface-muted: #f8fafc;
@@ -54,8 +73,7 @@ html.theme-paper {
   --color-focus: #0f766e;
 }
 
-html[data-theme='dark'],
-html.theme-dark {
+html[data-theme='dark'] {
   --color-canvas: #090d16;
   --color-surface: #0f172a;
   --color-surface-muted: #1e293b;
@@ -75,10 +93,17 @@ html.theme-dark {
   --color-inverse-accent: #a7f3d0;
   --color-inverse-icon: #fde68a;
   --color-inverse-action: #123d38;
+  --color-control-selected-bg: #123d38;
+  --color-control-selected-border: #34d399;
+  --color-control-selected-text: #d1fae5;
+  --color-action-bg: #123d38;
+  --color-action-border: #34d399;
+  --color-action-text: #d1fae5;
+  --color-warning: #f59e0b;
+  --color-warning-text: #052e2b;
 }
 
-html[data-contrast='high'],
-html.high-contrast {
+html[data-contrast='high'] {
   --color-border: #334155;
   --color-border-strong: #0f172a;
   --color-heading: #000000;
@@ -94,160 +119,22 @@ html.high-contrast {
   --color-inverse-icon: #fff59d;
   --color-inverse-action: #0b5d4f;
   --color-inverse-action-border: #ffffff;
-}
-
-/* Semantic surfaces and typography. */
-.theme-surface {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-.theme-surface-muted {
-  background-color: var(--color-surface-muted);
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-.theme-heading { color: var(--color-heading); }
-.theme-text { color: var(--color-text); }
-.theme-text-muted { color: var(--color-text-muted); }
-.theme-border { border-color: var(--color-border); }
-.theme-border-strong { border-color: var(--color-border-strong); }
-
-.theme-focusable:focus-visible {
-  outline: 3px solid var(--color-focus) !important;
-  outline-offset: 2px;
-}
-
-/* Normalize legacy utility classes used by tool pages when a light theme is
-   active. This prevents dark-on-dark and pale-on-pale combinations without
-   requiring every screen to maintain its own contrast patch. */
-html.theme-academic :not(button):not(a):not([data-force-dark]):is(
-  [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
-  [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-950/20"],
-  [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
-  [class~="bg-slate-900/30"], [class~="bg-slate-900/20"], [class~="bg-slate-800/60"],
-  [class~="bg-slate-800/50"], [class~="bg-slate-800/40"], [class~="bg-slate-800/30"]
-),
-html.theme-paper :not(button):not(a):not([data-force-dark]):is(
-  [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
-  [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-950/20"],
-  [class~="bg-slate-900/60"], [class~="bg-slate-900/50"], [class~="bg-slate-900/40"],
-  [class~="bg-slate-900/30"], [class~="bg-slate-900/20"], [class~="bg-slate-800/60"],
-  [class~="bg-slate-800/50"], [class~="bg-slate-800/40"], [class~="bg-slate-800/30"]
-) {
-  background-color: var(--color-surface-muted) !important;
-  color: var(--color-text) !important;
-  border-color: var(--color-border) !important;
-}
-
-/* ThemeContext also applies the compatibility theme class to the app shell.
-   Keep the same rules active during first paint and in embedded renders where
-   the <html> attribute may not yet have been synchronized. */
-.theme-academic,
-.theme-paper {
-  :not(button):not(a):not([data-force-dark]):is(
-    [class~="bg-slate-950/70"], [class~="bg-slate-950/60"], [class~="bg-slate-950/50"],
-    [class~="bg-slate-950/40"], [class~="bg-slate-950/30"], [class~="bg-slate-900/60"],
-    [class~="bg-slate-900/50"], [class~="bg-slate-900/40"], [class~="bg-slate-900/30"]
-  ) {
-    background-color: var(--color-surface-muted) !important;
-    color: var(--color-text) !important;
-    border-color: var(--color-border) !important;
-  }
-
-  :not(button):not(a):not([data-force-dark]):is(
-    [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
-    [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
-    [class~="text-indigo-200"], [class~="text-indigo-300"]
-  ) {
-    color: var(--color-accent-strong) !important;
-  }
-
-  button[class~="text-teal-200"], button[class~="text-teal-300"],
-  button[class~="text-cyan-200"], button[class~="text-cyan-300"] {
-    color: var(--color-accent-strong) !important;
-  }
-
-  :not(button):not(a):not([data-force-dark]):is(
-    [class~="bg-slate-950"], [class~="bg-slate-900"], [class~="bg-slate-800"],
-    [class*="bg-slate-950/"], [class*="bg-slate-900/"], [class*="bg-slate-800/"],
-    [class*="bg-teal-950"], [class*="bg-cyan-950"], [class*="bg-emerald-950"],
-    [class*="bg-indigo-950"], [class*="bg-blue-950"], [class*="bg-amber-950"],
-    [class*="bg-purple-950"]
-  ) {
-    background-color: var(--color-surface-muted) !important;
-    color: var(--color-text) !important;
-    border-color: var(--color-border) !important;
-  }
-
-  :not(button):not(a):not([data-force-dark]):is(
-    [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
-    [class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"],
-    [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
-    [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
-    [class~="text-indigo-200"], [class~="text-indigo-300"], [class~="text-blue-200"],
-    [class~="text-blue-300"], [class~="text-purple-200"], [class~="text-purple-300"],
-    [class~="text-amber-200"], [class~="text-amber-300"]
-  ) {
-    color: var(--color-text) !important;
-  }
-
-  :is([class*="hover:bg-slate-900"], [class*="hover:bg-slate-800"]):hover {
-    background-color: var(--color-surface-hover) !important;
-    color: var(--color-heading) !important;
-  }
-
-  :is([class*="hover:text-slate-200"], [class*="hover:text-slate-300"]):hover {
-    color: var(--color-heading) !important;
-  }
-}
-
-html.theme-academic :not(button):not(a):not([data-force-dark]):is(
-  [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
-  [class~="text-slate-400"]
-),
-html.theme-paper :not(button):not(a):not([data-force-dark]):is(
-  [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"],
-  [class~="text-slate-400"]
-) {
-  color: var(--color-text) !important;
-}
-
-html.theme-academic :not(button):not(a):not([data-force-dark]):is(
-  [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
-  [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
-  [class~="text-indigo-200"], [class~="text-indigo-300"]
-),
-html.theme-paper :not(button):not(a):not([data-force-dark]):is(
-  [class~="text-teal-200"], [class~="text-teal-300"], [class~="text-cyan-200"],
-  [class~="text-cyan-300"], [class~="text-emerald-200"], [class~="text-emerald-300"],
-  [class~="text-indigo-200"], [class~="text-indigo-300"]
-) {
-  color: var(--color-accent-strong) !important;
-}
-
-/* Dark mode uses brighter muted text than the default Tailwind slate-500 so
-   small labels remain readable on slate surfaces. */
-html.theme-dark :not(button):not(a):not([data-force-dark]):is(
-  [class~="text-slate-500"], [class~="text-slate-400"]
-) {
-  color: #cbd5e1 !important;
-}
-
-html.theme-dark :not(button):not(a):not([data-force-dark]):is(
-  [class~="border-slate-800"], [class~="border-slate-700"]
-) {
-  border-color: #475569 !important;
-}
-
-/* High-contrast mode is a final safety net for every semantic text class. */
-html.high-contrast :not(button):not(a):not([data-force-dark]):is(
-  [class~="text-slate-300"], [class~="text-slate-400"], [class~="text-slate-500"]
-) {
-  color: var(--color-text-muted) !important;
-  font-weight: 600;
+  --color-control-selected-bg: #000000;
+  --color-control-selected-border: #ffffff;
+  --color-control-selected-text: #ffffff;
+  --color-action-bg: #000000;
+  --color-action-border: #ffffff;
+  --color-action-text: #ffffff;
+  --color-module-bg: #000000;
+  --color-module-card: #000000;
+  --color-module-card-muted: #000000;
+  --color-module-input: #000000;
+  --color-module-border: #ffffff;
+  --color-module-heading: #ffffff;
+  --color-module-text: #ffffff;
+  --color-module-muted: #ffffff;
+  --color-warning: #000000;
+  --color-warning-text: #ffffff;
 }
 
 /* Generic inverse band: feeds, alerts, tickers, and status rails can share it. */
@@ -287,112 +174,73 @@ html.high-contrast :not(button):not(a):not([data-force-dark]):is(
   outline-offset: 2px;
 }
 
-html.theme-academic .site-header .header-nav-item,
-html.theme-paper .site-header .header-nav-item {
-  color: #334155 !important;
-  background-color: transparent !important;
+/* Accessibility modes are root-state contracts. Component styles should not
+ * need to know how the current theme is represented in React. */
+html[data-contrast='high'] * {
+  border-width: max(1px, inherit);
 }
 
-html.theme-academic .site-header .header-nav-item:not([class*='bg-slate-900']):hover,
-html.theme-paper .site-header .header-nav-item:not([class*='bg-slate-900']):hover {
-  background-color: #e2e8f0 !important;
-  color: #0f172a !important;
+html[data-contrast='high'] .border-slate-800,
+html[data-contrast='high'] .border-slate-700,
+html[data-contrast='high'] .border-card {
+  border-color: #475569 !important;
 }
 
-html.theme-dark .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-emerald-600']):hover {
-  background-color: #1e293b !important;
-  color: #f8fafc !important;
+html[data-contrast='high'] .text-slate-300,
+html[data-contrast='high'] .text-slate-400 {
+  color: #000000 !important;
+  font-weight: 500;
 }
 
-html.theme-academic .site-header .header-nav-item:focus-visible,
-html.theme-paper .site-header .header-nav-item:focus-visible,
-html.theme-dark .site-header .header-nav-item:focus-visible {
-  outline: 3px solid var(--color-focus) !important;
-  outline-offset: 2px;
+html[data-contrast='high'] .text-slate-500 {
+  color: #1e293b !important;
+  font-weight: 500;
 }
 
-html.theme-academic .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-indigo-50']) svg,
-html.theme-paper .site-header .header-nav-item:not([class*='bg-slate-900']):not([class*='bg-indigo-50']) svg {
-  color: #64748b !important;
+html[data-contrast='high'] button:focus-visible,
+html[data-contrast='high'] a:focus-visible,
+html[data-contrast='high'] input:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
 }
 
-html.theme-academic .site-header .brand-name-primary,
-html.theme-paper .site-header .brand-name-primary {
-  color: #0f172a !important;
+html[data-theme='dark'][data-contrast='high'] .border-slate-800,
+html[data-theme='dark'][data-contrast='high'] .border-slate-700 {
+  border-color: #64748b !important;
 }
 
-html.theme-dark .site-header .brand-name-primary {
-  color: #f8fafc !important;
+html[data-theme='dark'][data-contrast='high'] .text-slate-400,
+html[data-theme='dark'][data-contrast='high'] .text-slate-300 {
+  color: #ffffff !important;
 }
 
-.site-header .brand-name-accent {
-  color: var(--color-accent) !important;
+html[data-theme='dark'][data-contrast='high'] .text-slate-500 {
+  color: #cbd5e1 !important;
 }
 
-.site-header .brand-subtitle {
-  color: var(--color-text-muted) !important;
+html[data-theme='dark'][data-contrast='high'] button:focus-visible,
+html[data-theme='dark'][data-contrast='high'] a:focus-visible,
+html[data-theme='dark'][data-contrast='high'] input:focus-visible {
+  outline-color: #38bdf8 !important;
 }
 
-/* Mega-menu is a light surface in the academic and paper themes. Keep its
-   hierarchy explicit so dark-theme utility classes cannot create pale text on
-   the light popover background. */
-html.theme-academic .site-tools-menu,
-html.theme-paper .site-tools-menu,
-.theme-academic .site-tools-menu,
-.theme-paper .site-tools-menu {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
+html[data-font-size='large'] {
+  font-size: 17px;
 }
 
-html.theme-academic .site-tools-menu .text-slate-900,
-html.theme-paper .site-tools-menu .text-slate-900,
-.theme-academic .site-tools-menu .text-slate-900,
-.theme-paper .site-tools-menu .text-slate-900,
-html.theme-academic .site-tools-menu .text-white,
-html.theme-paper .site-tools-menu .text-white,
-.theme-academic .site-tools-menu .text-white,
-.theme-paper .site-tools-menu .text-white {
-  color: #0f172a !important;
+html[data-font-size='large'] .text-xs {
+  font-size: 0.85rem !important;
+  line-height: 1.25rem !important;
 }
 
-html.theme-academic .site-tools-menu .text-slate-700,
-html.theme-paper .site-tools-menu .text-slate-700,
-.theme-academic .site-tools-menu .text-slate-700,
-.theme-paper .site-tools-menu .text-slate-700,
-html.theme-academic .site-tools-menu .text-slate-500,
-html.theme-paper .site-tools-menu .text-slate-500,
-.theme-academic .site-tools-menu .text-slate-500,
-.theme-paper .site-tools-menu .text-slate-500,
-html.theme-academic .site-tools-menu .text-slate-400,
-html.theme-paper .site-tools-menu .text-slate-400,
-.theme-academic .site-tools-menu .text-slate-400,
-.theme-paper .site-tools-menu .text-slate-400 {
-  color: #334155 !important;
+html[data-font-size='large'] .text-sm {
+  font-size: 0.975rem !important;
+  line-height: 1.45rem !important;
 }
 
-html.theme-academic .site-tools-menu button:not(.bg-emerald-600),
-html.theme-paper .site-tools-menu button:not(.bg-emerald-600) {
-  color: #334155 !important;
-}
-
-html.theme-academic .site-tools-menu button:not(.bg-emerald-600):hover,
-html.theme-paper .site-tools-menu button:not(.bg-emerald-600):hover {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
-html.theme-academic .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-500,
-html.theme-paper .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-500,
-html.theme-academic .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-400,
-html.theme-paper .site-tools-menu button:not(.bg-emerald-600):hover .text-slate-400 {
-  color: #334155 !important;
-}
-
-html.theme-dark .site-tools-menu {
-  background-color: #0f172a !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
+html[data-font-size='large'] .text-base {
+  font-size: 1.125rem !important;
+  line-height: 1.75rem !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -402,3 +250,5 @@ html.theme-dark .site-tools-menu {
     animation: none !important;
   }
 }
+
+/* End of design tokens and compatibility contract. */

@@ -14,12 +14,12 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'border border-emerald-600 bg-emerald-700 text-white hover:bg-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200 dark:hover:bg-emerald-500/30 shadow-xs active:scale-[0.98]',
-  secondary: 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 shadow-xs active:scale-[0.98]',
-  outline: 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:text-white shadow-2xs active:scale-[0.98]',
-  ghost: 'text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white active:scale-[0.98]',
-  gradient: 'border border-pink-600 bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 text-white hover:brightness-110 shadow-md shadow-pink-600/20 active:scale-[0.98]',
-  amber: 'border border-amber-600 bg-amber-600 text-white hover:bg-amber-700 dark:border-amber-500/40 dark:bg-amber-500/20 dark:text-amber-200 dark:hover:bg-amber-500/30 shadow-xs active:scale-[0.98]',
+  primary: 'ui-button--primary',
+  secondary: 'ui-button--secondary',
+  outline: 'ui-button--outline',
+  ghost: 'ui-button--ghost',
+  gradient: 'ui-button--primary',
+  amber: 'ui-button--amber',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -41,7 +41,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button
       id={id}
-      className={`inline-flex items-center justify-center transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+      className={`ui-button inline-flex items-center justify-center cursor-pointer ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
       {...props}
     >
       {Icon && iconPosition === 'left' && <Icon className="h-4 w-4 shrink-0" />}

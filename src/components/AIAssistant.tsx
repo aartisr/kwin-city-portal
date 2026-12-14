@@ -122,7 +122,7 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
           parts.push(line.substring(lastIdx, match.index));
         }
         parts.push(
-          <strong key={`${lineIdx}-${match.index}`} className="font-bold text-slate-900 dark:text-white">
+          <strong key={`${lineIdx}-${match.index}`} className="font-bold theme-heading">
             {match[1]}
           </strong>
         );
@@ -134,7 +134,7 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
       }
 
       return (
-        <p key={lineIdx} className="text-[11.5px] leading-relaxed text-slate-800 dark:text-slate-200 my-1 font-normal">
+        <p key={lineIdx} className="text-[11.5px] leading-relaxed theme-text my-1 font-normal">
           {parts.length > 0 ? parts : line}
         </p>
       );
@@ -142,7 +142,7 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
   };
 
   const assistantBody = (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col h-[540px] max-h-[calc(100dvh-2rem)] w-full overflow-hidden" id="ai-assistant-container">
+    <div className="theme-surface rounded-2xl border theme-border shadow-2xl flex flex-col h-[540px] max-h-[calc(100dvh-2rem)] w-full overflow-hidden" id="ai-assistant-container">
       {/* Assistant Header */}
       <div className="bg-slate-900 px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -182,15 +182,15 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
       </div>
 
       {/* Suggestion Chips */}
-      <div className="bg-slate-50 dark:bg-slate-950 px-4 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
-        <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400 whitespace-nowrap">Suggested:</span>
+      <div className="bg-slate-50 dark:bg-slate-950 px-4 py-2 border-b theme-border flex items-center gap-2 overflow-x-auto">
+        <span className="text-[10px] font-bold theme-text-muted whitespace-nowrap">Suggested:</span>
         <div className="flex gap-1.5">
           {suggestedPrompts.map((p, idx) => (
             <button
               key={idx}
               onClick={() => handleSendMessage(p.text)}
               disabled={isLoading}
-              className="text-[10px] bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold px-2.5 py-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-all whitespace-nowrap cursor-pointer disabled:opacity-50 shadow-2xs"
+              className="text-[10px] bg-white dark:bg-slate-800 border theme-border theme-text font-bold px-2.5 py-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-all whitespace-nowrap cursor-pointer disabled:opacity-50 shadow-2xs"
             >
               {p.label}
             </button>
@@ -222,12 +222,12 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
               <div
                 className={`p-3.5 rounded-2xl border ${
                   isAssistant
-                    ? "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs"
+                    ? "theme-surface theme-border theme-text shadow-2xs"
                     : "bg-emerald-700 text-white border-emerald-600 shadow-2xs"
                 }`}
               >
                 {isAssistant ? (
-                  <div className="text-slate-800 dark:text-slate-200 flex flex-col">
+                  <div className="theme-text flex flex-col">
                     {parseMessageContent(m.content)}
                   </div>
                 ) : (
@@ -244,7 +244,7 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
             <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4 animate-bounce" />
             </div>
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center gap-2">
+            <div className="p-3.5 rounded-2xl theme-surface border theme-border shadow-2xs flex items-center gap-2">
               <div className="flex gap-1">
                 <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
                 <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
@@ -270,14 +270,14 @@ export default function AIAssistant({ isOpen, onClose }: AIAssistantProps = {}) 
       </div>
 
       {/* Input Form */}
-      <form onSubmit={handleFormSubmit} className="p-3.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+      <form onSubmit={handleFormSubmit} className="p-3.5 theme-surface border-t theme-border flex gap-2">
         <input
           type="text"
           value={userInput}
           onChange={(e) => setUserInput(e.target.value)}
           placeholder={isLoading ? "Formulating verified response..." : "Ask about compensation, colleges, research, lakes, monorail..."}
           disabled={isLoading}
-          className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 disabled:opacity-60"
+          className="flex-1 theme-surface border theme-border rounded-xl px-3 py-2 text-xs theme-text focus:outline-none focus:border-emerald-600 disabled:opacity-60"
         />
         <button
           type="submit"
