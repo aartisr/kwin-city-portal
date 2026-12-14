@@ -320,6 +320,10 @@ Revamped Academic Enhancements:
         onOpenCitation={() => setIsCitationOpen(true)}
         activeView={activeView}
         onToggleView={setActiveView}
+        onGoHome={() => {
+          setActiveView('portal');
+          setActiveTab('overview');
+        }}
       />
 
       {/* 2. MAIN VIEW SWITCHER */}

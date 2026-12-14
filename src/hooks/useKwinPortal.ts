@@ -43,19 +43,25 @@ function tabFromLocation(): PortalTab | undefined {
   return pathTabs[path];
 }
 
+function isPortalTab(value: string): value is PortalTab {
+  return Object.prototype.hasOwnProperty.call(tabPaths, value);
+}
+
 export function useKwinPortal(initialTab: PortalTab = 'overview') {
   const [activeTab, setActiveTabState] = useState<PortalTab>(() => {
     const pathTab = tabFromLocation();
     if (pathTab) return pathTab;
+    const normalizedPath = window.location.pathname.replace(/\/$/, '') || '/';
+    if (normalizedPath !== '/') return initialTab;
     const saved = localStorage.getItem('kwin_active_tab');
-    if (saved === 'evaluation') return 'overview';
-    return (saved as PortalTab) || initialTab;
+    if (saved === 'evaluation' || !saved) return initialTab;
+    return isPortalTab(saved) ? saved : initialTab;
   });
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const setActiveTab = useCallback((tab: PortalTab | string) => {
-    const validTab = (tab === 'evaluation' ? 'overview' : tab) as PortalTab;
+    const validTab: PortalTab = tab === 'evaluation' || !isPortalTab(tab) ? 'overview' : tab;
     setActiveTabState(validTab);
     localStorage.setItem('kwin_active_tab', validTab);
     const nextPath = tabPaths[validTab];

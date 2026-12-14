@@ -232,12 +232,13 @@ export const Header: React.FC<HeaderProps> = ({
         {/* ============================================================ */}
         {/* ZONE 1: BRAND & CREDIBILITY LOCKUP                           */}
         {/* ============================================================ */}
-        <div 
+        <button
+          type="button"
           onClick={() => {
             setActiveTab('overview');
             setMobileMenuOpen(false);
           }}
-          className="site-brand flex w-[145px] shrink-0 cursor-pointer items-center gap-2 sm:w-[190px] sm:gap-2.5 transition-opacity hover:opacity-90"
+          className="site-brand flex w-[145px] shrink-0 cursor-pointer items-center gap-2 bg-transparent p-0 text-left sm:w-[190px] sm:gap-2.5 transition-opacity hover:opacity-90"
           aria-label="KWIN City Research Portal home"
         >
           {/* Geometric Tech Emblem */}
@@ -258,7 +259,7 @@ export const Header: React.FC<HeaderProps> = ({
               Research Portal
             </p>
           </div>
-        </div>
+        </button>
 
         {/* ============================================================ */}
         {/* ZONE 2: PRIMARY NAVIGATION BAR (Sleek, Uncrowded Hierarchy)  */}
@@ -280,6 +281,7 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'header-nav-item--active shadow-xs'
                     : ''
                 }`}
+                aria-current={isActive ? 'page' : undefined}
                 title={item.desc}
               >
                 <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-current' : 'theme-text-muted'}`} />
@@ -717,6 +719,22 @@ export const Header: React.FC<HeaderProps> = ({
               Core Diligence & Masterplan
             </div>
             <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('overview');
+                  setMobileMenuOpen(false);
+                }}
+                className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+                  activeTab === 'overview'
+                    ? 'border-emerald-500 bg-emerald-600 text-white shadow-xs'
+                    : 'theme-border bg-slate-50 dark:bg-slate-900/60 theme-text'
+                }`}
+                aria-current={activeTab === 'overview' ? 'page' : undefined}
+              >
+                <Building2 className="h-4 w-4 shrink-0" />
+                <span className="truncate">Home</span>
+              </button>
               {primaryNav.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -732,6 +750,7 @@ export const Header: React.FC<HeaderProps> = ({
                         ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs'
                         : 'border theme-border bg-slate-50 dark:bg-slate-900/60 theme-text'
                     }`}
+                    aria-current={isActive ? 'page' : undefined}
                   >
                     <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-emerald-300 dark:text-white' : 'text-slate-500'}`} />
                     <span className="truncate">{item.label}</span>

@@ -13,13 +13,15 @@ interface AcademicBannerProps {
   onOpenCitation: () => void;
   activeView: 'portal' | 'scorecard';
   onToggleView: (view: 'portal' | 'scorecard') => void;
+  onGoHome: () => void;
 }
 
 export const AcademicBanner: React.FC<AcademicBannerProps> = ({
   onOpenGovernance,
   onOpenCitation,
   activeView,
-  onToggleView
+  onToggleView,
+  onGoHome,
 }) => {
   return (
     <div className="w-full border-b border-amber-900/15 bg-amber-50/95 text-amber-950 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-100 py-2 px-3 sm:px-6 transition-colors z-40">
@@ -41,6 +43,15 @@ export const AcademicBanner: React.FC<AcademicBannerProps> = ({
 
         {/* Action Controls & Navigation Switcher */}
         <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-end shrink-0">
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="px-2.5 py-1 rounded-md bg-white hover:bg-amber-100/60 text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border theme-border text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-xs"
+            aria-label="Go to KWIN City Research Portal home"
+          >
+            <Building className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+            <span>Home</span>
+          </button>
           
           {/* Dual-View Mode Switcher: Portal vs 10/10 Scorecard */}
           <div className="inline-flex items-center rounded-lg bg-amber-200/60 dark:bg-slate-800 p-0.5 border border-amber-300/80 dark:border-slate-700">
