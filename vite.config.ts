@@ -1,10 +1,34 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const routeMetadata = JSON.parse(readFileSync(path.resolve(__dirname, 'seo-routes.json'), 'utf8')) as Array<{ path: string; title: string; description: string }>;
+  const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const createRouteDocuments = () => {
+    const distDir = path.resolve(__dirname, 'dist');
+    const template = readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    for (const route of routeMetadata) {
+      const canonical = `https://kwin-city.com${route.path === '/' ? '/' : route.path}`;
+      const routeHtml = template
+        .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
+        .replace(/(<meta name="title" content=")[^"]*(")/, `$1${escapeHtml(route.title)}$2`)
+        .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escapeHtml(route.description)}$2`)
+        .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`)
+        .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escapeHtml(route.title)}$2`)
+        .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escapeHtml(route.description)}$2`)
+        .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${canonical}$2`)
+        .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeHtml(route.title)}$2`)
+        .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escapeHtml(route.description)}$2`)
+        .replace('</head>', `<script id="route-schema" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: route.title, description: route.description, url: canonical, isAccessibleForFree: true })}</script></head>`);
+      const outputDir = route.path === '/' ? distDir : path.join(distDir, route.path.slice(1));
+      mkdirSync(outputDir, { recursive: true });
+      writeFileSync(path.join(outputDir, 'index.html'), routeHtml);
+    }
+  };
   return {
     plugins: [
       react(),
@@ -96,6 +120,7 @@ export default defineConfig(() => {
           enabled: false,
         },
       }),
+      { name: 'generate-crawlable-route-documents', closeBundle: createRouteDocuments },
     ],
     optimizeDeps: {
       include: ['react-is', 'recharts'],

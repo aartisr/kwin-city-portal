@@ -60,6 +60,7 @@ import { DiscoverabilityContent } from './components/DiscoverabilityContent';
 import { GuidedJourney } from './components/GuidedJourney';
 import { SEARCH_FAQS } from './data/search-content';
 import type { WatchlistParcel } from './context/UserContext';
+import routeMetadata from '../seo-routes.json';
 
 // Lazy-loaded Portal Sub-modules
 const OverviewDashboard = lazy(() => import('./components/OverviewDashboard').then(({ OverviewDashboard }) => ({ default: OverviewDashboard })));
@@ -77,58 +78,12 @@ const EvidenceVault = lazy(() => import('./components/EvidenceVault').then(({ Ev
 const ContactView = lazy(() => import('./components/ContactView').then(({ ContactView }) => ({ default: ContactView })));
 const DiscourseLab = lazy(() => import('./components/DiscourseLab'));
 
-const pageMetadata: Record<PortalTab, string> = {
-  overview: 'KWIN City Research Portal',
-  spatial: 'KWIN City Spatial Masterplan Explorer',
-  valuation: 'KWIN City Land Valuation Index',
-  feasibility: 'KWIN City Land Feasibility Analysis',
-  regulatory: 'KWIN City Regulatory Clearance Navigator',
-  insights: 'KWIN City Data Insights',
-  risks: 'KWIN City Land Risk Assessment',
-  opportunities: 'KWIN City Opportunities Exchange',
-  news: 'KWIN City News and Gazette Intelligence',
-  social: 'KWIN City Social Trends',
-  satellite: 'KWIN City Satellite Monitoring',
-  evidence: 'KWIN City Evidence Vault',
-  contact: 'Contact KWIN City Research',
-  discourse: 'KWIN City Research Discourse',
-};
-
-const pageDescriptions: Record<PortalTab, string> = {
-  overview: 'Independent, evidence-first research on KWIN City in North Bengaluru with masterplan context, GIS layers, valuation models, statutory clearance tracking, and source-linked decision tools.',
-  spatial: 'Explore KWIN City masterplan context, districts, parcel structure, and spatial research layers for North Bengaluru with source-linked map interpretation and planning notes.',
-  valuation: 'Review KWIN City land valuation research, assumptions, benchmark inputs, scenario framing, and directional market modelling for adjacent growth corridors.',
-  feasibility: 'Assess KWIN City land feasibility with parcel constraints, access, planning context, and structured decision checkpoints for acquisition or development review.',
-  regulatory: 'Navigate source-linked KIADB and statutory clearance research for KWIN City, including approvals, notifications, and compliance context for due diligence.',
-  insights: 'Explore North Bengaluru aviation, groundwater, infrastructure, and economic context datasets that inform KWIN City research, validation, and scenario comparisons.',
-  risks: 'Run a preliminary KWIN City land and corridor risk check covering title, survey, regulatory, environmental, and transaction signals with source context.',
-  opportunities: 'Review KWIN City opportunity leads, structured inquiries, and participation pathways for investors, developers, institutions, and landowners.',
-  news: 'Read source-labelled KWIN City, KIADB, and North Bengaluru research updates with official gazette context, feed aggregation, and publication notes.',
-  social: 'Track KWIN City social and content signals with curated trend analysis, publishing prompts, and community-facing research amplification.',
-  satellite: 'Review satellite and earth-observation context for KWIN City research, including land-cover change, corridor growth, and geospatial verification.',
-  evidence: 'Inspect the KWIN City evidence vault, claim status, source limitations, and citation-ready artifacts used to verify research outputs.',
-  contact: 'Contact the KWIN City independent research desk for data, survey, media, or partnership inquiries with clear routing and response context.',
-  discourse: 'Join a moderated, evidence-led discussion on KWIN City research, planning, and regional development with source-first participation guidance.',
-};
+const pageMetadata = Object.fromEntries(routeMetadata.map((route) => [route.tab, route.title])) as Record<PortalTab, string>;
+const pageDescriptions = Object.fromEntries(routeMetadata.map((route) => [route.tab, route.description])) as Record<PortalTab, string>;
 
 // Search-result titles are intentionally shorter than the full in-app labels.
 // Keeping this map centralized prevents route-by-route metadata drift.
-const pageSearchTitles: Record<PortalTab, string> = {
-  overview: 'KWIN City Research Portal | North Bengaluru',
-  spatial: 'KWIN City Spatial Masterplan Explorer',
-  valuation: 'KWIN City Land Valuation Research',
-  feasibility: 'KWIN City Land Feasibility Calculator',
-  regulatory: 'KWIN City Regulatory & KIADB Research',
-  insights: 'KWIN City Data Insights | North Bengaluru',
-  risks: 'KWIN City Land Risk Assessment',
-  opportunities: 'KWIN City Opportunities & Inquiries',
-  news: 'KWIN City News & Gazette Intelligence',
-  social: 'KWIN City Social Research Trends',
-  satellite: 'KWIN City Satellite & Earth Observation',
-  evidence: 'KWIN City Evidence & Citation Vault',
-  contact: 'Contact the KWIN City Research Desk',
-  discourse: 'KWIN City Research Discussion',
-};
+const pageSearchTitles = pageMetadata;
 export default function App() {
   // Central Theme State from ThemeContext
   const { theme, highContrast, fontSize, readingMode } = useTheme();
