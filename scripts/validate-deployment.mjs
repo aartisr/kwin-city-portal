@@ -21,7 +21,7 @@ if (vercel.buildCommand !== 'npm run build' || vercel.outputDirectory !== 'dist'
   throw new Error('Vercel build/output settings are not the expected Vite configuration.');
 }
 const redirectSources = new Set((vercel.redirects ?? []).map(({ source }) => source));
-for (const source of ['/about', '/data-insights', '/map', '/land-valuation', '/land-feasibility']) {
+for (const source of ['/about', '/data-insights', '/map', '/region-map', '/land-valuation', '/land-feasibility', '/news-intelligence', '/updates/:path*', '/satellite-tracker', '/open-graph-image']) {
   if (!redirectSources.has(source)) throw new Error(`Legacy route ${source} must have a permanent canonical redirect.`);
 }
 if (packageJson.private !== false || !packageJson.repository?.url?.includes('github.com/aartisr/kwin-city-portal')) {
