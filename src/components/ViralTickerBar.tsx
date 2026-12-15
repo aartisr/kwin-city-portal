@@ -27,21 +27,18 @@ export const ViralTickerBar: React.FC<ViralTickerBarProps> = ({ onNavigateToTool
           
           {/* Left Live Badge */}
           <div className="flex items-center gap-2 shrink-0">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
+            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             <span className="band-live inline-flex items-center gap-1 font-mono font-bold text-[11px] uppercase tracking-wider">
-              <Flame className="band-icon h-3.5 w-3.5 animate-bounce" />
+              <Flame className="band-icon h-3.5 w-3.5" />
               <span className="hidden sm:inline">KWIN City Live Intelligence Pulse</span>
               <span className="sm:hidden">KWIN Live</span>
             </span>
           </div>
 
           {/* Center Ticker Marquee */}
-          <div className="flex-1 overflow-hidden relative">
-            <div className="animate-marquee band-track whitespace-nowrap flex w-max min-w-max items-center gap-8 text-[11px] font-mono">
-              {[...ticks, ...ticks].map((tick, idx) => (
+          <div className="flex-1 min-w-0 overflow-x-auto relative scrollbar-thin">
+            <div className="band-track whitespace-nowrap flex w-max min-w-max items-center gap-8 text-[11px] font-mono">
+              {ticks.map((tick, idx) => (
                 <span key={idx} className="band-item inline-flex items-center gap-2">
                   <span>{tick.text}</span>
                   <span className="band-divider" aria-hidden="true">|</span>

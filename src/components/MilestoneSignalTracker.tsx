@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Activity, 
   Clock, 
@@ -42,14 +42,6 @@ export const MilestoneSignalTracker: React.FC<MilestoneSignalTrackerProps> = ({ 
     if (selectedCategory === 'all') return true;
     return ms.category === selectedCategory;
   });
-
-  // Cycle real-time ticker
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSignalIndex((prev) => (prev + 1) % REALTIME_SIGNALS.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleToggleSubscribe = () => {
     const nextState = !isSubscribed;

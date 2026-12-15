@@ -262,7 +262,6 @@ html[data-font-size='large'] .text-base {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .animate-ping,
   .animate-bounce {
     animation: none !important;
