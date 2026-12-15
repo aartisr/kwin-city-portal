@@ -7,8 +7,12 @@
  */
 
 :root {
-  --font-serif: 'Newsreader', Georgia, Cambria, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Geist gives the portal a precise, modern research-platform voice. Its
+   * generous x-height keeps long evidence-heavy copy readable while its
+   * geometry keeps headings and controls crisp. */
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --transition-theme: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
 
@@ -54,6 +58,20 @@
   --color-module-muted: #b6c8d1;
   --color-warning: #b45309;
   --color-warning-text: #ffffff;
+}
+
+/* Tailwind's font utilities are used throughout the component tree. Make
+ * them first-class design-system contracts so typography is consistent in
+ * every theme and in every lazy-loaded module. */
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-serif {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 

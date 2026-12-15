@@ -5,6 +5,39 @@
 @import "./styles/design-system.css";
 @import "./styles/modules.css";
 
+/* Global type and canvas foundation. This sits after the theme contracts so
+ * the site feels designed even in areas that use utility-only markup. */
+html {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% -10%, rgb(20 184 166 / 0.08), transparent 28rem),
+    var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea {
+  font-family: var(--font-display);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.035em;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
