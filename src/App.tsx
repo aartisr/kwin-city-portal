@@ -318,8 +318,6 @@ Revamped Academic Enhancements:
       <AcademicBanner
         onOpenGovernance={() => setIsGovernanceOpen(true)}
         onOpenCitation={() => setIsCitationOpen(true)}
-        activeView={activeView}
-        onToggleView={setActiveView}
         onGoHome={() => {
           setActiveView('portal');
           setActiveTab('overview');
@@ -439,7 +437,10 @@ Revamped Academic Enhancements:
           </main>
 
           {/* Global Footer */}
-          <Footer onNavigateToTool={setActiveTab} />
+          <Footer
+            onNavigateToTool={setActiveTab}
+            onOpenScorecard={() => setActiveView('scorecard')}
+          />
 
           {/* Visible answer content also powers the route's FAQ schema. */}
           <DiscoverabilityContent />

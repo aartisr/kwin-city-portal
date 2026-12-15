@@ -227,7 +227,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="site-header sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl transition-colors shadow-2xs">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-3 px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-14 sm:min-h-16 max-w-7xl items-center gap-2.5 sm:gap-3 px-3 sm:px-6 lg:px-8">
         
         {/* ============================================================ */}
         {/* ZONE 1: BRAND & CREDIBILITY LOCKUP                           */}
@@ -447,7 +447,9 @@ export const Header: React.FC<HeaderProps> = ({
           )}
 
           {/* Progressive Web App Download Icon */}
-          <PWAInstallBadge variant="compact" />
+          <span className="hidden sm:inline-flex">
+            <PWAInstallBadge variant="compact" />
+          </span>
 
           {/* ============================================================ */}
           {/* THE UNIFIED EXECUTIVE WORKSPACE / ACCOUNT CHIP (NO CLUTTER)   */}
@@ -672,7 +674,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Quick Action Bar */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="mobile-quick-actions grid grid-cols-3 gap-2">
             {onOpenDueDiligencePDF && (
               <button
                 onClick={() => {

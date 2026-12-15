@@ -40,7 +40,9 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       VitePWA({
-        registerType: 'autoUpdate',
+      // Do not replace an active page while a user is working in a dialog or
+      // form. New builds become active on the next normal navigation/reload.
+      registerType: 'prompt',
         includeAssets: [
           'favicon.svg',
           'apple-touch-icon.png',
@@ -86,8 +88,8 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           cleanupOutdatedCaches: true,
-          skipWaiting: true,
-          clientsClaim: true,
+          skipWaiting: false,
+          clientsClaim: false,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api/],

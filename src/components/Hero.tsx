@@ -55,7 +55,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateToTool, onStartJourney }) 
         </div>
 
         {/* Macro Core Metrics Grid - High Contrast */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="hero-metrics mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <div className="rounded-xl border theme-border theme-surface p-4 shadow-2xs">
             <div className="text-xs font-semibold theme-text-muted">Total Scale</div>
             <div className="mt-1 font-serif text-2xl font-bold text-emerald-800 dark:text-emerald-400">

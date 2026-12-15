@@ -115,6 +115,34 @@ pre, code, .font-mono {
 
 /* Minimum 44px touch targets on mobile for interactive elements */
 @media (max-width: 640px) {
+  /* Compact layouts are deliberate at phone widths. Keep metric/action
+   * clusters useful while allowing long research modules to stack. */
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .hero-metrics > div {
+    padding: 0.75rem;
+  }
+
+  .mobile-quick-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .mobile-quick-actions button {
+    min-width: 0;
+    min-height: 4rem;
+  }
+
+  .site-header .site-brand {
+    width: auto !important;
+    flex: 1 1 auto;
+  }
+
+  .site-header .site-brand .brand-name {
+    font-size: 0.95rem;
+  }
+
   button,
   a.touch-target,
   [role="button"] {
@@ -152,6 +180,10 @@ pre, code, .font-mono {
     max-height: calc(100dvh - 1rem);
     border-radius: 1rem;
     padding: 1rem;
+  }
+
+  .fixed.bottom-5 {
+    bottom: max(1rem, env(safe-area-inset-bottom));
   }
 }
 

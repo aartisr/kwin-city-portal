@@ -11,14 +11,12 @@ import './index.css';
 // one visible, route-owned heading rather than a duplicate fallback heading.
 document.getElementById('crawlable-route-heading')?.remove();
 
-// Automatically register and activate latest service worker version
+// Register the PWA without forcing a live-page reload when a new deployment is
+// detected. Interrupting an active session can make the entire UI flash and
+// close an open dialog; the new worker will take over on the next navigation.
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-  const updateSW = registerSW({
+  registerSW({
     immediate: true,
-    onNeedRefresh() {
-      // Promptly activate new version
-      updateSW(true);
-    },
     onOfflineReady() {
       console.log('KWIN City PWA offline capability ready.');
     },

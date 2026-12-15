@@ -44,9 +44,9 @@ export const CitationModal: React.FC<CitationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div 
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl theme-surface border theme-border shadow-2xl p-6 sm:p-8 theme-text font-['Plus_Jakarta_Sans']"
+        className="w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] overflow-y-auto rounded-2xl theme-surface border theme-border shadow-2xl p-4 sm:p-8 theme-text font-['Plus_Jakarta_Sans']"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

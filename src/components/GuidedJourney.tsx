@@ -169,7 +169,7 @@ export const GuidedJourney: React.FC<GuidedJourneyProps> = ({
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-slate-950/70 p-3 sm:p-4 backdrop-blur-sm"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) onClose();
@@ -179,7 +179,7 @@ export const GuidedJourney: React.FC<GuidedJourneyProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="guided-journey-title"
-            className="w-full max-w-3xl overflow-hidden rounded-3xl border border-emerald-500/30 bg-white shadow-2xl dark:bg-slate-950"
+            className="w-full max-w-3xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl border border-emerald-500/30 bg-white shadow-2xl dark:bg-slate-950"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-gradient-to-r from-emerald-50 to-cyan-50 px-5 py-5 dark:border-slate-800 dark:from-emerald-950/40 dark:to-slate-900">
               <div className="flex gap-3">

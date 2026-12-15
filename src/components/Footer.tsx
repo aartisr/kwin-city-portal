@@ -20,12 +20,14 @@ import {
   FileCheck,
   Calculator,
   Activity,
-  ArrowUpRight
+  ArrowUpRight,
+  BarChart2
 } from 'lucide-react';
 import { AuthorLink } from './ui';
 
 interface FooterProps {
   onNavigateToTool: (toolId: string) => void;
+  onOpenScorecard: () => void;
 }
 
 interface FooterSectionItem {
@@ -86,7 +88,7 @@ const FOOTER_SECTIONS: FooterSection[] = [
   },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateToTool }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigateToTool, onOpenScorecard }) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   
@@ -373,17 +375,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToTool }) => {
           </div>
 
           {/* Quick Command Palette Button */}
-          <button
-            onClick={() => {
-              const event = new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true });
-              window.dispatchEvent(event);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-mono transition-all active:scale-[0.98]"
-          >
-            <Command className="h-3 w-3 text-emerald-400" />
-            <span>Power Palette</span>
-            <kbd className="px-1 py-0.5 rounded bg-slate-900 text-[9px] text-slate-400 border border-slate-700">⌘K</kbd>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={onOpenScorecard}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] transition-all active:scale-[0.98]"
+            >
+              <BarChart2 className="h-3 w-3 text-cyan-400" />
+              <span>Platform scorecard</span>
+            </button>
+            <button
+              onClick={() => {
+                const event = new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true });
+                window.dispatchEvent(event);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-mono transition-all active:scale-[0.98]"
+            >
+              <Command className="h-3 w-3 text-emerald-400" />
+              <span>Power Palette</span>
+              <kbd className="px-1 py-0.5 rounded bg-slate-900 text-[9px] text-slate-400 border border-slate-700">⌘K</kbd>
+            </button>
+          </div>
         </div>
 
         {/* Bottom Bar: Copyright & Telemetry Metrics */}
